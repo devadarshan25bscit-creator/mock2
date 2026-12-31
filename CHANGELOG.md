@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7b3d7a2] - 2026-12-31 10:47:51 IST
+
+- **Progression**: `09d4900` --> `7b3d7a2`
+- **Old Commit Hash**: `09d4900`
+- **New Commit Hash**: `7b3d7a2`
+- **Timestamp (IST)**: `2026-12-31 10:47:51 IST`
+- **Commit Message**: `feat(auth): add registration, guest access, error banners, and smooth transitions`
+
+### Progression Summary
+Added `RegisterScreen` with full name, email, password, confirm-password matching, and dual password visibility toggles, plus `GuestAccessScreen` with optional display name personalization.
+Added `AuthErrorBanner` and enhanced `AuthController` with `register`, `errorMessage`, `clearError`, and `displayName` support, surfaced in `SettingsScreen`.
+Upgraded `AppRouter` with smooth fade-and-slide `PageRouteBuilder` transitions across Splash, Onboarding, Login, Register, Guest Access, and Home.
+Verified with `flutter analyze` (0 issues) and `flutter test` (24/24 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [5a9c5de] - 2026-12-31 10:44:39 IST
 
 - **Progression**: `2a18370` --> `5a9c5de`
