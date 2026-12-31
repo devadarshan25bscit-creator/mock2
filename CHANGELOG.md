@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a3aff44] - 2026-12-31 10:31:28 IST
+
+- **Progression**: `a95a8d8` --> `a3aff44`
+- **Old Commit Hash**: `a95a8d8`
+- **New Commit Hash**: `a3aff44`
+- **Timestamp (IST)**: `2026-12-31 10:31:28 IST`
+- **Commit Message**: `feat: setup clean modular Flutter project formly_app`
+
+### Progression Summary
+Replaced the starter project in `Source-Code/` with the clean, modular Flutter project `formly_app` (`com.formly.formly_app`).
+Organized `lib/` into `app/`, `core/`, `shared/widgets/`, and feature-first modules (`home`, `items`, `settings`) using built-in `ChangeNotifier`.
+Added Android compatibility updates (app label `Formly`, edge-to-edge UI, `SafeArea`, keyboard-safe forms, Java 17 / Kotlin JVM 17) and strict analyzer rules.
+Included unit and widget tests covering validators, controllers, navigation, item creation, and theme switching (12/12 passing, `flutter analyze` clean).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
