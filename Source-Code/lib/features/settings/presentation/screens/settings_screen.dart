@@ -38,8 +38,12 @@ class SettingsScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([themeController, authController]),
       builder: (context, _) {
-        final accountLabel =
-            authController.userEmail ?? AppStrings.guestAccount;
+        final accountTitle = authController.displayName ??
+            authController.userEmail ??
+            AppStrings.guestAccount;
+        final accountSubtitle = authController.isGuest
+            ? 'Local guest session'
+            : (authController.userEmail ?? 'Signed in');
 
         return ListView(
           children: [
@@ -54,10 +58,8 @@ class SettingsScreen extends StatelessWidget {
                   size: 38,
                   iconSize: 20,
                 ),
-                title: Text(accountLabel),
-                subtitle: Text(
-                  authController.isGuest ? 'Local session' : 'Signed in',
-                ),
+                title: Text(accountTitle),
+                subtitle: Text(accountSubtitle),
                 trailing: TextButton.icon(
                   onPressed: () => _signOut(context),
                   icon: const Icon(Icons.logout_rounded, size: 18),

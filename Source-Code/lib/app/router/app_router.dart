@@ -9,7 +9,7 @@ import '../../shared/widgets/widgets.dart';
 import '../app_dependencies.dart';
 import 'app_routes.dart';
 
-/// Centralized route generator keeping navigation decoupled from widgets.
+/// Centralized route generator with smooth fade/slide transitions.
 class AppRouter {
   const AppRouter(this._dependencies);
 
@@ -18,7 +18,7 @@ class AppRouter {
   Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.splash:
-        return MaterialPageRoute<void>(
+        return _buildSmoothRoute(
           settings: settings,
           builder: (_) => SplashScreen(
             authController: _dependencies.authController,
@@ -27,7 +27,7 @@ class AppRouter {
         );
 
       case AppRoutes.onboarding:
-        return MaterialPageRoute<void>(
+        return _buildSmoothRoute(
           settings: settings,
           builder: (_) => OnboardingScreen(
             onboardingController: _dependencies.onboardingController,
@@ -36,15 +36,31 @@ class AppRouter {
         );
 
       case AppRoutes.login:
-        return MaterialPageRoute<void>(
+        return _buildSmoothRoute(
           settings: settings,
           builder: (_) => LoginScreen(
             authController: _dependencies.authController,
           ),
         );
 
+      case AppRoutes.register:
+        return _buildSmoothRoute(
+          settings: settings,
+          builder: (_) => RegisterScreen(
+            authController: _dependencies.authController,
+          ),
+        );
+
+      case AppRoutes.guestAccess:
+        return _buildSmoothRoute(
+          settings: settings,
+          builder: (_) => GuestAccessScreen(
+            authController: _dependencies.authController,
+          ),
+        );
+
       case AppRoutes.home:
-        return MaterialPageRoute<void>(
+        return _buildSmoothRoute(
           settings: settings,
           builder: (_) => HomeScreen(
             homeController: _dependencies.homeController,
@@ -55,8 +71,9 @@ class AppRouter {
         );
 
       case AppRoutes.itemForm:
-        final existing =
-            settings.arguments is SampleItem ? settings.arguments as SampleItem : null;
+        final existing = settings.arguments is SampleItem
+            ? settings.arguments as SampleItem
+            : null;
         return MaterialPageRoute<bool>(
           settings: settings,
           builder: (_) => ItemFormScreen(
@@ -78,5 +95,34 @@ class AppRouter {
           ),
         );
     }
+  }
+
+  PageRoute<void> _buildSmoothRoute({
+    required RouteSettings settings,
+    required WidgetBuilder builder,
+  }) {
+    return PageRouteBuilder<void>(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 280),
+      reverseTransitionDuration: const Duration(milliseconds: 240),
+      pageBuilder: (context, animation, secondaryAnimation) => builder(context),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.03, 0),
+              end: Offset.zero,
+            ).animate(curved),
+            child: child,
+          ),
+        );
+      },
+    );
   }
 }

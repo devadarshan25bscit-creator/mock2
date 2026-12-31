@@ -124,7 +124,8 @@ void main() {
     expect(dependencies.authController.userEmail, 'alex@formly.dev');
   });
 
-  testWidgets('guest sign-in and sign-out from Settings', (tester) async {
+  testWidgets('guest access screen enters workspace and signs out from Settings',
+      (tester) async {
     final dependencies = AppDependencies();
     addTearDown(dependencies.dispose);
 
@@ -138,7 +139,17 @@ void main() {
 
     final guestButton = find.text(AppStrings.continueAsGuest);
     await tester.ensureVisible(guestButton);
+    await tester.pumpAndSettle();
     await tester.tap(guestButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.guestTitle), findsWidgets);
+
+    await tester.enterText(find.byType(TextFormField).first, 'Taylor');
+    final enterGuestButton = find.text(AppStrings.enterGuestWorkspace);
+    await tester.ensureVisible(enterGuestButton);
+    await tester.pumpAndSettle();
+    await tester.tap(enterGuestButton);
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
@@ -146,11 +157,55 @@ void main() {
     await tester.tap(find.text(AppStrings.navSettings));
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.guestAccount), findsOneWidget);
+    expect(find.text('Taylor'), findsOneWidget);
     await tester.tap(find.text(AppStrings.signOut));
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.signInTitle), findsOneWidget);
+  });
+
+  testWidgets('registration validates fields and creates account',
+      (tester) async {
+    final dependencies = AppDependencies();
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.login,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final createAccountLink = find.text(AppStrings.createAccount);
+    await tester.ensureVisible(createAccountLink);
+    await tester.pumpAndSettle();
+    await tester.tap(createAccountLink);
+    await tester.pumpAndSettle();
+
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'Alex Morgan');
+    await tester.enterText(fields.at(1), 'alex@formly.dev');
+    await tester.enterText(fields.at(2), 'secret123');
+    await tester.enterText(fields.at(3), 'mismatch');
+
+    final submitButton = find.text(AppStrings.createAccount);
+    await tester.ensureVisible(submitButton);
+    await tester.pumpAndSettle();
+    await tester.tap(submitButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Passwords do not match.'), findsOneWidget);
+
+    await tester.enterText(fields.at(3), 'secret123');
+    await tester.ensureVisible(submitButton);
+    await tester.pumpAndSettle();
+    await tester.tap(submitButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+    expect(dependencies.authController.displayName, 'Alex Morgan');
+    expect(dependencies.authController.userEmail, 'alex@formly.dev');
   });
 
   testWidgets('navigates across Home, Items, and Settings tabs', (tester) async {

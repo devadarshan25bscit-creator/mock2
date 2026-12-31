@@ -12,12 +12,28 @@ abstract final class AppStrings {
   static const String signInTitle = 'Welcome back';
   static const String signInSubtitle =
       'Sign in to access your Formly workspace.';
+  static const String registerTitle = 'Create account';
+  static const String registerSubtitle =
+      'Set up your Formly workspace in seconds.';
+  static const String guestTitle = 'Guest Access';
+  static const String guestSubtitle =
+      'Explore Formly instantly with no account required.';
+  static const String fullNameLabel = 'Full name';
+  static const String fullNameHint = 'Alex Morgan';
   static const String emailLabel = 'Email address';
   static const String emailHint = 'you@company.com';
   static const String passwordLabel = 'Password';
   static const String passwordHint = 'Minimum 6 characters';
+  static const String confirmPasswordLabel = 'Confirm password';
+  static const String confirmPasswordHint = 'Re-enter your password';
+  static const String guestNameLabel = 'Display name (optional)';
+  static const String guestNameHint = 'Guest';
   static const String signIn = 'Sign In';
+  static const String createAccount = 'Create Account';
   static const String continueAsGuest = 'Continue as Guest';
+  static const String enterGuestWorkspace = 'Enter Guest Workspace';
+  static const String noAccountPrompt = 'New to Formly?';
+  static const String hasAccountPrompt = 'Already have an account?';
   static const String signOut = 'Sign Out';
   static const String accountSection = 'Account';
   static const String guestAccount = 'Guest workspace';

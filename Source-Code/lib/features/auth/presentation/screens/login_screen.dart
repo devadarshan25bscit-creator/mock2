@@ -6,6 +6,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../controllers/auth_controller.dart';
+import '../widgets/auth_error_banner.dart';
 
 /// Professional, trustworthy sign-in screen anchored by the Formly identity.
 class LoginScreen extends StatefulWidget {
@@ -45,11 +46,6 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.of(context).pushReplacementNamed(AppRoutes.home);
   }
 
-  void _continueAsGuest() {
-    widget.authController.signInAsGuest();
-    Navigator.of(context).pushReplacementNamed(AppRoutes.home);
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -74,6 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     listenable: widget.authController,
                     builder: (context, _) {
                       final isLoading = widget.authController.isLoading;
+                      final error = widget.authController.errorMessage;
 
                       return Form(
                         key: _formKey,
@@ -85,6 +82,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: theme.textTheme.headlineSmall,
                             ),
                             const SizedBox(height: AppSpacing.md),
+                            if (error != null) ...[
+                              AuthErrorBanner(message: error),
+                              const SizedBox(height: AppSpacing.md),
+                            ],
                             AppTextField(
                               controller: _emailController,
                               label: AppStrings.emailLabel,
@@ -92,6 +93,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               prefixIcon: const Icon(Icons.mail_outline_rounded),
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.next,
+                              onChanged: (_) =>
+                                  widget.authController.clearError(),
                               validator: Validators.email,
                             ),
                             const SizedBox(height: AppSpacing.md),
@@ -102,6 +105,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               prefixIcon: const Icon(Icons.lock_outline_rounded),
                               obscureText: _obscurePassword,
                               textInputAction: TextInputAction.done,
+                              onChanged: (_) =>
+                                  widget.authController.clearError(),
                               onFieldSubmitted: (_) => _submit(),
                               suffixIcon: IconButton(
                                 tooltip: _obscurePassword
@@ -139,9 +144,13 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: AppSpacing.sm),
                             AppButton(
                               label: AppStrings.continueAsGuest,
+                              icon: Icons.explore_outlined,
                               variant: AppButtonVariant.outlined,
                               isExpanded: true,
-                              onPressed: isLoading ? null : _continueAsGuest,
+                              onPressed: isLoading
+                                  ? null
+                                  : () => Navigator.of(context)
+                                      .pushNamed(AppRoutes.guestAccess),
                             ),
                           ],
                         ),
@@ -149,7 +158,23 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   ),
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      AppStrings.noAccountPrompt,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.of(context).pushNamed(AppRoutes.register),
+                      child: const Text(AppStrings.createAccount),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
