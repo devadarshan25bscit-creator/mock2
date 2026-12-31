@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4050bdd] - 2026-12-31 11:46:30 IST
+
+- **Progression**: `6264eab` --> `4050bdd`
+- **Old Commit Hash**: `6264eab`
+- **New Commit Hash**: `4050bdd`
+- **Timestamp (IST)**: `2026-12-31 11:46:30 IST`
+- **Commit Message**: `feat(profile): add personal dashboard for guides, quiz scores, saved forms, and progress`
+
+### Progression Summary
+Added `completedGuides`, `totalStepsCompleted`, `totalStepsAvailable`, and `overallStepProgress` to `GuidesController`, plus `quizzesCompleted`, `lastScore`, `lastTotal`, and `bestPercent` to `QuizController`.
+Built `PersonalDashboardSection` with a weighted Learning Progress hero card, 2x2 metrics grid (Completed Guides, Quiz Best Score, Saved Forms, Quizzes Taken), and quick-access guide lists.
+Wired `PersonalDashboardSection` into `SettingsScreen` (Profile tab) and added a `My Progress` quick-action chip on `HomeScreen`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (40/40 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [2278d0a] - 2026-12-31 11:41:45 IST
 
 - **Progression**: `295d1a4` --> `2278d0a`
