@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c584489] - 2026-12-31 11:35:22 IST
+
+- **Progression**: `76190c3` --> `c584489`
+- **Old Commit Hash**: `76190c3`
+- **New Commit Hash**: `c584489`
+- **Timestamp (IST)**: `2026-12-31 11:35:22 IST`
+- **Commit Message**: `feat(quiz): add 12 MCQs across Forms, Eligibility, Documents, and Procedures`
+
+### Progression Summary
+Added `QuizTopic` (`Forms`, `Eligibility`, `Documents`, `Procedures`) and expanded `SampleQuizQuestions.all` to 12 multiple-choice questions (3 per topic) with explanations.
+Updated `QuizController` with `selectTopic`, `checkCurrentAnswer`, and `isCurrentChecked` for instant answer verification.
+Upgraded `QuizScreen` with topic filter chips, a Check Answer button, green/red option feedback, inline explanation banners, and topic-labelled review cards.
+Verified with `flutter analyze` (0 issues) and `flutter test` (39/39 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [9577271] - 2026-12-31 11:31:48 IST
 
 - **Progression**: `681010f` --> `9577271`
