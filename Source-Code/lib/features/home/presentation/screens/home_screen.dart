@@ -64,6 +64,14 @@ class HomeScreen extends StatelessWidget {
                   )
                 : Text(_titles[tabIndex]),
           ),
+          floatingActionButton: tabIndex == 0
+              ? FloatingActionButton.extended(
+                  onPressed: () =>
+                      Navigator.of(context).pushNamed(AppRoutes.assistant),
+                  icon: const Icon(Icons.auto_awesome_rounded),
+                  label: const Text('Ask Formly'),
+                )
+              : null,
           bottomNavigationBar: NavigationBar(
             selectedIndex: tabIndex,
             onDestinationSelected: homeController.selectTab,
@@ -108,6 +116,8 @@ class HomeScreen extends StatelessWidget {
                     Navigator.of(context).pushNamed(AppRoutes.items),
                 onOpenReminders: () =>
                     Navigator.of(context).pushNamed(AppRoutes.reminders),
+                onOpenAssistant: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.assistant),
                 onOpenProfile: () => homeController.selectTab(4),
                 onCreateItem: () =>
                     Navigator.of(context).pushNamed(AppRoutes.itemForm),
@@ -176,6 +186,7 @@ class _DashboardTab extends StatefulWidget {
     required this.onQuiz,
     required this.onBrowseItems,
     required this.onOpenReminders,
+    required this.onOpenAssistant,
     required this.onOpenProfile,
     required this.onCreateItem,
   });
@@ -187,6 +198,7 @@ class _DashboardTab extends StatefulWidget {
   final VoidCallback onQuiz;
   final VoidCallback onBrowseItems;
   final VoidCallback onOpenReminders;
+  final VoidCallback onOpenAssistant;
   final VoidCallback onOpenProfile;
   final VoidCallback onCreateItem;
 
@@ -278,6 +290,12 @@ class _DashboardTabState extends State<_DashboardTab> {
                   label: 'My Progress',
                   tone: AppIconBadgeTone.primary,
                   onTap: widget.onOpenProfile,
+                ),
+                QuickActionChipCard(
+                  icon: Icons.auto_awesome_rounded,
+                  label: 'Ask Assistant',
+                  tone: AppIconBadgeTone.secondary,
+                  onTap: widget.onOpenAssistant,
                 ),
               ],
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_strings.dart';
+import '../../features/assistant/assistant.dart';
 import '../../features/auth/auth.dart';
 import '../../features/guides/guides.dart';
 import '../../features/home/home.dart';
@@ -82,6 +83,15 @@ class AppRouter {
             remindersController: _dependencies.remindersController,
             guidesController: _dependencies.guidesController,
             itemsController: _dependencies.itemsController,
+          ),
+        );
+
+      case AppRoutes.assistant:
+        return _buildSmoothRoute(
+          settings: settings,
+          builder: (_) => AssistantScreen(
+            assistantController: _dependencies.assistantController,
+            guidesController: _dependencies.guidesController,
           ),
         );
 

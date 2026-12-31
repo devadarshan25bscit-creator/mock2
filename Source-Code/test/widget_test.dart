@@ -750,4 +750,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Question 1 of 1'), findsOneWidget);
   });
+
+  testWidgets('Formly Assistant answers suggested questions with verified guide',
+      (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(initiallyAuthenticated: true),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.assistant,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Formly Assistant'), findsWidgets);
+
+    final suggestion = find.text('What documents do I need for a passport?');
+    await tester.ensureVisible(suggestion);
+    await tester.pumpAndSettle();
+    await tester.tap(suggestion);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Verified Guide Sources'), findsOneWidget);
+    expect(find.text('Passport & National ID Forms'), findsOneWidget);
+  });
 }

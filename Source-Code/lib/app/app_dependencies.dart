@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../features/assistant/assistant.dart';
 import '../features/auth/auth.dart';
 import '../features/guides/guides.dart';
 import '../features/home/home.dart';
@@ -21,6 +22,7 @@ class AppDependencies {
     AuthController? authController,
     OnboardingController? onboardingController,
     GuidesController? guidesController,
+    AssistantController? assistantController,
     RemindersController? remindersController,
     QuizController? quizController,
     ThemeController? themeController,
@@ -35,6 +37,8 @@ class AppDependencies {
         quizController = quizController ?? QuizController(),
         themeController = themeController ?? ThemeController(),
         homeController = homeController ?? HomeController() {
+    this.assistantController =
+        assistantController ?? AssistantController(this.guidesController.allGuides);
     itemsController = ItemsController(this.itemRepository);
     unawaited(itemsController.loadItems());
   }
@@ -43,6 +47,7 @@ class AppDependencies {
   final AuthController authController;
   final OnboardingController onboardingController;
   final GuidesController guidesController;
+  late final AssistantController assistantController;
   final RemindersController remindersController;
   final QuizController quizController;
   final ThemeController themeController;
@@ -53,6 +58,7 @@ class AppDependencies {
     authController.dispose();
     onboardingController.dispose();
     guidesController.dispose();
+    assistantController.dispose();
     remindersController.dispose();
     quizController.dispose();
     homeController.dispose();
