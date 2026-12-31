@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [717759e] - 2026-12-31 11:27:42 IST
+
+- **Progression**: `0411605` --> `717759e`
+- **Old Commit Hash**: `0411605`
+- **New Commit Hash**: `717759e`
+- **Timestamp (IST)**: `2026-12-31 11:27:42 IST`
+- **Commit Message**: `feat(storage): persist bookmarks, checklists, recent guides, and searches locally`
+
+### Progression Summary
+Added `shared_preferences` and created `GuidesStorage`, `GuidesSnapshot`, `SharedPreferencesGuidesStorage`, and `InMemoryGuidesStorage` in `guides_storage.dart`.
+Updated `GuidesController`, `AppDependencies`, and `main.dart` to persist bookmarks, interactive step progress, document readiness checklists, recently viewed guides, and recent searches locally.
+Enhanced `SavedGuidesScreen` to display Bookmarked Guides, Saved Checklists, and Recently Viewed sections with live progress counts.
+Verified with `flutter analyze` (0 issues) and `flutter test` (36/36 passing, including `guides_storage_test.dart`).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [57c914f] - 2026-12-31 11:24:34 IST
 
 - **Progression**: `50b7494` --> `57c914f`
