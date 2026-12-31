@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a2cab4a] - 2026-12-31 11:19:27 IST
+
+- **Progression**: `eda1c4c` --> `a2cab4a`
+- **Old Commit Hash**: `eda1c4c`
+- **New Commit Hash**: `a2cab4a`
+- **Timestamp (IST)**: `2026-12-31 11:19:27 IST`
+- **Commit Message**: `feat(guides): add interactive document checklist with Ready, Missing, and N/A`
+
+### Progression Summary
+Added `DocumentStatus` (`pending`, `ready`, `missing`, `notApplicable`) to `GuideItem` and per-guide document tracking methods to `GuidesController`.
+Replaced the static Required Documents list in `GuideDetailScreen` with `_InteractiveDocumentChecklist` featuring live `Ready`, `Missing`, and `N/A` summary pills, Reset action, and per-document status choice pills.
+Added unit and widget tests for document status toggling, counting, and resetting.
+Verified with `flutter analyze` (0 issues) and `flutter test` (34/34 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [e3576b9] - 2026-12-31 11:16:40 IST
 
 - **Progression**: `fdd14c4` --> `e3576b9`
