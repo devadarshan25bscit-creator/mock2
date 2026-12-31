@@ -22,7 +22,8 @@ abstract final class AppColors {
   static const Color lightBackground = Color(0xFFF8FAFC);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightSurfaceMuted = Color(0xFFF1F5F9);
-  static const Color lightBorder = Color(0xFFE2E8F0);
+  static const Color lightBorder = Color(0xFFCBD5E1);
+  static const Color lightBorderSubtle = Color(0xFFE2E8F0);
   static const Color lightTextPrimary = Color(0xFF0F172A);
   static const Color lightTextSecondary = Color(0xFF475569);
 
@@ -30,9 +31,10 @@ abstract final class AppColors {
   static const Color darkBackground = Color(0xFF0B1120);
   static const Color darkSurface = Color(0xFF111A2E);
   static const Color darkSurfaceMuted = Color(0xFF1A2540);
-  static const Color darkBorder = Color(0xFF24324F);
+  static const Color darkBorder = Color(0xFF334155);
+  static const Color darkBorderSubtle = Color(0xFF24324F);
   static const Color darkTextPrimary = Color(0xFFF8FAFC);
-  static const Color darkTextSecondary = Color(0xFF94A3B8);
+  static const Color darkTextSecondary = Color(0xFFCBD5E1);
 
   // Accessible semantic colors
   static const Color success = Color(0xFF15803D);
@@ -82,10 +84,14 @@ abstract final class AppColors {
     onErrorContainer: error,
     surface: lightSurface,
     onSurface: lightTextPrimary,
+    surfaceContainerLowest: lightSurface,
+    surfaceContainerLow: lightBackground,
+    surfaceContainer: lightSurfaceMuted,
+    surfaceContainerHigh: Color(0xFFE2E8F0),
     surfaceContainerHighest: lightSurfaceMuted,
     onSurfaceVariant: lightTextSecondary,
     outline: lightBorder,
-    outlineVariant: lightBorder,
+    outlineVariant: lightBorderSubtle,
     shadow: Color(0xFF0F172A),
     scrim: Color(0xFF0F172A),
     inverseSurface: lightTextPrimary,
@@ -113,10 +119,14 @@ abstract final class AppColors {
     onErrorContainer: Color(0xFFFEE2E2),
     surface: darkSurface,
     onSurface: darkTextPrimary,
+    surfaceContainerLowest: darkBackground,
+    surfaceContainerLow: darkSurface,
+    surfaceContainer: darkSurfaceMuted,
+    surfaceContainerHigh: Color(0xFF1E293B),
     surfaceContainerHighest: darkSurfaceMuted,
     onSurfaceVariant: darkTextSecondary,
     outline: darkBorder,
-    outlineVariant: darkBorder,
+    outlineVariant: darkBorderSubtle,
     shadow: Colors.black,
     scrim: Colors.black,
     inverseSurface: darkTextPrimary,

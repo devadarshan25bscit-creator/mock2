@@ -17,7 +17,10 @@ abstract final class AppTheme {
     final colorScheme = isDark ? AppColors.darkScheme : AppColors.lightScheme;
     final scaffoldColor =
         isDark ? AppColors.darkBackground : AppColors.lightBackground;
-    final borderColor = isDark ? AppColors.darkBorder : AppColors.lightBorder;
+    final borderColor =
+        isDark ? AppColors.darkBorderSubtle : AppColors.lightBorderSubtle;
+    final strongBorderColor =
+        isDark ? AppColors.darkBorder : AppColors.lightBorder;
     final fieldFill =
         isDark ? AppColors.darkSurfaceMuted : AppColors.lightSurfaceMuted;
     final textTheme = AppTypography.buildTextTheme(colorScheme);
@@ -28,6 +31,8 @@ abstract final class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldColor,
       textTheme: textTheme,
+      visualDensity: VisualDensity.standard,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       appBarTheme: AppBarTheme(
         centerTitle: false,
         elevation: 0,
@@ -55,11 +60,11 @@ abstract final class AppTheme {
         contentPadding: AppSpacing.field,
         border: OutlineInputBorder(
           borderRadius: AppRadii.control,
-          borderSide: BorderSide(color: borderColor),
+          borderSide: BorderSide(color: strongBorderColor),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: AppRadii.control,
-          borderSide: BorderSide(color: borderColor),
+          borderSide: BorderSide(color: strongBorderColor),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AppRadii.control,
@@ -74,9 +79,19 @@ abstract final class AppTheme {
           borderSide: BorderSide(color: colorScheme.error, width: 1.75),
         ),
       ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          minimumSize: const Size(
+            AppConstants.minTouchTarget,
+            AppConstants.minTouchTarget,
+          ),
+          tapTargetSize: MaterialTapTargetSize.padded,
+        ),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(0, AppConstants.minTouchTarget),
+          tapTargetSize: MaterialTapTargetSize.padded,
           shape: RoundedRectangleBorder(borderRadius: AppRadii.control),
           textStyle: textTheme.labelLarge,
           padding: const EdgeInsets.symmetric(
@@ -88,8 +103,9 @@ abstract final class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, AppConstants.minTouchTarget),
+          tapTargetSize: MaterialTapTargetSize.padded,
           foregroundColor: colorScheme.primary,
-          side: BorderSide(color: borderColor),
+          side: BorderSide(color: strongBorderColor),
           shape: RoundedRectangleBorder(borderRadius: AppRadii.control),
           textStyle: textTheme.labelLarge,
           padding: const EdgeInsets.symmetric(
@@ -101,6 +117,7 @@ abstract final class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           minimumSize: const Size(0, AppConstants.minTouchTarget),
+          tapTargetSize: MaterialTapTargetSize.padded,
           shape: RoundedRectangleBorder(borderRadius: AppRadii.control),
           textStyle: textTheme.labelLarge,
         ),
@@ -155,6 +172,99 @@ abstract final class AppTheme {
         color: borderColor,
         space: 1,
         thickness: 1,
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: fieldFill,
+        selectedColor: colorScheme.primaryContainer,
+        secondarySelectedColor: colorScheme.primaryContainer,
+        labelStyle: textTheme.labelMedium?.copyWith(
+          color: colorScheme.onSurface,
+        ),
+        secondaryLabelStyle: textTheme.labelMedium?.copyWith(
+          color: colorScheme.onPrimaryContainer,
+        ),
+        side: BorderSide(color: strongBorderColor),
+        shape: RoundedRectangleBorder(borderRadius: AppRadii.control),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.xs,
+          vertical: AppSpacing.xxs,
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colorScheme.onSurface.withValues(alpha: 0.38);
+          }
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.onPrimary;
+          }
+          return colorScheme.onSurfaceVariant;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return colorScheme.surfaceContainerHighest;
+          }
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.primary;
+          }
+          return fieldFill;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.transparent;
+          }
+          return strongBorderColor;
+        }),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: AppRadii.card),
+        titleTextStyle: textTheme.titleLarge,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: colorScheme.onSurface,
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
+        dragHandleColor: strongBorderColor,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppConstants.radiusLg),
+          ),
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        minVerticalPadding: AppSpacing.xs,
+        iconColor: colorScheme.onSurfaceVariant,
+        textColor: colorScheme.onSurface,
+        shape: RoundedRectangleBorder(borderRadius: AppRadii.control),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: colorScheme.primary,
+        linearTrackColor: colorScheme.surfaceContainerHighest,
+        circularTrackColor: colorScheme.surfaceContainerHighest,
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: colorScheme.inverseSurface,
+          borderRadius: AppRadii.control,
+        ),
+        textStyle: textTheme.bodySmall?.copyWith(
+          color: colorScheme.onInverseSurface,
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadii.control,
+          side: BorderSide(color: borderColor),
+        ),
+        textStyle: textTheme.bodyMedium?.copyWith(
+          color: colorScheme.onSurface,
+        ),
       ),
     );
   }

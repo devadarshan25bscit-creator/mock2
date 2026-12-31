@@ -72,13 +72,17 @@ class FeaturedGuideCard extends StatelessWidget {
             const Spacer(),
             Row(
               children: [
-                Text(
-                  guide.category.label,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: theme.colorScheme.primary,
+                Expanded(
+                  child: Text(
+                    guide.category.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: AppSpacing.xs),
                 Icon(
                   Icons.arrow_forward_rounded,
                   size: 16,
@@ -265,9 +269,12 @@ class QuickActionChipCard extends StatelessWidget {
             iconSize: 18,
           ),
           const SizedBox(width: AppSpacing.xs),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelLarge,
+          Flexible(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
           ),
         ],
       ),

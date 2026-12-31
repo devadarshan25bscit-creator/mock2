@@ -53,6 +53,17 @@ class _FormlyAppState extends State<FormlyApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _dependencies.themeController.themeMode,
+          builder: (context, child) {
+            final media = MediaQuery.of(context);
+            final clampedScaler = media.textScaler.clamp(
+              minScaleFactor: 0.85,
+              maxScaleFactor: 2.0,
+            );
+            return MediaQuery(
+              data: media.copyWith(textScaler: clampedScaler),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           initialRoute: widget.initialRoute,
           onGenerateInitialRoutes: (routeName) => [
             _router.onGenerateRoute(RouteSettings(name: routeName)),

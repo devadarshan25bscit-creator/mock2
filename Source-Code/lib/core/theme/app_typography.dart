@@ -76,6 +76,13 @@ abstract final class AppTypography {
         letterSpacing: 0.2,
         color: colorScheme.onSurfaceVariant,
       ),
+      labelSmall: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.2,
+        height: 1.3,
+        color: colorScheme.onSurfaceVariant,
+      ),
     );
   }
 }

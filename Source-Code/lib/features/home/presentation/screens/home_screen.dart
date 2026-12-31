@@ -64,7 +64,12 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       const FormlyLogo(size: 30, showShadow: false),
                       const SizedBox(width: AppSpacing.xs),
-                      Text(_titles[tabIndex]),
+                      Flexible(
+                        child: Text(
+                          _titles[tabIndex],
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ],
                   )
                 : Text(_titles[tabIndex]),

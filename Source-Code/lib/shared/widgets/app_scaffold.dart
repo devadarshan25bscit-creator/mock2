@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
+import '../../core/theme/theme.dart';
 
-/// Responsive, keyboard-safe scaffold wrapper with centered max width on wide screens.
+/// Responsive, keyboard-safe scaffold wrapper with centered max width on wide screens
+/// and adaptive padding on narrow/tablet viewports.
 class AppScaffold extends StatelessWidget {
   const AppScaffold({
     required this.body,
@@ -10,7 +11,7 @@ class AppScaffold extends StatelessWidget {
     this.actions,
     this.floatingActionButton,
     this.bottomNavigationBar,
-    this.padding = const EdgeInsets.all(AppConstants.spacingMd),
+    this.padding,
     this.constrainWidth = true,
     this.appBar,
     super.key,
@@ -21,7 +22,7 @@ class AppScaffold extends StatelessWidget {
   final List<Widget>? actions;
   final Widget? floatingActionButton;
   final Widget? bottomNavigationBar;
-  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? padding;
   final bool constrainWidth;
   final PreferredSizeWidget? appBar;
 
@@ -35,23 +36,35 @@ class AppScaffold extends StatelessWidget {
               )
             : null);
 
-    Widget content = Padding(padding: padding, child: body);
-    if (constrainWidth) {
-      content = Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppConstants.maxContentWidth,
-          ),
-          child: content,
-        ),
-      );
-    }
-
     return Scaffold(
       appBar: effectiveAppBar,
       resizeToAvoidBottomInset: true,
-      body: SafeArea(child: content),
+      body: SafeArea(
+        child: padding != null
+            ? LayoutBuilder(
+                builder: (context, constraints) {
+                  Widget content = Padding(padding: padding!, child: body);
+                  if (constrainWidth) {
+                    content = Align(
+                      alignment: Alignment.topCenter,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: AppBreakpoints.maxContentWidthFor(
+                            constraints.maxWidth,
+                          ),
+                        ),
+                        child: content,
+                      ),
+                    );
+                  }
+                  return content;
+                },
+              )
+            : ResponsiveContent(
+                constrainWidth: constrainWidth,
+                child: body,
+              ),
+      ),
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: bottomNavigationBar,
     );
