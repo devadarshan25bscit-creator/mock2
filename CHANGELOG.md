@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [87f1d04] - 2026-12-31 11:39:08 IST
+
+- **Progression**: `a3c503c` --> `8d60bb5` --> `87f1d04`
+- **Old Commit Hash**: `a3c503c`
+- **New Commit Hash**: `87f1d04`
+- **Timestamp (IST)**: `2026-12-31 11:39:08 IST`
+- **Commit Message**: `feat(rewards): add learning streaks, achievement badges, milestones, and completion rewards`
+
+### Progression Summary
+Added the `rewards` feature module (`AchievementBadge`, `LearningMilestone`, `RewardsStorage`, `SharedPreferencesRewardsStorage`, and `RewardsController`) to track learning streaks, XP, 6 achievement badges, and 3 claimable milestones.
+Integrated `RewardsController` into `AppDependencies`, `AppRouter`, `HomeScreen`, `SettingsScreen`, and `PersonalDashboardSection` with streak/XP pills, encouraging messages, badge cards, and milestone reward claims.
+Added unit tests (`rewards_controller_test.dart`) and updated widget navigation tests (`widget_test.dart`).
+Verified with `flutter analyze` (0 issues) and `flutter test` (44/44 passing).
+
+### Keylogger Report
+Session log files exist under `setup/keylogger/Windows/logs/` (`2026-12-31__10-18-32.log`, `2026-12-31__11-04-15.log`).
+Their contents were not read or accessed, in accordance with repository privacy guidelines.
+The log files remain untracked and were excluded from both commits.
+
+---
+
 ## [a3c503c] - 2026-12-31 11:50:41 IST
 
 - **Progression**: `4734a1b` --> `a3c503c`
