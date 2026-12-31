@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e11422c] - 2026-12-31 11:00:25 IST
+
+- **Progression**: `c0da366` --> `e11422c`
+- **Old Commit Hash**: `c0da366`
+- **New Commit Hash**: `e11422c`
+- **Timestamp (IST)**: `2026-12-31 11:00:25 IST`
+- **Commit Message**: `feat(guides): add 6 categorized form guides with toned cards and icons`
+
+### Progression Summary
+Expanded `GuideCategory` to 6 real-world categories (`Government`, `Education`, `Employment`, `Banking`, `Certificates`, `Personal Documents`) with distinct `AppIconBadgeTone` accents and rounded icons.
+Populated `SampleGuides.all` with 12 practical form guides (2 per category) covering IDs, admissions, onboarding, KYC, certificates, and personal records.
+Updated `HomeScreen` to render a responsive 2/3-column category grid and updated `ExploreScreen` to use category-toned icon badges.
+Verified with `flutter analyze` (0 issues) and `flutter test` (28/28 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [da413e5] - 2026-12-31 10:57:42 IST
 
 - **Progression**: `6f44c6d` --> `da413e5`
