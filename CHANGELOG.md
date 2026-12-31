@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1b924f0] - 2026-12-31 11:42:15 IST
+
+- **Progression**: `87f1d04` --> `24ef1ea` --> `1b924f0`
+- **Old Commit Hash**: `87f1d04`
+- **New Commit Hash**: `1b924f0`
+- **Timestamp (IST)**: `2026-12-31 11:42:15 IST`
+- **Commit Message**: `feat(profile): add profile management with editable details, language, theme, notifications, and layout`
+
+### Progression Summary
+Added `AppLanguage`, `AppLayoutMode`, `UserProfileDetails`, `ProfileStorage`, `SharedPreferencesProfileStorage`, and `ProfileController` with `SharedPreferences` persistence for profile details, language, layout density, and `ThemeMode`.
+Added `EditProfileSheet` to edit Full Name, Email, Phone, Location, and Bio with validation and `AuthController` profile sync.
+Upgraded `SettingsScreen` into a full Profile Management layout with a Profile Header Card, `Language & Layout` controls, `ThemeMode` selector, inline `Notification Settings` toggles, and adaptive spacing.
+Added unit tests (`profile_controller_test.dart`) and widget tests (`widget_test.dart`), verified with `flutter analyze` (0 issues) and `flutter test` (47/47 passing).
+
+### Keylogger Report
+Session log files exist under `setup/keylogger/Windows/logs/` (`2026-12-31__10-18-32.log`, `2026-12-31__11-04-15.log`).
+Their contents were not read or accessed, in accordance with repository privacy guidelines.
+The log files remain untracked and were excluded from both commits.
+
+---
+
 ## [87f1d04] - 2026-12-31 11:39:08 IST
 
 - **Progression**: `a3c503c` --> `8d60bb5` --> `87f1d04`
