@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [36796e9] - 2026-12-31 10:52:36 IST
+
+- **Progression**: `a941419` --> `36796e9`
+- **Old Commit Hash**: `a941419`
+- **New Commit Hash**: `36796e9`
+- **Timestamp (IST)**: `2026-12-31 10:52:36 IST`
+- **Commit Message**: `feat(dashboard): add greeting, search, categories, guides, and quick actions`
+
+### Progression Summary
+Added the `guides` feature module (`GuideItem`, `SampleGuides`, `GuidesController`, and `GuideDetailSheet`) with search, category filtering, and recently-viewed tracking.
+Built `DashboardGreetingCard` (personalized time-of-day salutation + live item stats) and `FeaturedGuideCard`, `CategoryFilterCard`, `GuideListTileCard`, and `QuickActionChipCard`.
+Updated `HomeScreen` to combine the greeting hero, search bar, quick actions, categories, featured carousel, popular list, and recently viewed guides.
+Verified with `flutter analyze` (0 issues) and `flutter test` (27/27 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [7b3d7a2] - 2026-12-31 10:47:51 IST
 
 - **Progression**: `09d4900` --> `7b3d7a2`
