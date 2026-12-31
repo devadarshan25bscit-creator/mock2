@@ -72,6 +72,7 @@ class AppRouter {
             remindersController: _dependencies.remindersController,
             quizController: _dependencies.quizController,
             rewardsController: _dependencies.rewardsController,
+            profileController: _dependencies.profileController,
             themeController: _dependencies.themeController,
             authController: _dependencies.authController,
           ),

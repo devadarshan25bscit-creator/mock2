@@ -7,6 +7,7 @@ import 'package:formly_app/core/constants/app_strings.dart';
 import 'package:formly_app/features/auth/auth.dart';
 import 'package:formly_app/features/home/home.dart';
 import 'package:formly_app/features/onboarding/onboarding.dart';
+import 'package:formly_app/features/settings/settings.dart';
 
 void main() {
   testWidgets('splash transitions to onboarding on first launch', (tester) async {
@@ -172,7 +173,9 @@ void main() {
       200,
       scrollable: profileScroll.first,
     );
-    expect(find.text('Taylor'), findsOneWidget);
+    expect(find.text('Taylor'), findsWidgets);
+    await tester.ensureVisible(find.text(AppStrings.signOut));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(AppStrings.signOut));
     await tester.pumpAndSettle();
 
@@ -788,5 +791,97 @@ void main() {
 
     expect(find.text('Verified Guide Sources'), findsOneWidget);
     expect(find.text('Passport & National ID Forms'), findsOneWidget);
+  });
+
+  testWidgets(
+      'Profile Management supports editing details, language, layout, theme, and notifications',
+      (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(
+        initiallyAuthenticated: true,
+        initialEmail: 'alex@example.com',
+        initialDisplayName: 'Alex',
+      ),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navProfile),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Edit profile details via modal sheet.
+    await tester.tap(find.byKey(const ValueKey('edit_profile_button')));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byKey(const ValueKey('edit_profile_name_field')),
+      'Alex Rivera',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('edit_profile_location_field')),
+      'Mumbai',
+    );
+    await tester.tap(find.byKey(const ValueKey('edit_profile_save_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Alex Rivera'), findsWidgets);
+    expect(find.text('Mumbai'), findsOneWidget);
+
+    final profileScroll = find
+        .descendant(
+          of: find.byKey(const PageStorageKey('profile_scroll')),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+
+    // Switch layout mode to Compact.
+    await tester.scrollUntilVisible(
+      find.text('Compact'),
+      200,
+      scrollable: profileScroll,
+    );
+    await tester.ensureVisible(find.text('Compact'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Compact'));
+    await tester.pumpAndSettle();
+    expect(dependencies.profileController.isCompactLayout, isTrue);
+
+    // Switch language to Hindi.
+    await tester.ensureVisible(find.byKey(const ValueKey('language_dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('language_dropdown')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hindi (हिन्दी)').last);
+    await tester.pumpAndSettle();
+    expect(dependencies.profileController.language, AppLanguage.hindi);
+
+    // Toggle notification settings inline.
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('profile_notifications_switch')),
+      200,
+      scrollable: profileScroll,
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('profile_notifications_switch')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('profile_notifications_switch')));
+    await tester.pumpAndSettle();
+    expect(
+      dependencies.remindersController.preferences.notificationsEnabled,
+      isFalse,
+    );
   });
 }

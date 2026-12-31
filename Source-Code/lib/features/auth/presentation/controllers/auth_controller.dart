@@ -99,6 +99,32 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateProfile({
+    String? displayName,
+    String? email,
+  }) {
+    final trimmedName = displayName?.trim();
+    final trimmedEmail = email?.trim();
+    var changed = false;
+
+    if (trimmedName != null &&
+        trimmedName.isNotEmpty &&
+        trimmedName != _displayName) {
+      _displayName = trimmedName;
+      changed = true;
+    }
+    if (trimmedEmail != null &&
+        trimmedEmail.isNotEmpty &&
+        trimmedEmail != _userEmail) {
+      _userEmail = trimmedEmail;
+      changed = true;
+    }
+
+    if (changed) {
+      notifyListeners();
+    }
+  }
+
   void signOut() {
     if (!_isAuthenticated && !_isGuest) return;
     _isAuthenticated = false;

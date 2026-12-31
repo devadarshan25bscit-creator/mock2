@@ -26,6 +26,7 @@ class HomeScreen extends StatelessWidget {
     required this.remindersController,
     required this.quizController,
     required this.rewardsController,
+    required this.profileController,
     required this.themeController,
     required this.authController,
     super.key,
@@ -37,6 +38,7 @@ class HomeScreen extends StatelessWidget {
   final RemindersController remindersController;
   final QuizController quizController;
   final RewardsController rewardsController;
+  final ProfileController profileController;
   final ThemeController themeController;
   final AuthController authController;
 
@@ -132,6 +134,7 @@ class HomeScreen extends StatelessWidget {
               ),
               QuizScreen(quizController: quizController),
               SettingsScreen(
+                profileController: profileController,
                 themeController: themeController,
                 authController: authController,
                 remindersController: remindersController,

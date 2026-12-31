@@ -21,6 +21,7 @@ class AppDependencies {
     GuidesStorage? guidesStorage,
     RemindersStorage? remindersStorage,
     RewardsStorage? rewardsStorage,
+    ProfileStorage? profileStorage,
     AuthController? authController,
     OnboardingController? onboardingController,
     GuidesController? guidesController,
@@ -28,6 +29,7 @@ class AppDependencies {
     RemindersController? remindersController,
     QuizController? quizController,
     RewardsController? rewardsController,
+    ProfileController? profileController,
     ThemeController? themeController,
     HomeController? homeController,
   })  : itemRepository = itemRepository ?? InMemoryItemRepository(),
@@ -38,7 +40,8 @@ class AppDependencies {
         remindersController = remindersController ??
             RemindersController(storage: remindersStorage),
         quizController = quizController ?? QuizController(),
-        themeController = themeController ?? ThemeController(),
+        themeController =
+            themeController ?? ThemeController(null, profileStorage),
         homeController = homeController ?? HomeController() {
     this.assistantController =
         assistantController ?? AssistantController(this.guidesController.allGuides);
@@ -47,6 +50,11 @@ class AppDependencies {
           guidesController: this.guidesController,
           quizController: this.quizController,
           storage: rewardsStorage,
+        );
+    this.profileController = profileController ??
+        ProfileController(
+          authController: this.authController,
+          storage: profileStorage,
         );
     itemsController = ItemsController(this.itemRepository);
     unawaited(itemsController.loadItems());
@@ -60,6 +68,7 @@ class AppDependencies {
   final RemindersController remindersController;
   final QuizController quizController;
   late final RewardsController rewardsController;
+  late final ProfileController profileController;
   final ThemeController themeController;
   final HomeController homeController;
   late final ItemsController itemsController;
@@ -71,6 +80,7 @@ class AppDependencies {
     assistantController.dispose();
     remindersController.dispose();
     rewardsController.dispose();
+    profileController.dispose();
     quizController.dispose();
     homeController.dispose();
     itemsController.dispose();
