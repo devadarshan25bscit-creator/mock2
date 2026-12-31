@@ -1,18 +1,47 @@
 import 'package:flutter/material.dart';
 
-enum GuideCategory {
-  gettingStarted('Getting Started', Icons.rocket_launch_rounded),
-  validation('Validation', Icons.verified_rounded),
-  templates('Templates', Icons.dashboard_customize_rounded),
-  privacy('Privacy & Sync', Icons.shield_rounded);
+import '../../../../shared/widgets/app_icon_badge.dart';
 
-  const GuideCategory(this.label, this.icon);
+enum GuideCategory {
+  government(
+    'Government',
+    Icons.account_balance_rounded,
+    AppIconBadgeTone.primary,
+  ),
+  education(
+    'Education',
+    Icons.school_rounded,
+    AppIconBadgeTone.secondary,
+  ),
+  employment(
+    'Employment',
+    Icons.work_rounded,
+    AppIconBadgeTone.info,
+  ),
+  banking(
+    'Banking',
+    Icons.account_balance_wallet_rounded,
+    AppIconBadgeTone.success,
+  ),
+  certificates(
+    'Certificates',
+    Icons.workspace_premium_rounded,
+    AppIconBadgeTone.warning,
+  ),
+  personalDocuments(
+    'Personal Documents',
+    Icons.folder_shared_rounded,
+    AppIconBadgeTone.primary,
+  );
+
+  const GuideCategory(this.label, this.icon, this.tone);
 
   final String label;
   final IconData icon;
+  final AppIconBadgeTone tone;
 }
 
-/// Immutable guide article displayed on the Formly dashboard.
+/// Immutable form guide article displayed on the Formly dashboard and Explore.
 class GuideItem {
   const GuideItem({
     required this.id,

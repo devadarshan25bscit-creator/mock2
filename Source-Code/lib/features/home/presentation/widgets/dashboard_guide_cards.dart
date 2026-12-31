@@ -93,7 +93,7 @@ class FeaturedGuideCard extends StatelessWidget {
   }
 }
 
-/// Interactive category filter card.
+/// Interactive category filter card with distinct tone, icon, and guide count.
 class CategoryFilterCard extends StatelessWidget {
   const CategoryFilterCard({
     required this.category,
@@ -117,29 +117,33 @@ class CategoryFilterCard extends StatelessWidget {
           ? theme.colorScheme.primaryContainer
           : theme.colorScheme.surface,
       onTap: onTap,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.sm,
-      ),
+      padding: const EdgeInsets.all(AppSpacing.sm),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
           AppIconBadge(
             icon: category.icon,
-            tone: isSelected
-                ? AppIconBadgeTone.primary
-                : AppIconBadgeTone.secondary,
-            size: 32,
-            iconSize: 18,
+            tone: isSelected ? AppIconBadgeTone.primary : category.tone,
+            size: 38,
+            iconSize: 20,
           ),
           const SizedBox(width: AppSpacing.xs),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(category.label, style: theme.textTheme.titleSmall),
-              Text('$count guides', style: theme.textTheme.bodySmall),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  category.label,
+                  style: theme.textTheme.titleSmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  '$count guides',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ),
           ),
         ],
       ),

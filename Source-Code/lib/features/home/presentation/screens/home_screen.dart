@@ -281,21 +281,30 @@ class _DashboardTabState extends State<_DashboardTab> {
                   : null,
             ),
             const SizedBox(height: AppSpacing.xs),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final category in GuideCategory.values) ...[
-                    CategoryFilterCard(
-                      category: category,
-                      count: guides.countForCategory(category),
-                      isSelected: guides.selectedCategory == category,
-                      onTap: () => guides.toggleCategory(category),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.maxWidth >= 560 ? 3 : 2;
+                const spacing = AppSpacing.sm;
+                final itemWidth =
+                    (constraints.maxWidth - spacing * (columns - 1)) / columns;
+
+                return Wrap(
+                  spacing: spacing,
+                  runSpacing: spacing,
+                  children: [
+                    for (final category in GuideCategory.values)
+                      SizedBox(
+                        width: itemWidth,
+                        child: CategoryFilterCard(
+                          category: category,
+                          count: guides.countForCategory(category),
+                          isSelected: guides.selectedCategory == category,
+                          onTap: () => guides.toggleCategory(category),
+                        ),
+                      ),
                   ],
-                ],
-              ),
+                );
+              },
             ),
             const SizedBox(height: AppSpacing.lg),
             if (guides.filteredGuides.isEmpty)

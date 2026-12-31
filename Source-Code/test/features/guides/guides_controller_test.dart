@@ -3,36 +3,43 @@ import 'package:formly_app/features/guides/guides.dart';
 
 void main() {
   group('GuidesController', () {
-    test('filters guides by search query and category', () {
+    test('provides 6 categories and filters guides by search and category', () {
       final controller = GuidesController();
       addTearDown(controller.dispose);
 
-      expect(controller.featuredGuides.length, 3);
-      expect(controller.popularGuides.length, 3);
+      expect(GuideCategory.values.length, 6);
+      expect(controller.allGuides.length, 12);
+      expect(controller.featuredGuides.length, 4);
+      expect(controller.popularGuides.length, 4);
       expect(controller.recentlyViewedGuides.length, 2);
 
-      controller.setSearchQuery('validation');
+      controller.setSearchQuery('KYC');
       expect(controller.filteredGuides.length, 1);
       expect(
         controller.filteredGuides.first.title,
-        'Error-Free Input Validation',
+        'Bank Account & KYC Forms',
       );
 
       controller.clearFilters();
-      controller.toggleCategory(GuideCategory.templates);
-      expect(controller.filteredGuides.length, 1);
-      expect(controller.filteredGuides.first.id, 'g3');
+      controller.toggleCategory(GuideCategory.certificates);
+      expect(controller.filteredGuides.length, 2);
+      expect(
+        controller.filteredGuides.every(
+          (g) => g.category == GuideCategory.certificates,
+        ),
+        isTrue,
+      );
     });
 
     test('moves newly opened guide to top of recentlyViewedGuides', () {
       final controller = GuidesController();
       addTearDown(controller.dispose);
 
-      final templateGuide =
-          SampleGuides.all.firstWhere((g) => g.id == 'g3');
-      controller.markViewed(templateGuide);
+      final certGuide =
+          SampleGuides.all.firstWhere((g) => g.id == 'g10');
+      controller.markViewed(certGuide);
 
-      expect(controller.recentlyViewedGuides.first.id, 'g3');
+      expect(controller.recentlyViewedGuides.first.id, 'g10');
     });
   });
 }

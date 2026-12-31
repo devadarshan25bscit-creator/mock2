@@ -110,7 +110,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             children: [
                               AppIconBadge(
                                 icon: guide.icon,
-                                tone: AppIconBadgeTone.primary,
+                                tone: guide.category.tone,
                                 size: 42,
                                 iconSize: 22,
                               ),

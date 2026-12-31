@@ -10,7 +10,7 @@ class GuidesController extends ChangeNotifier {
     List<String>? initialRecentIds,
     Set<String>? initialSavedIds,
   })  : _guides = List<GuideItem>.unmodifiable(guides ?? SampleGuides.all),
-        _recentIds = List<String>.of(initialRecentIds ?? const ['g1', 'g4']),
+        _recentIds = List<String>.of(initialRecentIds ?? const ['g1', 'g7']),
         _savedIds = Set<String>.of(initialSavedIds ?? const {'g1'});
 
   final List<GuideItem> _guides;

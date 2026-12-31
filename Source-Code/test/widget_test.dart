@@ -241,7 +241,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Understanding Form Structure'), findsWidgets);
+    expect(find.text('Passport & National ID Forms'), findsWidgets);
 
     await tester.tap(
       find.descendant(
@@ -250,7 +250,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Understanding Form Structure'), findsWidgets);
+    expect(find.text('Passport & National ID Forms'), findsWidgets);
 
     await tester.tap(
       find.descendant(
@@ -347,12 +347,12 @@ void main() {
 
     expect(find.textContaining('Alex'), findsWidgets);
 
-    await tester.enterText(find.byType(TextFormField).first, 'Validation');
+    await tester.enterText(find.byType(TextFormField).first, 'KYC');
     await tester.pumpAndSettle();
 
     final guideFinder = find.descendant(
       of: find.byKey(const PageStorageKey('dashboard_scroll')),
-      matching: find.text('Error-Free Input Validation'),
+      matching: find.text('Bank Account & KYC Forms'),
     );
     await tester.scrollUntilVisible(
       guideFinder,
