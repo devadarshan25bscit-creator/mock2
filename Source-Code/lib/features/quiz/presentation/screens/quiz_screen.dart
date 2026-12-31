@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../domain/models/quiz_question.dart';
 import '../controllers/quiz_controller.dart';
 
-/// Interactive Formly mastery quiz tab with preserved progress.
+/// Interactive multiple-choice quiz covering Forms, Eligibility, Documents,
+/// and Application Procedures with topic filters and instant explanations.
 class QuizScreen extends StatelessWidget {
   const QuizScreen({
     required this.quizController,
@@ -27,11 +29,36 @@ class QuizScreen extends StatelessWidget {
         final total = quizController.questions.length;
         final current = quizController.currentIndex + 1;
         final selected = quizController.selectedOptionFor(question.id);
+        final isChecked = quizController.isCurrentChecked;
         final isLast = current == total;
 
         return ListView(
           key: const PageStorageKey('quiz_scroll'),
           children: [
+            SizedBox(
+              height: 40,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  ChoiceChip(
+                    label: const Text('All Topics'),
+                    selected: quizController.selectedTopic == null,
+                    onSelected: (_) => quizController.selectTopic(null),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  for (final topic in QuizTopic.values) ...[
+                    ChoiceChip(
+                      avatar: Icon(topic.icon, size: 16),
+                      label: Text(topic.label),
+                      selected: quizController.selectedTopic == topic,
+                      onSelected: (_) => quizController.selectTopic(topic),
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
             AppCard(
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
@@ -39,18 +66,28 @@ class QuizScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const AppIconBadge(
-                        icon: Icons.quiz_rounded,
+                      AppIconBadge(
+                        icon: question.topic.icon,
                         tone: AppIconBadgeTone.primary,
                         size: 36,
                         iconSize: 20,
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      Text(
-                        'Question $current of $total',
-                        style: theme.textTheme.titleSmall,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Question $current of $total',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            Text(
+                              question.topic.label,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
                       ),
-                      const Spacer(),
                       Text(
                         '${((current / total) * 100).round()}%',
                         style: theme.textTheme.labelMedium?.copyWith(
@@ -87,10 +124,19 @@ class QuizScreen extends StatelessWidget {
                     _OptionCard(
                       label: question.options[i],
                       isSelected: selected == i,
+                      isChecked: isChecked,
+                      isCorrectOption: i == question.correctIndex,
                       onTap: () => quizController.selectOption(i),
                     ),
                     if (i < question.options.length - 1)
                       const SizedBox(height: AppSpacing.sm),
+                  ],
+                  if (isChecked) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    _FeedbackBanner(
+                      isCorrect: selected == question.correctIndex,
+                      explanation: question.explanation,
+                    ),
                   ],
                 ],
               ),
@@ -104,6 +150,18 @@ class QuizScreen extends StatelessWidget {
                       label: 'Back',
                       variant: AppButtonVariant.outlined,
                       onPressed: quizController.previous,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                ],
+                if (!isChecked) ...[
+                  Expanded(
+                    child: AppButton(
+                      label: 'Check Answer',
+                      variant: AppButtonVariant.secondary,
+                      onPressed: quizController.canAdvance
+                          ? quizController.checkCurrentAnswer
+                          : null,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
@@ -133,44 +191,108 @@ class _OptionCard extends StatelessWidget {
   const _OptionCard({
     required this.label,
     required this.isSelected,
+    required this.isChecked,
+    required this.isCorrectOption,
     required this.onTap,
   });
 
   final String label;
   final bool isSelected;
+  final bool isChecked;
+  final bool isCorrectOption;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
+    Color bgColor;
+    IconData iconData;
+    Color iconColor;
+
+    if (isChecked && isCorrectOption) {
+      bgColor = AppColors.successTintLight;
+      iconData = Icons.check_circle_rounded;
+      iconColor = AppColors.success;
+    } else if (isChecked && isSelected && !isCorrectOption) {
+      bgColor = AppColors.errorTintLight;
+      iconData = Icons.cancel_rounded;
+      iconColor = AppColors.error;
+    } else if (isSelected) {
+      bgColor = theme.colorScheme.primaryContainer;
+      iconData = Icons.radio_button_checked_rounded;
+      iconColor = theme.colorScheme.primary;
+    } else {
+      bgColor = theme.colorScheme.surfaceContainerHighest;
+      iconData = Icons.radio_button_off_rounded;
+      iconColor = theme.colorScheme.onSurfaceVariant;
+    }
+
     return AppCard(
-      color: isSelected
-          ? theme.colorScheme.primaryContainer
-          : theme.colorScheme.surfaceContainerHighest,
-      onTap: onTap,
+      color: bgColor,
+      onTap: isChecked ? null : onTap,
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm,
       ),
       child: Row(
         children: [
-          Icon(
-            isSelected
-                ? Icons.radio_button_checked_rounded
-                : Icons.radio_button_off_rounded,
-            color: isSelected
-                ? theme.colorScheme.primary
-                : theme.colorScheme.onSurfaceVariant,
-          ),
+          Icon(iconData, color: iconColor),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
               label,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface,
+                color: isChecked && (isCorrectOption || isSelected)
+                    ? AppColors.lightTextPrimary
+                    : theme.colorScheme.onSurface,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FeedbackBanner extends StatelessWidget {
+  const _FeedbackBanner({
+    required this.isCorrect,
+    required this.explanation,
+  });
+
+  final bool isCorrect;
+  final String explanation;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isCorrect ? AppColors.success : AppColors.error;
+    final bg =
+        isCorrect ? AppColors.successTintLight : AppColors.errorTintLight;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: AppRadii.control,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            isCorrect ? Icons.check_circle_rounded : Icons.info_rounded,
+            size: 18,
+            color: color,
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              explanation,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.lightTextPrimary,
+                    fontWeight: FontWeight.w500,
+                  ),
             ),
           ),
         ],
@@ -228,6 +350,13 @@ class _QuizResultView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  q.topic.label,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(height: 2),
                 Text(q.prompt, style: theme.textTheme.titleSmall),
                 const SizedBox(height: AppSpacing.xs),
                 Text(

@@ -270,11 +270,32 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 12'), findsOneWidget);
+
+    // Filter by Eligibility topic, select & check an answer, and verify state persists.
+    await tester.tap(find.text('Eligibility'));
+    await tester.pumpAndSettle();
     expect(find.text('Question 1 of 3'), findsOneWidget);
 
-    // Select an answer, switch tabs, and verify quiz state is preserved.
-    await tester.tap(find.text('So labels remain visible even while typing'));
+    await tester.tap(find.text('A parent or legal guardian'));
     await tester.pumpAndSettle();
+    final checkButton = find.text('Check Answer');
+    await tester.scrollUntilVisible(
+      checkButton,
+      200,
+      scrollable: find.descendant(
+        of: find.byKey(const PageStorageKey('quiz_scroll')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.ensureVisible(checkButton);
+    await tester.pumpAndSettle();
+    await tester.tap(checkButton);
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('require parent or legal guardian consent'),
+      findsOneWidget,
+    );
 
     await tester.tap(
       find.descendant(
@@ -292,7 +313,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.radio_button_checked_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle_rounded), findsWidgets);
   });
 
   testWidgets('validates and creates a new item via form screen', (tester) async {
