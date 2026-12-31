@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
+import '../../data/guides_storage.dart';
 import '../../data/sample_guides.dart';
 import '../../domain/models/guide_item.dart';
 
@@ -27,18 +30,29 @@ enum GuideSortOption {
 
 /// Manages instant guide search, suggestions, recent searches, category filters,
 /// Explore filter/sort state, saved bookmarks, recently-viewed history,
-/// and interactive step-by-step progress per guide.
+/// interactive step progress, and document checklists with local persistence.
 class GuidesController extends ChangeNotifier {
   GuidesController({
     List<GuideItem>? guides,
+    GuidesStorage? storage,
     List<String>? initialRecentIds,
     Set<String>? initialSavedIds,
     List<String>? initialRecentSearches,
   })  : _guides = List<GuideItem>.unmodifiable(guides ?? SampleGuides.all),
-        _recentIds = List<String>.of(initialRecentIds ?? const ['g1', 'g7']),
-        _savedIds = Set<String>.of(initialSavedIds ?? const {'g1'}),
-        _recentSearches =
-            List<String>.of(initialRecentSearches ?? const ['Passport', 'KYC']);
+        _storage = storage ?? InMemoryGuidesStorage() {
+    final snapshot = _storage.load();
+    _recentIds = List<String>.of(initialRecentIds ?? snapshot.recentIds);
+    _savedIds = Set<String>.of(initialSavedIds ?? snapshot.savedIds);
+    _recentSearches =
+        List<String>.of(initialRecentSearches ?? snapshot.recentSearches);
+    for (final entry in snapshot.completedStepsByGuide.entries) {
+      _completedStepsByGuide[entry.key] = Set<int>.of(entry.value);
+    }
+    for (final entry in snapshot.documentStatusByGuide.entries) {
+      _documentStatusByGuide[entry.key] =
+          Map<int, DocumentStatus>.of(entry.value);
+    }
+  }
 
   static const List<String> defaultSuggestions = [
     'Passport',
@@ -51,9 +65,10 @@ class GuidesController extends ChangeNotifier {
   ];
 
   final List<GuideItem> _guides;
-  final List<String> _recentIds;
-  final Set<String> _savedIds;
-  final List<String> _recentSearches;
+  final GuidesStorage _storage;
+  late final List<String> _recentIds;
+  late final Set<String> _savedIds;
+  late final List<String> _recentSearches;
   final Map<String, Set<int>> _completedStepsByGuide = {};
   final Map<String, Map<int, DocumentStatus>> _documentStatusByGuide = {};
 
@@ -80,6 +95,13 @@ class GuidesController extends ChangeNotifier {
   List<GuideItem> get savedGuides =>
       _guides.where((g) => _savedIds.contains(g.id)).toList(growable: false);
 
+  /// Guides where the user has marked checklist documents or completed steps.
+  List<GuideItem> get guidesWithSavedChecklists {
+    return _guides.where((g) {
+      return completedStepCount(g.id) > 0 || hasAnyDocumentMarked(g.id);
+    }).toList(growable: false);
+  }
+
   bool isStepCompleted(String guideId, int stepIndex) {
     return _completedStepsByGuide[guideId]?.contains(stepIndex) ?? false;
   }
@@ -105,6 +127,7 @@ class GuidesController extends ChangeNotifier {
     if (!steps.add(stepIndex)) {
       steps.remove(stepIndex);
     }
+    _persist();
     notifyListeners();
   }
 
@@ -114,6 +137,7 @@ class GuidesController extends ChangeNotifier {
     _completedStepsByGuide
         .putIfAbsent(guide.id, () => <int>{})
         .add(nextIndex);
+    _persist();
     notifyListeners();
   }
 
@@ -121,6 +145,7 @@ class GuidesController extends ChangeNotifier {
     final steps = _completedStepsByGuide[guideId];
     if (steps == null || steps.isEmpty) return;
     steps.clear();
+    _persist();
     notifyListeners();
   }
 
@@ -149,6 +174,7 @@ class GuidesController extends ChangeNotifier {
     );
     final current = map[docIndex] ?? DocumentStatus.pending;
     map[docIndex] = current == status ? DocumentStatus.pending : status;
+    _persist();
     notifyListeners();
   }
 
@@ -156,6 +182,7 @@ class GuidesController extends ChangeNotifier {
     final map = _documentStatusByGuide[guideId];
     if (map == null || map.isEmpty) return;
     map.clear();
+    _persist();
     notifyListeners();
   }
 
@@ -303,6 +330,7 @@ class GuidesController extends ChangeNotifier {
     _searchQuery = trimmed;
     if (trimmed.isNotEmpty) {
       _recordRecentSearch(trimmed);
+      _persist();
     }
     notifyListeners();
   }
@@ -311,11 +339,13 @@ class GuidesController extends ChangeNotifier {
     final trimmed = query.trim();
     if (trimmed.isEmpty) return;
     _recordRecentSearch(trimmed);
+    _persist();
     notifyListeners();
   }
 
   void removeRecentSearch(String query) {
     if (_recentSearches.remove(query)) {
+      _persist();
       notifyListeners();
     }
   }
@@ -323,6 +353,7 @@ class GuidesController extends ChangeNotifier {
   void clearRecentSearches() {
     if (_recentSearches.isEmpty) return;
     _recentSearches.clear();
+    _persist();
     notifyListeners();
   }
 
@@ -354,6 +385,7 @@ class GuidesController extends ChangeNotifier {
     if (!_savedIds.add(guide.id)) {
       _savedIds.remove(guide.id);
     }
+    _persist();
     notifyListeners();
   }
 
@@ -363,6 +395,27 @@ class GuidesController extends ChangeNotifier {
     if (_recentIds.length > 5) {
       _recentIds.removeLast();
     }
+    _persist();
     notifyListeners();
+  }
+
+  void _persist() {
+    unawaited(
+      _storage.save(
+        GuidesSnapshot(
+          savedIds: Set<String>.of(_savedIds),
+          recentIds: List<String>.of(_recentIds),
+          recentSearches: List<String>.of(_recentSearches),
+          completedStepsByGuide: {
+            for (final entry in _completedStepsByGuide.entries)
+              entry.key: Set<int>.of(entry.value),
+          },
+          documentStatusByGuide: {
+            for (final entry in _documentStatusByGuide.entries)
+              entry.key: Map<int, DocumentStatus>.of(entry.value),
+          },
+        ),
+      ),
+    );
   }
 }

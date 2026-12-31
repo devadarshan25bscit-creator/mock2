@@ -15,6 +15,7 @@ import '../features/settings/settings.dart';
 class AppDependencies {
   AppDependencies({
     ItemRepository? itemRepository,
+    GuidesStorage? guidesStorage,
     AuthController? authController,
     OnboardingController? onboardingController,
     GuidesController? guidesController,
@@ -24,7 +25,8 @@ class AppDependencies {
   })  : itemRepository = itemRepository ?? InMemoryItemRepository(),
         authController = authController ?? AuthController(),
         onboardingController = onboardingController ?? OnboardingController(),
-        guidesController = guidesController ?? GuidesController(),
+        guidesController =
+            guidesController ?? GuidesController(storage: guidesStorage),
         quizController = quizController ?? QuizController(),
         themeController = themeController ?? ThemeController(),
         homeController = homeController ?? HomeController() {

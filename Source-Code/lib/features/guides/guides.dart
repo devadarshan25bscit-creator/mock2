@@ -1,3 +1,4 @@
+export 'data/guides_storage.dart';
 export 'data/sample_guides.dart';
 export 'domain/models/guide_item.dart';
 export 'presentation/controllers/guides_controller.dart';

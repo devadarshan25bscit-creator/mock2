@@ -260,6 +260,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Bookmarked Guides'), findsOneWidget);
     expect(find.text('Passport & National ID Forms'), findsWidgets);
 
     await tester.tap(
