@@ -52,6 +52,18 @@ class GuideOfficialLink {
   final String url;
 }
 
+/// User-tracked readiness status for a required application document.
+enum DocumentStatus {
+  pending('Pending'),
+  ready('Ready'),
+  missing('Missing'),
+  notApplicable('N/A');
+
+  const DocumentStatus(this.label);
+
+  final String label;
+}
+
 /// A single actionable step in an interactive application guide.
 class GuideStep {
   const GuideStep({

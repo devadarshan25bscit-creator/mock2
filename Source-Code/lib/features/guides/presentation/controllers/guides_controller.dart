@@ -55,6 +55,7 @@ class GuidesController extends ChangeNotifier {
   final Set<String> _savedIds;
   final List<String> _recentSearches;
   final Map<String, Set<int>> _completedStepsByGuide = {};
+  final Map<String, Map<int, DocumentStatus>> _documentStatusByGuide = {};
 
   String _searchQuery = '';
   GuideCategory? _selectedCategory;
@@ -120,6 +121,41 @@ class GuidesController extends ChangeNotifier {
     final steps = _completedStepsByGuide[guideId];
     if (steps == null || steps.isEmpty) return;
     steps.clear();
+    notifyListeners();
+  }
+
+  DocumentStatus documentStatus(String guideId, int docIndex) {
+    return _documentStatusByGuide[guideId]?[docIndex] ?? DocumentStatus.pending;
+  }
+
+  int countDocumentsWithStatus(GuideItem guide, DocumentStatus status) {
+    var count = 0;
+    for (var i = 0; i < guide.requiredDocuments.length; i++) {
+      if (documentStatus(guide.id, i) == status) count++;
+    }
+    return count;
+  }
+
+  bool hasAnyDocumentMarked(String guideId) {
+    final map = _documentStatusByGuide[guideId];
+    if (map == null || map.isEmpty) return false;
+    return map.values.any((s) => s != DocumentStatus.pending);
+  }
+
+  void setDocumentStatus(String guideId, int docIndex, DocumentStatus status) {
+    final map = _documentStatusByGuide.putIfAbsent(
+      guideId,
+      () => <int, DocumentStatus>{},
+    );
+    final current = map[docIndex] ?? DocumentStatus.pending;
+    map[docIndex] = current == status ? DocumentStatus.pending : status;
+    notifyListeners();
+  }
+
+  void resetDocumentStatuses(String guideId) {
+    final map = _documentStatusByGuide[guideId];
+    if (map == null || map.isEmpty) return;
+    map.clear();
     notifyListeners();
   }
 

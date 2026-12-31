@@ -404,6 +404,23 @@ void main() {
     );
     expect(find.text('Form Purpose'), findsOneWidget);
     await tester.scrollUntilVisible(
+      find.text('Required Documents'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('0 Ready'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Ready').first,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Ready').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ready').first);
+    await tester.pumpAndSettle();
+    expect(find.text('1 Ready'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
       find.text('Official Links'),
       250,
       scrollable: find.byType(Scrollable).first,

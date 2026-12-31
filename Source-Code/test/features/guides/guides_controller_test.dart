@@ -105,5 +105,40 @@ void main() {
       expect(controller.completedStepCount(guide.id), 0);
       expect(controller.nextIncompleteStepIndex(guide), 0);
     });
+
+    test('tracks document readiness as ready, missing, or notApplicable', () {
+      final controller = GuidesController();
+      addTearDown(controller.dispose);
+
+      final guide = SampleGuides.all.first;
+      expect(controller.documentStatus(guide.id, 0), DocumentStatus.pending);
+
+      controller.setDocumentStatus(guide.id, 0, DocumentStatus.ready);
+      controller.setDocumentStatus(guide.id, 1, DocumentStatus.missing);
+      controller.setDocumentStatus(guide.id, 2, DocumentStatus.notApplicable);
+
+      expect(
+        controller.countDocumentsWithStatus(guide, DocumentStatus.ready),
+        1,
+      );
+      expect(
+        controller.countDocumentsWithStatus(guide, DocumentStatus.missing),
+        1,
+      );
+      expect(
+        controller.countDocumentsWithStatus(
+          guide,
+          DocumentStatus.notApplicable,
+        ),
+        1,
+      );
+
+      // Tapping same status again resets to pending
+      controller.setDocumentStatus(guide.id, 0, DocumentStatus.ready);
+      expect(controller.documentStatus(guide.id, 0), DocumentStatus.pending);
+
+      controller.resetDocumentStatuses(guide.id);
+      expect(controller.hasAnyDocumentMarked(guide.id), isFalse);
+    });
   });
 }

@@ -297,12 +297,28 @@ class GuideDetailScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
 
-              // Required Documents
+              // Required Documents (Interactive Ready / Missing / N/A Checklist)
               _DetailSectionCard(
                 icon: Icons.description_rounded,
                 tone: AppIconBadgeTone.info,
                 title: 'Required Documents',
-                child: _ChecklistRows(items: guide.requiredDocuments),
+                trailing: guidesController.hasAnyDocumentMarked(guide.id)
+                    ? TextButton(
+                        onPressed: () =>
+                            guidesController.resetDocumentStatuses(guide.id),
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(0, 32),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.xs,
+                          ),
+                        ),
+                        child: const Text('Reset'),
+                      )
+                    : null,
+                child: _InteractiveDocumentChecklist(
+                  guide: guide,
+                  controller: guidesController,
+                ),
               ),
               const SizedBox(height: AppSpacing.md),
 
@@ -454,12 +470,14 @@ class _DetailSectionCard extends StatelessWidget {
     required this.tone,
     required this.title,
     required this.child,
+    this.trailing,
   });
 
   final IconData icon;
   final AppIconBadgeTone tone;
   final String title;
   final Widget child;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -477,7 +495,13 @@ class _DetailSectionCard extends StatelessWidget {
                 iconSize: 18,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              ?trailing,
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -524,35 +548,226 @@ class _BulletList extends StatelessWidget {
   }
 }
 
-class _ChecklistRows extends StatelessWidget {
-  const _ChecklistRows({required this.items});
+class _InteractiveDocumentChecklist extends StatelessWidget {
+  const _InteractiveDocumentChecklist({
+    required this.guide,
+    required this.controller,
+  });
 
-  final List<String> items;
+  final GuideItem guide;
+  final GuidesController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final readyCount =
+        controller.countDocumentsWithStatus(guide, DocumentStatus.ready);
+    final missingCount =
+        controller.countDocumentsWithStatus(guide, DocumentStatus.missing);
+    final naCount = controller.countDocumentsWithStatus(
+      guide,
+      DocumentStatus.notApplicable,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: [
+            _StatusSummaryPill(
+              label: '$readyCount Ready',
+              color: AppColors.success,
+              bgColor: AppColors.successTintLight,
+            ),
+            _StatusSummaryPill(
+              label: '$missingCount Missing',
+              color: AppColors.error,
+              bgColor: AppColors.errorTintLight,
+            ),
+            _StatusSummaryPill(
+              label: '$naCount N/A',
+              color: AppColors.lightTextSecondary,
+              bgColor: AppColors.lightSurfaceMuted,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        for (var i = 0; i < guide.requiredDocuments.length; i++) ...[
+          _DocumentChecklistItem(
+            documentName: guide.requiredDocuments[i],
+            status: controller.documentStatus(guide.id, i),
+            onSelectStatus: (status) =>
+                controller.setDocumentStatus(guide.id, i, status),
+          ),
+          if (i < guide.requiredDocuments.length - 1) ...[
+            const SizedBox(height: AppSpacing.xs),
+            const Divider(),
+            const SizedBox(height: AppSpacing.xs),
+          ],
+        ],
+      ],
+    );
+  }
+}
+
+class _StatusSummaryPill extends StatelessWidget {
+  const _StatusSummaryPill({
+    required this.label,
+    required this.color,
+    required this.bgColor,
+  });
+
+  final String label;
+  final Color color;
+  final Color bgColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(AppRadii.pill),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color),
+      ),
+    );
+  }
+}
+
+class _DocumentChecklistItem extends StatelessWidget {
+  const _DocumentChecklistItem({
+    required this.documentName,
+    required this.status,
+    required this.onSelectStatus,
+  });
+
+  final String documentName;
+  final DocumentStatus status;
+  final ValueChanged<DocumentStatus> onSelectStatus;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isNa = status == DocumentStatus.notApplicable;
+
+    final (icon, iconColor) = switch (status) {
+      DocumentStatus.ready => (Icons.check_circle_rounded, AppColors.success),
+      DocumentStatus.missing => (Icons.cancel_rounded, AppColors.error),
+      DocumentStatus.notApplicable => (
+          Icons.do_not_disturb_on_rounded,
+          theme.colorScheme.onSurfaceVariant,
+        ),
+      DocumentStatus.pending => (
+          Icons.radio_button_unchecked_rounded,
+          theme.colorScheme.onSurfaceVariant,
+        ),
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 18, color: iconColor),
+            const SizedBox(width: AppSpacing.xs),
+            Expanded(
+              child: Text(
+                documentName,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: isNa
+                      ? theme.colorScheme.onSurfaceVariant
+                      : theme.colorScheme.onSurface,
+                  decoration: isNa ? TextDecoration.lineThrough : null,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Wrap(
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: [
+            _StatusChoicePill(
+              label: DocumentStatus.ready.label,
+              isSelected: status == DocumentStatus.ready,
+              selectedColor: AppColors.success,
+              selectedBg: AppColors.successTintLight,
+              onTap: () => onSelectStatus(DocumentStatus.ready),
+            ),
+            _StatusChoicePill(
+              label: DocumentStatus.missing.label,
+              isSelected: status == DocumentStatus.missing,
+              selectedColor: AppColors.error,
+              selectedBg: AppColors.errorTintLight,
+              onTap: () => onSelectStatus(DocumentStatus.missing),
+            ),
+            _StatusChoicePill(
+              label: DocumentStatus.notApplicable.label,
+              isSelected: status == DocumentStatus.notApplicable,
+              selectedColor: theme.colorScheme.onSurface,
+              selectedBg: theme.colorScheme.surfaceContainerHighest,
+              onTap: () => onSelectStatus(DocumentStatus.notApplicable),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _StatusChoicePill extends StatelessWidget {
+  const _StatusChoicePill({
+    required this.label,
+    required this.isSelected,
+    required this.selectedColor,
+    required this.selectedBg,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool isSelected;
+  final Color selectedColor;
+  final Color selectedBg;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Column(
-      children: [
-        for (var i = 0; i < items.length; i++) ...[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.check_circle_outline_rounded,
-                size: 18,
-                color: theme.colorScheme.primary,
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: Text(items[i], style: theme.textTheme.bodyMedium),
-              ),
-            ],
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xxs + 2,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected ? selectedBg : theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+          border: Border.all(
+            color:
+                isSelected ? selectedColor : theme.colorScheme.outlineVariant,
           ),
-          if (i < items.length - 1) const SizedBox(height: AppSpacing.xs),
-        ],
-      ],
+        ),
+        child: Text(
+          label,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: isSelected
+                ? selectedColor
+                : theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ),
     );
   }
 }
