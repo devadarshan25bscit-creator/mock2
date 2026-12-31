@@ -8,6 +8,7 @@ import '../features/items/items.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/quiz/quiz.dart';
 import '../features/reminders/reminders.dart';
+import '../features/rewards/rewards.dart';
 import '../features/settings/settings.dart';
 
 /// Lightweight composition root wiring repositories and controllers together.
@@ -19,12 +20,14 @@ class AppDependencies {
     ItemRepository? itemRepository,
     GuidesStorage? guidesStorage,
     RemindersStorage? remindersStorage,
+    RewardsStorage? rewardsStorage,
     AuthController? authController,
     OnboardingController? onboardingController,
     GuidesController? guidesController,
     AssistantController? assistantController,
     RemindersController? remindersController,
     QuizController? quizController,
+    RewardsController? rewardsController,
     ThemeController? themeController,
     HomeController? homeController,
   })  : itemRepository = itemRepository ?? InMemoryItemRepository(),
@@ -39,6 +42,12 @@ class AppDependencies {
         homeController = homeController ?? HomeController() {
     this.assistantController =
         assistantController ?? AssistantController(this.guidesController.allGuides);
+    this.rewardsController = rewardsController ??
+        RewardsController(
+          guidesController: this.guidesController,
+          quizController: this.quizController,
+          storage: rewardsStorage,
+        );
     itemsController = ItemsController(this.itemRepository);
     unawaited(itemsController.loadItems());
   }
@@ -50,6 +59,7 @@ class AppDependencies {
   late final AssistantController assistantController;
   final RemindersController remindersController;
   final QuizController quizController;
+  late final RewardsController rewardsController;
   final ThemeController themeController;
   final HomeController homeController;
   late final ItemsController itemsController;
@@ -60,6 +70,7 @@ class AppDependencies {
     guidesController.dispose();
     assistantController.dispose();
     remindersController.dispose();
+    rewardsController.dispose();
     quizController.dispose();
     homeController.dispose();
     itemsController.dispose();

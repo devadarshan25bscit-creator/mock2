@@ -10,6 +10,7 @@ import '../../../auth/auth.dart';
 import '../../../guides/guides.dart';
 import '../../../quiz/quiz.dart';
 import '../../../reminders/reminders.dart';
+import '../../../rewards/rewards.dart';
 import '../controllers/theme_controller.dart';
 import '../widgets/personal_dashboard_section.dart';
 
@@ -21,6 +22,7 @@ class SettingsScreen extends StatelessWidget {
     required this.remindersController,
     required this.guidesController,
     required this.quizController,
+    required this.rewardsController,
     super.key,
   });
 
@@ -29,6 +31,7 @@ class SettingsScreen extends StatelessWidget {
   final RemindersController remindersController;
   final GuidesController guidesController;
   final QuizController quizController;
+  final RewardsController rewardsController;
 
   String get _platformLabel {
     if (kIsWeb) return 'Web';
@@ -65,6 +68,7 @@ class SettingsScreen extends StatelessWidget {
             PersonalDashboardSection(
               guidesController: guidesController,
               quizController: quizController,
+              rewardsController: rewardsController,
             ),
             const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.accountSection),

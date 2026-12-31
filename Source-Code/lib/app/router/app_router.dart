@@ -71,6 +71,7 @@ class AppRouter {
             guidesController: _dependencies.guidesController,
             remindersController: _dependencies.remindersController,
             quizController: _dependencies.quizController,
+            rewardsController: _dependencies.rewardsController,
             themeController: _dependencies.themeController,
             authController: _dependencies.authController,
           ),

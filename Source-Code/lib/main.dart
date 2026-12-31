@@ -6,6 +6,7 @@ import 'app/app.dart';
 import 'app/app_dependencies.dart';
 import 'features/guides/guides.dart';
 import 'features/reminders/reminders.dart';
+import 'features/rewards/rewards.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +24,7 @@ Future<void> main() async {
   final dependencies = AppDependencies(
     guidesStorage: SharedPreferencesGuidesStorage(preferences),
     remindersStorage: SharedPreferencesRemindersStorage(preferences),
+    rewardsStorage: SharedPreferencesRewardsStorage(preferences),
   );
 
   runApp(FormlyApp(dependencies: dependencies));

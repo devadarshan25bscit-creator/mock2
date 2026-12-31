@@ -315,6 +315,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Personal Dashboard'), findsOneWidget);
     expect(find.text('Learning Progress'), findsOneWidget);
+    expect(find.text('1-Day Streak'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Achievement Badges'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('profile_scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Achievement Badges'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text(AppStrings.themeModeLabel),
       200,

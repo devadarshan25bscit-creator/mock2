@@ -10,6 +10,7 @@ import '../../../guides/guides.dart';
 import '../../../items/items.dart';
 import '../../../quiz/quiz.dart';
 import '../../../reminders/reminders.dart';
+import '../../../rewards/rewards.dart';
 import '../../../settings/settings.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/dashboard_greeting_card.dart';
@@ -24,6 +25,7 @@ class HomeScreen extends StatelessWidget {
     required this.guidesController,
     required this.remindersController,
     required this.quizController,
+    required this.rewardsController,
     required this.themeController,
     required this.authController,
     super.key,
@@ -34,6 +36,7 @@ class HomeScreen extends StatelessWidget {
   final GuidesController guidesController;
   final RemindersController remindersController;
   final QuizController quizController;
+  final RewardsController rewardsController;
   final ThemeController themeController;
   final AuthController authController;
 
@@ -134,6 +137,7 @@ class HomeScreen extends StatelessWidget {
                 remindersController: remindersController,
                 guidesController: guidesController,
                 quizController: quizController,
+                rewardsController: rewardsController,
               ),
             ],
           ),
