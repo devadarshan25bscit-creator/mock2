@@ -7,8 +7,11 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../../auth/auth.dart';
+import '../../../guides/guides.dart';
+import '../../../quiz/quiz.dart';
 import '../../../reminders/reminders.dart';
 import '../controllers/theme_controller.dart';
+import '../widgets/personal_dashboard_section.dart';
 
 /// Application settings screen featuring account session, theme switching, and info.
 class SettingsScreen extends StatelessWidget {
@@ -16,12 +19,16 @@ class SettingsScreen extends StatelessWidget {
     required this.themeController,
     required this.authController,
     required this.remindersController,
+    required this.guidesController,
+    required this.quizController,
     super.key,
   });
 
   final ThemeController themeController;
   final AuthController authController;
   final RemindersController remindersController;
+  final GuidesController guidesController;
+  final QuizController quizController;
 
   String get _platformLabel {
     if (kIsWeb) return 'Web';
@@ -53,7 +60,13 @@ class SettingsScreen extends StatelessWidget {
             : (authController.userEmail ?? 'Signed in');
 
         return ListView(
+          key: const PageStorageKey('profile_scroll'),
           children: [
+            PersonalDashboardSection(
+              guidesController: guidesController,
+              quizController: quizController,
+            ),
+            const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.accountSection),
             const SizedBox(height: AppSpacing.xs),
             AppCard(

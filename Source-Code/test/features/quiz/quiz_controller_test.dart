@@ -50,6 +50,10 @@ void main() {
 
       expect(controller.isCompleted, isTrue);
       expect(controller.score, 2);
+      expect(controller.quizzesCompleted, 1);
+      expect(controller.lastScore, 2);
+      expect(controller.lastTotal, 3);
+      expect(controller.bestPercent, 67);
       expect(controller.missedQuestions.length, 1);
       expect(controller.topicSummaries.length, 1);
       expect(controller.topicSummaries.first.correct, 2);

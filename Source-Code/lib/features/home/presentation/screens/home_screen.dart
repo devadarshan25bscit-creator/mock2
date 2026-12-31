@@ -108,6 +108,7 @@ class HomeScreen extends StatelessWidget {
                     Navigator.of(context).pushNamed(AppRoutes.items),
                 onOpenReminders: () =>
                     Navigator.of(context).pushNamed(AppRoutes.reminders),
+                onOpenProfile: () => homeController.selectTab(4),
                 onCreateItem: () =>
                     Navigator.of(context).pushNamed(AppRoutes.itemForm),
               ),
@@ -121,6 +122,8 @@ class HomeScreen extends StatelessWidget {
                 themeController: themeController,
                 authController: authController,
                 remindersController: remindersController,
+                guidesController: guidesController,
+                quizController: quizController,
               ),
             ],
           ),
@@ -173,6 +176,7 @@ class _DashboardTab extends StatefulWidget {
     required this.onQuiz,
     required this.onBrowseItems,
     required this.onOpenReminders,
+    required this.onOpenProfile,
     required this.onCreateItem,
   });
 
@@ -183,6 +187,7 @@ class _DashboardTab extends StatefulWidget {
   final VoidCallback onQuiz;
   final VoidCallback onBrowseItems;
   final VoidCallback onOpenReminders;
+  final VoidCallback onOpenProfile;
   final VoidCallback onCreateItem;
 
   @override
@@ -267,6 +272,12 @@ class _DashboardTabState extends State<_DashboardTab> {
                   label: 'Reminders',
                   tone: AppIconBadgeTone.warning,
                   onTap: widget.onOpenReminders,
+                ),
+                QuickActionChipCard(
+                  icon: Icons.insights_rounded,
+                  label: 'My Progress',
+                  tone: AppIconBadgeTone.primary,
+                  onTap: widget.onOpenProfile,
                 ),
               ],
             ),

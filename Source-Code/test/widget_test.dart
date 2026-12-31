@@ -163,6 +163,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final profileScroll = find.descendant(
+      of: find.byKey(const PageStorageKey('profile_scroll')),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(
+      find.text(AppStrings.signOut),
+      200,
+      scrollable: profileScroll.first,
+    );
     expect(find.text('Taylor'), findsOneWidget);
     await tester.tap(find.text(AppStrings.signOut));
     await tester.pumpAndSettle();
@@ -304,6 +313,18 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Personal Dashboard'), findsOneWidget);
+    expect(find.text('Learning Progress'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text(AppStrings.themeModeLabel),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('profile_scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text(AppStrings.themeModeLabel), findsOneWidget);
 
     await tester.tap(
@@ -571,7 +592,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(AppStrings.themeDark));
+    final darkButton = find.text(AppStrings.themeDark);
+    await tester.scrollUntilVisible(
+      darkButton,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('profile_scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(darkButton);
     await tester.pumpAndSettle();
 
     expect(dependencies.themeController.themeMode, ThemeMode.dark);
@@ -694,7 +726,7 @@ void main() {
     await tester.tap(find.text('Finish Quiz'));
     await tester.pumpAndSettle();
 
-    expect(find.text('67%'), findsOneWidget);
+    expect(find.text('67%'), findsWidgets);
     expect(find.text('2 Correct'), findsOneWidget);
     expect(find.text('1 Missed'), findsOneWidget);
 

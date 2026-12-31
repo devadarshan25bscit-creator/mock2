@@ -102,6 +102,35 @@ class GuidesController extends ChangeNotifier {
     }).toList(growable: false);
   }
 
+  /// Guides where all interactive steps have been completed.
+  List<GuideItem> get completedGuides {
+    return _guides.where((g) {
+      return g.steps.isNotEmpty && completedStepCount(g.id) == g.steps.length;
+    }).toList(growable: false);
+  }
+
+  int get totalStepsCompleted {
+    var total = 0;
+    for (final g in _guides) {
+      total += completedStepCount(g.id);
+    }
+    return total;
+  }
+
+  int get totalStepsAvailable {
+    var total = 0;
+    for (final g in _guides) {
+      total += g.steps.length;
+    }
+    return total;
+  }
+
+  double get overallStepProgress {
+    final available = totalStepsAvailable;
+    if (available == 0) return 0;
+    return totalStepsCompleted / available;
+  }
+
   bool isStepCompleted(String guideId, int stepIndex) {
     return _completedStepsByGuide[guideId]?.contains(stepIndex) ?? false;
   }

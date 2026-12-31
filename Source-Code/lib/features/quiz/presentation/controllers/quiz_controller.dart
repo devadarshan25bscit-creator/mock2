@@ -33,9 +33,17 @@ class QuizController extends ChangeNotifier {
   List<QuizQuestion>? _customSubset;
   int _currentIndex = 0;
   bool _isCompleted = false;
+  int _quizzesCompleted = 0;
+  int? _lastScore;
+  int? _lastTotal;
+  int _bestPercent = 0;
 
   QuizTopic? get selectedTopic => _selectedTopic;
   bool get isRetryingMissed => _customSubset != null;
+  int get quizzesCompleted => _quizzesCompleted;
+  int? get lastScore => _lastScore;
+  int? get lastTotal => _lastTotal;
+  int get bestPercent => _bestPercent;
 
   List<QuizQuestion> get questions {
     if (_customSubset != null) return _customSubset!;
@@ -124,6 +132,13 @@ class QuizController extends ChangeNotifier {
       _currentIndex++;
     } else {
       _isCompleted = true;
+      _quizzesCompleted++;
+      _lastScore = score;
+      _lastTotal = questions.length;
+      final pct = (accuracy * 100).round();
+      if (pct > _bestPercent) {
+        _bestPercent = pct;
+      }
     }
     notifyListeners();
   }

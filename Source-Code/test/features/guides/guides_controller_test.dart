@@ -100,6 +100,9 @@ void main() {
       expect(controller.completedStepCount(guide.id), 3);
       expect(controller.progressForGuide(guide), 1.0);
       expect(controller.nextIncompleteStepIndex(guide), isNull);
+      expect(controller.completedGuides.map((g) => g.id), contains(guide.id));
+      expect(controller.totalStepsCompleted, 3);
+      expect(controller.overallStepProgress, greaterThan(0));
 
       controller.resetGuideProgress(guide.id);
       expect(controller.completedStepCount(guide.id), 0);
