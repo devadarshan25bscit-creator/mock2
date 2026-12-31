@@ -7,6 +7,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../../auth/auth.dart';
+import '../../../reminders/reminders.dart';
 import '../controllers/theme_controller.dart';
 
 /// Application settings screen featuring account session, theme switching, and info.
@@ -14,11 +15,13 @@ class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
     required this.themeController,
     required this.authController,
+    required this.remindersController,
     super.key,
   });
 
   final ThemeController themeController;
   final AuthController authController;
+  final RemindersController remindersController;
 
   String get _platformLabel {
     if (kIsWeb) return 'Web';
@@ -36,7 +39,11 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([themeController, authController]),
+      listenable: Listenable.merge([
+        themeController,
+        authController,
+        remindersController,
+      ]),
       builder: (context, _) {
         final accountTitle = authController.displayName ??
             authController.userEmail ??
@@ -65,6 +72,29 @@ class SettingsScreen extends StatelessWidget {
                   icon: const Icon(Icons.logout_rounded, size: 18),
                   label: const Text(AppStrings.signOut),
                 ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            const SectionHeader(title: 'Notifications'),
+            const SizedBox(height: AppSpacing.xs),
+            AppCard(
+              padding: EdgeInsets.zero,
+              child: ListTile(
+                leading: const AppIconBadge(
+                  icon: Icons.notifications_active_rounded,
+                  tone: AppIconBadgeTone.warning,
+                  size: 36,
+                  iconSize: 20,
+                ),
+                title: const Text('Reminders & Preferences'),
+                subtitle: Text(
+                  remindersController.preferences.notificationsEnabled
+                      ? '${remindersController.activeCount} active reminders'
+                      : 'Notifications paused',
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.reminders),
               ),
             ),
             const SizedBox(height: AppSpacing.lg),

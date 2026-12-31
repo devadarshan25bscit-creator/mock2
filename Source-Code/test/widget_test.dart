@@ -555,4 +555,42 @@ void main() {
 
     expect(dependencies.themeController.themeMode, ThemeMode.dark);
   });
+
+  testWidgets('opens Reminders & Preferences and manages notification prefs',
+      (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(initiallyAuthenticated: true),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.reminders,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Notification Preferences'), findsOneWidget);
+    expect(find.text('Deadline Reminders'), findsOneWidget);
+    expect(find.text('Incomplete Checklists'), findsOneWidget);
+    expect(find.text('Saved Application Tasks'), findsOneWidget);
+
+    await tester.tap(find.text('48h'));
+    await tester.pumpAndSettle();
+    expect(dependencies.remindersController.preferences.leadTimeHours, 48);
+
+    final quickChip = find.textContaining('Review Passport');
+    await tester.scrollUntilVisible(
+      quickChip,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(quickChip.first);
+    await tester.pumpAndSettle();
+    await tester.tap(quickChip.first);
+    await tester.pumpAndSettle();
+
+    expect(dependencies.remindersController.activeCount, 1);
+  });
 }

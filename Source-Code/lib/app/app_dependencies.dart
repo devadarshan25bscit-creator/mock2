@@ -6,6 +6,7 @@ import '../features/home/home.dart';
 import '../features/items/items.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/quiz/quiz.dart';
+import '../features/reminders/reminders.dart';
 import '../features/settings/settings.dart';
 
 /// Lightweight composition root wiring repositories and controllers together.
@@ -16,9 +17,11 @@ class AppDependencies {
   AppDependencies({
     ItemRepository? itemRepository,
     GuidesStorage? guidesStorage,
+    RemindersStorage? remindersStorage,
     AuthController? authController,
     OnboardingController? onboardingController,
     GuidesController? guidesController,
+    RemindersController? remindersController,
     QuizController? quizController,
     ThemeController? themeController,
     HomeController? homeController,
@@ -27,6 +30,8 @@ class AppDependencies {
         onboardingController = onboardingController ?? OnboardingController(),
         guidesController =
             guidesController ?? GuidesController(storage: guidesStorage),
+        remindersController = remindersController ??
+            RemindersController(storage: remindersStorage),
         quizController = quizController ?? QuizController(),
         themeController = themeController ?? ThemeController(),
         homeController = homeController ?? HomeController() {
@@ -38,6 +43,7 @@ class AppDependencies {
   final AuthController authController;
   final OnboardingController onboardingController;
   final GuidesController guidesController;
+  final RemindersController remindersController;
   final QuizController quizController;
   final ThemeController themeController;
   final HomeController homeController;
@@ -47,6 +53,7 @@ class AppDependencies {
     authController.dispose();
     onboardingController.dispose();
     guidesController.dispose();
+    remindersController.dispose();
     quizController.dispose();
     homeController.dispose();
     itemsController.dispose();

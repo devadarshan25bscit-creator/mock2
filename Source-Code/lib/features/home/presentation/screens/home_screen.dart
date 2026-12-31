@@ -9,6 +9,7 @@ import '../../../auth/auth.dart';
 import '../../../guides/guides.dart';
 import '../../../items/items.dart';
 import '../../../quiz/quiz.dart';
+import '../../../reminders/reminders.dart';
 import '../../../settings/settings.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/dashboard_greeting_card.dart';
@@ -21,6 +22,7 @@ class HomeScreen extends StatelessWidget {
     required this.homeController,
     required this.itemsController,
     required this.guidesController,
+    required this.remindersController,
     required this.quizController,
     required this.themeController,
     required this.authController,
@@ -30,6 +32,7 @@ class HomeScreen extends StatelessWidget {
   final HomeController homeController;
   final ItemsController itemsController;
   final GuidesController guidesController;
+  final RemindersController remindersController;
   final QuizController quizController;
   final ThemeController themeController;
   final AuthController authController;
@@ -103,6 +106,8 @@ class HomeScreen extends StatelessWidget {
                 onQuiz: () => homeController.selectTab(3),
                 onBrowseItems: () =>
                     Navigator.of(context).pushNamed(AppRoutes.items),
+                onOpenReminders: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.reminders),
                 onCreateItem: () =>
                     Navigator.of(context).pushNamed(AppRoutes.itemForm),
               ),
@@ -115,6 +120,7 @@ class HomeScreen extends StatelessWidget {
               SettingsScreen(
                 themeController: themeController,
                 authController: authController,
+                remindersController: remindersController,
               ),
             ],
           ),
@@ -166,6 +172,7 @@ class _DashboardTab extends StatefulWidget {
     required this.onExplore,
     required this.onQuiz,
     required this.onBrowseItems,
+    required this.onOpenReminders,
     required this.onCreateItem,
   });
 
@@ -175,6 +182,7 @@ class _DashboardTab extends StatefulWidget {
   final VoidCallback onExplore;
   final VoidCallback onQuiz;
   final VoidCallback onBrowseItems;
+  final VoidCallback onOpenReminders;
   final VoidCallback onCreateItem;
 
   @override
@@ -253,6 +261,12 @@ class _DashboardTabState extends State<_DashboardTab> {
                   label: AppStrings.navQuiz,
                   tone: AppIconBadgeTone.success,
                   onTap: widget.onQuiz,
+                ),
+                QuickActionChipCard(
+                  icon: Icons.notifications_active_rounded,
+                  label: 'Reminders',
+                  tone: AppIconBadgeTone.warning,
+                  onTap: widget.onOpenReminders,
                 ),
               ],
             ),

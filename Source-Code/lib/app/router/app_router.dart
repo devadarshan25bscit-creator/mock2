@@ -6,6 +6,7 @@ import '../../features/guides/guides.dart';
 import '../../features/home/home.dart';
 import '../../features/items/items.dart';
 import '../../features/onboarding/onboarding.dart';
+import '../../features/reminders/reminders.dart';
 import '../../shared/widgets/widgets.dart';
 import '../app_dependencies.dart';
 import 'app_routes.dart';
@@ -67,9 +68,20 @@ class AppRouter {
             homeController: _dependencies.homeController,
             itemsController: _dependencies.itemsController,
             guidesController: _dependencies.guidesController,
+            remindersController: _dependencies.remindersController,
             quizController: _dependencies.quizController,
             themeController: _dependencies.themeController,
             authController: _dependencies.authController,
+          ),
+        );
+
+      case AppRoutes.reminders:
+        return _buildSmoothRoute(
+          settings: settings,
+          builder: (_) => RemindersScreen(
+            remindersController: _dependencies.remindersController,
+            guidesController: _dependencies.guidesController,
+            itemsController: _dependencies.itemsController,
           ),
         );
 
