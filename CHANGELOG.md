@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4769b48] - 2026-12-31 10:41:38 IST
+
+- **Progression**: `49aa01b` --> `4769b48`
+- **Old Commit Hash**: `49aa01b`
+- **New Commit Hash**: `4769b48`
+- **Timestamp (IST)**: `2026-12-31 10:41:38 IST`
+- **Commit Message**: `feat(auth): add Formly branding, splash screen, and login flow`
+
+### Progression Summary
+Added the custom `FormlyLogo` geometric emblem and `FormlyBrandHeader` lockup, and wired the brand mark into the Home AppBar.
+Built `SplashScreen`, `LoginScreen`, and `AuthController` with email/password validation, password visibility toggle, guest access, trust cue, and Settings sign-out.
+Updated Android light and night `launch_background.xml` drawables to match the `#F8FAFC` and `#0B1120` theme surfaces, and added `onGenerateInitialRoutes` in `FormlyApp`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (17/17 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [d3e92a4] - 2026-12-31 10:36:26 IST
 
 - **Progression**: `0a47011` --> `d3e92a4`
