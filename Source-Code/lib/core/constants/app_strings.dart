@@ -1,0 +1,64 @@
+/// Centralized user-facing text constants.
+///
+/// Replace or back this class with `flutter_localizations` / ARB files
+/// when adding multi-language support.
+abstract final class AppStrings {
+  // Navigation
+  static const String navHome = 'Home';
+  static const String navItems = 'Items';
+  static const String navSettings = 'Settings';
+
+  // Home
+  static const String welcomeTitle = 'Welcome to Formly';
+  static const String welcomeSubtitle =
+      'A clean, modular Flutter starter built for scale and Android compatibility.';
+  static const String quickOverview = 'Quick Overview';
+  static const String totalItems = 'Total Items';
+  static const String completedItems = 'Completed';
+  static const String activeItems = 'Active';
+  static const String architectureHighlights = 'Architecture Highlights';
+  static const String quickActions = 'Quick Actions';
+  static const String viewItems = 'Browse Items';
+  static const String createItem = 'New Item';
+
+  // Items
+  static const String itemsTitle = 'Items';
+  static const String searchHint = 'Search items...';
+  static const String noItemsTitle = 'No items yet';
+  static const String noItemsSubtitle =
+      'Tap the button below to create your first item.';
+  static const String noSearchResultsTitle = 'No matching items';
+  static const String noSearchResultsSubtitle =
+      'Try adjusting your search query or clearing the filter.';
+  static const String createItemTitle = 'Create Item';
+  static const String editItemTitle = 'Edit Item';
+  static const String titleLabel = 'Title';
+  static const String titleHint = 'Enter a concise title';
+  static const String descriptionLabel = 'Description';
+  static const String descriptionHint = 'Add optional notes or details';
+  static const String save = 'Save';
+  static const String cancel = 'Cancel';
+  static const String delete = 'Delete';
+  static const String itemCreated = 'Item created';
+  static const String itemUpdated = 'Item updated';
+  static const String itemDeleted = 'Item deleted';
+  static const String clearSearch = 'Clear';
+
+  // Settings
+  static const String settingsTitle = 'Settings';
+  static const String appearanceSection = 'Appearance';
+  static const String themeModeLabel = 'Theme Mode';
+  static const String themeSystem = 'System';
+  static const String themeLight = 'Light';
+  static const String themeDark = 'Dark';
+  static const String aboutSection = 'About';
+  static const String versionLabel = 'Version';
+  static const String platformLabel = 'Platform';
+  static const String architectureLabel = 'Architecture';
+  static const String architectureValue = 'Feature-first + ChangeNotifier';
+
+  // Errors
+  static const String genericError = 'Something went wrong. Please try again.';
+  static const String routeNotFound = 'Page not found';
+  static const String retry = 'Retry';
+}

@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+
+import '../../core/constants/app_strings.dart';
+import '../../features/home/home.dart';
+import '../../features/items/items.dart';
+import '../../shared/widgets/widgets.dart';
+import '../app_dependencies.dart';
+import 'app_routes.dart';
+
+/// Centralized route generator keeping navigation decoupled from widgets.
+class AppRouter {
+  const AppRouter(this._dependencies);
+
+  final AppDependencies _dependencies;
+
+  Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case AppRoutes.home:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => HomeScreen(
+            homeController: _dependencies.homeController,
+            itemsController: _dependencies.itemsController,
+            themeController: _dependencies.themeController,
+          ),
+        );
+
+      case AppRoutes.itemForm:
+        final existing =
+            settings.arguments is SampleItem ? settings.arguments as SampleItem : null;
+        return MaterialPageRoute<bool>(
+          settings: settings,
+          builder: (_) => ItemFormScreen(
+            controller: _dependencies.itemsController,
+            existingItem: existing,
+          ),
+        );
+
+      default:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const AppScaffold(
+            title: AppStrings.routeNotFound,
+            body: EmptyStateView(
+              icon: Icons.explore_off_outlined,
+              title: AppStrings.routeNotFound,
+              subtitle: 'The requested page does not exist.',
+            ),
+          ),
+        );
+    }
+  }
+}
