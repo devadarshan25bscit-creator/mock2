@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9577271] - 2026-12-31 11:31:48 IST
+
+- **Progression**: `681010f` --> `9577271`
+- **Old Commit Hash**: `681010f`
+- **New Commit Hash**: `9577271`
+- **Timestamp (IST)**: `2026-12-31 11:31:48 IST`
+- **Commit Message**: `feat(reminders): add optional reminders and notification preferences`
+
+### Progression Summary
+Added the `reminders` feature module (`ReminderItem`, `NotificationPreferences`, `RemindersStorage`, `RemindersController`, and `RemindersScreen`) with local `SharedPreferences` persistence.
+Included notification preference toggles (master switch, Deadline Reminders, Incomplete Checklists, Saved Application Tasks, and 24h/48h/72h lead time) plus Quick Add chips and custom reminder creation.
+Wired `AppRoutes.reminders` into `AppRouter`, `AppDependencies`, `main.dart`, `HomeScreen` Quick Actions, and `SettingsScreen`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (38/38 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [717759e] - 2026-12-31 11:27:42 IST
 
 - **Progression**: `0411605` --> `717759e`
