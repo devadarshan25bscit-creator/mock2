@@ -4,6 +4,7 @@ import '../../core/constants/app_strings.dart';
 import '../../features/auth/auth.dart';
 import '../../features/home/home.dart';
 import '../../features/items/items.dart';
+import '../../features/onboarding/onboarding.dart';
 import '../../shared/widgets/widgets.dart';
 import '../app_dependencies.dart';
 import 'app_routes.dart';
@@ -20,6 +21,16 @@ class AppRouter {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => SplashScreen(
+            authController: _dependencies.authController,
+            onboardingController: _dependencies.onboardingController,
+          ),
+        );
+
+      case AppRoutes.onboarding:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => OnboardingScreen(
+            onboardingController: _dependencies.onboardingController,
             authController: _dependencies.authController,
           ),
         );

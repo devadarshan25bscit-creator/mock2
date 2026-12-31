@@ -5,9 +5,10 @@ import 'package:formly_app/app/app_dependencies.dart';
 import 'package:formly_app/app/router/app_routes.dart';
 import 'package:formly_app/core/constants/app_strings.dart';
 import 'package:formly_app/features/auth/auth.dart';
+import 'package:formly_app/features/onboarding/onboarding.dart';
 
 void main() {
-  testWidgets('splash transitions to login screen', (tester) async {
+  testWidgets('splash transitions to onboarding on first launch', (tester) async {
     final dependencies = AppDependencies();
     addTearDown(dependencies.dispose);
 
@@ -18,8 +19,73 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1500));
     await tester.pumpAndSettle();
 
+    expect(find.text('Structured forms, simplified'), findsOneWidget);
+    expect(find.text(AppStrings.skip), findsOneWidget);
+    expect(find.text(AppStrings.next), findsOneWidget);
+  });
+
+  testWidgets('splash transitions directly to login when onboarding completed',
+      (tester) async {
+    final dependencies = AppDependencies(
+      onboardingController: OnboardingController(initiallyCompleted: true),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(FormlyApp(dependencies: dependencies));
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pumpAndSettle();
+
     expect(find.text(AppStrings.signInTitle), findsOneWidget);
     expect(find.text(AppStrings.trustNote), findsOneWidget);
+  });
+
+  testWidgets('onboarding advances through 3 screens with Next and Get Started',
+      (tester) async {
+    final dependencies = AppDependencies();
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.onboarding,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Structured forms, simplified'), findsOneWidget);
+    await tester.tap(find.text(AppStrings.next));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Faster & error-free workflows'), findsOneWidget);
+    await tester.tap(find.text(AppStrings.next));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Every field makes sense'), findsOneWidget);
+    expect(find.text(AppStrings.skip), findsNothing);
+    await tester.tap(find.text(AppStrings.getStarted));
+    await tester.pumpAndSettle();
+
+    expect(dependencies.onboardingController.hasCompleted, isTrue);
+    expect(find.text(AppStrings.signInTitle), findsOneWidget);
+  });
+
+  testWidgets('onboarding Skip jumps directly to login', (tester) async {
+    final dependencies = AppDependencies();
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.onboarding,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AppStrings.skip));
+    await tester.pumpAndSettle();
+
+    expect(dependencies.onboardingController.hasCompleted, isTrue);
+    expect(find.text(AppStrings.signInTitle), findsOneWidget);
   });
 
   testWidgets('validates login form and signs in to home', (tester) async {

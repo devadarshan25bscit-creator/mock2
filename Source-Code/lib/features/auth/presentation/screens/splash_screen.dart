@@ -6,17 +6,20 @@ import '../../../../app/router/app_routes.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../../onboarding/onboarding.dart';
 import '../controllers/auth_controller.dart';
 
 /// Modern animated splash screen introducing the Formly brand identity.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
     required this.authController,
+    required this.onboardingController,
     this.displayDuration = const Duration(milliseconds: 1400),
     super.key,
   });
 
   final AuthController authController;
+  final OnboardingController onboardingController;
   final Duration displayDuration;
 
   @override
@@ -61,9 +64,14 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _navigateNext() {
     if (!mounted) return;
-    final targetRoute = widget.authController.isAuthenticated
-        ? AppRoutes.home
-        : AppRoutes.login;
+    final String targetRoute;
+    if (!widget.onboardingController.hasCompleted) {
+      targetRoute = AppRoutes.onboarding;
+    } else if (widget.authController.isAuthenticated) {
+      targetRoute = AppRoutes.home;
+    } else {
+      targetRoute = AppRoutes.login;
+    }
     Navigator.of(context).pushReplacementNamed(targetRoute);
   }
 

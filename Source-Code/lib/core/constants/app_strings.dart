@@ -5,6 +5,10 @@
 abstract final class AppStrings {
   // Brand & Auth
   static const String appTagline = 'Structured workflows, built to scale.';
+  static const String skip = 'Skip';
+  static const String next = 'Next';
+  static const String getStarted = 'Get Started';
+  static const String replayOnboarding = 'Replay Onboarding';
   static const String signInTitle = 'Welcome back';
   static const String signInSubtitle =
       'Sign in to access your Formly workspace.';
