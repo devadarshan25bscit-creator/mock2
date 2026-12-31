@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2278d0a] - 2026-12-31 11:41:45 IST
+
+- **Progression**: `295d1a4` --> `2278d0a`
+- **Old Commit Hash**: `295d1a4`
+- **New Commit Hash**: `2278d0a`
+- **Timestamp (IST)**: `2026-12-31 11:41:45 IST`
+- **Commit Message**: `feat(quiz): add animated results, performance summaries, and retry options`
+
+### Progression Summary
+Added `QuizTopicSummary`, `topicSummaries`, `missedQuestions`, `accuracy`, and `retryMissed()` to `QuizController`.
+Upgraded `_QuizResultView` in `QuizScreen` with a `TweenAnimationBuilder` circular score animation, performance tier badges, per-topic accuracy bars, and Retry Quiz / Retry Missed / Try All Topics actions.
+Added `_QuestionReviewCard` showing Correct/Missed pills, user answer vs. correct answer, and full explanations.
+Verified with `flutter analyze` (0 issues) and `flutter test` (40/40 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [c584489] - 2026-12-31 11:35:22 IST
 
 - **Progression**: `76190c3` --> `c584489`
