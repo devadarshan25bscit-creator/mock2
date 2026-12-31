@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_strings.dart';
+import '../../features/auth/auth.dart';
 import '../../features/home/home.dart';
 import '../../features/items/items.dart';
 import '../../shared/widgets/widgets.dart';
@@ -15,6 +16,22 @@ class AppRouter {
 
   Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case AppRoutes.splash:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => SplashScreen(
+            authController: _dependencies.authController,
+          ),
+        );
+
+      case AppRoutes.login:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => LoginScreen(
+            authController: _dependencies.authController,
+          ),
+        );
+
       case AppRoutes.home:
         return MaterialPageRoute<void>(
           settings: settings,
@@ -22,6 +39,7 @@ class AppRouter {
             homeController: _dependencies.homeController,
             itemsController: _dependencies.itemsController,
             themeController: _dependencies.themeController,
+            authController: _dependencies.authController,
           ),
         );
 

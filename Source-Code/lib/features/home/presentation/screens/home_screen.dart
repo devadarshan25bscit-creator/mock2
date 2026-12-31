@@ -5,6 +5,7 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../../auth/auth.dart';
 import '../../../items/items.dart';
 import '../../../settings/settings.dart';
 import '../controllers/home_controller.dart';
@@ -16,12 +17,14 @@ class HomeScreen extends StatelessWidget {
     required this.homeController,
     required this.itemsController,
     required this.themeController,
+    required this.authController,
     super.key,
   });
 
   final HomeController homeController;
   final ItemsController itemsController;
   final ThemeController themeController;
+  final AuthController authController;
 
   static const List<String> _titles = [
     AppConstants.appName,
@@ -37,7 +40,17 @@ class HomeScreen extends StatelessWidget {
         final tabIndex = homeController.selectedIndex;
 
         return AppScaffold(
-          title: _titles[tabIndex],
+          appBar: AppBar(
+            title: tabIndex == 0
+                ? Row(
+                    children: [
+                      const FormlyLogo(size: 30, showShadow: false),
+                      const SizedBox(width: AppSpacing.xs),
+                      Text(_titles[tabIndex]),
+                    ],
+                  )
+                : Text(_titles[tabIndex]),
+          ),
           floatingActionButton: tabIndex == 1
               ? FloatingActionButton(
                   tooltip: AppStrings.createItem,
@@ -77,7 +90,10 @@ class HomeScreen extends StatelessWidget {
                     Navigator.of(context).pushNamed(AppRoutes.itemForm),
               ),
               ItemsListScreen(controller: itemsController),
-              SettingsScreen(themeController: themeController),
+              SettingsScreen(
+                themeController: themeController,
+                authController: authController,
+              ),
             ],
           ),
         );

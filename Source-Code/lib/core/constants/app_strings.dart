@@ -3,6 +3,23 @@
 /// Replace or back this class with `flutter_localizations` / ARB files
 /// when adding multi-language support.
 abstract final class AppStrings {
+  // Brand & Auth
+  static const String appTagline = 'Structured workflows, built to scale.';
+  static const String signInTitle = 'Welcome back';
+  static const String signInSubtitle =
+      'Sign in to access your Formly workspace.';
+  static const String emailLabel = 'Email address';
+  static const String emailHint = 'you@company.com';
+  static const String passwordLabel = 'Password';
+  static const String passwordHint = 'Minimum 6 characters';
+  static const String signIn = 'Sign In';
+  static const String continueAsGuest = 'Continue as Guest';
+  static const String signOut = 'Sign Out';
+  static const String accountSection = 'Account';
+  static const String guestAccount = 'Guest workspace';
+  static const String trustNote =
+      'Private by design — your session stays local on this device.';
+
   // Navigation
   static const String navHome = 'Home';
   static const String navItems = 'Items';

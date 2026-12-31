@@ -2,14 +2,106 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:formly_app/app/app.dart';
 import 'package:formly_app/app/app_dependencies.dart';
+import 'package:formly_app/app/router/app_routes.dart';
 import 'package:formly_app/core/constants/app_strings.dart';
+import 'package:formly_app/features/auth/auth.dart';
 
 void main() {
-  testWidgets('navigates across Home, Items, and Settings tabs', (tester) async {
+  testWidgets('splash transitions to login screen', (tester) async {
     final dependencies = AppDependencies();
     addTearDown(dependencies.dispose);
 
     await tester.pumpWidget(FormlyApp(dependencies: dependencies));
+    expect(find.text('Formly'), findsOneWidget);
+    expect(find.text(AppStrings.appTagline), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.signInTitle), findsOneWidget);
+    expect(find.text(AppStrings.trustNote), findsOneWidget);
+  });
+
+  testWidgets('validates login form and signs in to home', (tester) async {
+    final dependencies = AppDependencies();
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.login,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final signInButton = find.text(AppStrings.signIn);
+    await tester.ensureVisible(signInButton);
+    await tester.tap(signInButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Email is required.'), findsOneWidget);
+    expect(find.text('Password is required.'), findsOneWidget);
+
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'alex@formly.dev',
+    );
+    await tester.enterText(
+      find.byType(TextFormField).last,
+      'secure123',
+    );
+    await tester.ensureVisible(signInButton);
+    await tester.tap(signInButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+    expect(dependencies.authController.userEmail, 'alex@formly.dev');
+  });
+
+  testWidgets('guest sign-in and sign-out from Settings', (tester) async {
+    final dependencies = AppDependencies();
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.login,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final guestButton = find.text(AppStrings.continueAsGuest);
+    await tester.ensureVisible(guestButton);
+    await tester.tap(guestButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+
+    await tester.tap(find.text(AppStrings.navSettings));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.guestAccount), findsOneWidget);
+    await tester.tap(find.text(AppStrings.signOut));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.signInTitle), findsOneWidget);
+  });
+
+  testWidgets('navigates across Home, Items, and Settings tabs', (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(
+        initiallyAuthenticated: true,
+        initialEmail: 'alex@formly.dev',
+      ),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
@@ -24,10 +116,17 @@ void main() {
   });
 
   testWidgets('validates and creates a new item via form screen', (tester) async {
-    final dependencies = AppDependencies();
+    final dependencies = AppDependencies(
+      authController: AuthController(initiallyAuthenticated: true),
+    );
     addTearDown(dependencies.dispose);
 
-    await tester.pumpWidget(FormlyApp(dependencies: dependencies));
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
     await tester.pumpAndSettle();
 
     final createButton = find.text(AppStrings.createItem);
@@ -36,9 +135,9 @@ void main() {
     await tester.tap(createButton);
     await tester.pumpAndSettle();
 
-    // Submitting empty form shows validation message and stays on form.
     final saveButton = find.text(AppStrings.save);
     await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
     await tester.tap(saveButton);
     await tester.pumpAndSettle();
     expect(find.text('Title is required.'), findsOneWidget);
@@ -48,7 +147,7 @@ void main() {
       find.byType(TextFormField).last,
       'Create the first user workflow',
     );
-    await tester.tap(find.text(AppStrings.save));
+    await tester.tap(saveButton);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(AppStrings.navItems));
@@ -57,10 +156,17 @@ void main() {
   });
 
   testWidgets('switches theme mode from Settings', (tester) async {
-    final dependencies = AppDependencies();
+    final dependencies = AppDependencies(
+      authController: AuthController(initiallyAuthenticated: true),
+    );
     addTearDown(dependencies.dispose);
 
-    await tester.pumpWidget(FormlyApp(dependencies: dependencies));
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(AppStrings.navSettings));

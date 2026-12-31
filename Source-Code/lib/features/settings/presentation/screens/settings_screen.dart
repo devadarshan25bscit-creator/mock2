@@ -1,33 +1,71 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../app/router/app_routes.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../../auth/auth.dart';
 import '../controllers/theme_controller.dart';
 
-/// Application settings screen featuring light/dark/system theme switching.
+/// Application settings screen featuring account session, theme switching, and info.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
     required this.themeController,
+    required this.authController,
     super.key,
   });
 
   final ThemeController themeController;
+  final AuthController authController;
 
   String get _platformLabel {
     if (kIsWeb) return 'Web';
     return defaultTargetPlatform.name.toUpperCase();
   }
 
+  void _signOut(BuildContext context) {
+    authController.signOut();
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      AppRoutes.login,
+      (_) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: themeController,
+      listenable: Listenable.merge([themeController, authController]),
       builder: (context, _) {
+        final accountLabel =
+            authController.userEmail ?? AppStrings.guestAccount;
+
         return ListView(
           children: [
+            const SectionHeader(title: AppStrings.accountSection),
+            const SizedBox(height: AppSpacing.xs),
+            AppCard(
+              padding: EdgeInsets.zero,
+              child: ListTile(
+                leading: const AppIconBadge(
+                  icon: Icons.person_rounded,
+                  tone: AppIconBadgeTone.primary,
+                  size: 38,
+                  iconSize: 20,
+                ),
+                title: Text(accountLabel),
+                subtitle: Text(
+                  authController.isGuest ? 'Local session' : 'Signed in',
+                ),
+                trailing: TextButton.icon(
+                  onPressed: () => _signOut(context),
+                  icon: const Icon(Icons.logout_rounded, size: 18),
+                  label: const Text(AppStrings.signOut),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.appearanceSection),
             const SizedBox(height: AppSpacing.xs),
             AppCard(

@@ -10,10 +10,12 @@ import 'router/app_routes.dart';
 class FormlyApp extends StatefulWidget {
   const FormlyApp({
     this.dependencies,
+    this.initialRoute = AppRoutes.splash,
     super.key,
   });
 
   final AppDependencies? dependencies;
+  final String initialRoute;
 
   @override
   State<FormlyApp> createState() => _FormlyAppState();
@@ -51,7 +53,10 @@ class _FormlyAppState extends State<FormlyApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _dependencies.themeController.themeMode,
-          initialRoute: AppRoutes.home,
+          initialRoute: widget.initialRoute,
+          onGenerateInitialRoutes: (routeName) => [
+            _router.onGenerateRoute(RouteSettings(name: routeName)),
+          ],
           onGenerateRoute: _router.onGenerateRoute,
         );
       },
