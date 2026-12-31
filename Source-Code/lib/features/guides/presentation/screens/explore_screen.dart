@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../domain/models/guide_item.dart';
 import '../controllers/guides_controller.dart';
 import '../widgets/guide_detail_sheet.dart';
+import '../widgets/guide_search_panel.dart';
 
 /// Explore tab for discovering, filtering, and bookmarking Formly guides.
 class ExploreScreen extends StatefulWidget {
@@ -44,21 +44,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
         return Column(
           children: [
-            AppTextField(
-              controller: _searchController,
-              hint: 'Search all guides...',
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon: controller.hasActiveFilter
-                  ? IconButton(
-                      tooltip: AppStrings.clearSearch,
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () {
-                        _searchController.clear();
-                        controller.clearFilters();
-                      },
-                    )
-                  : null,
-              onChanged: controller.setSearchQuery,
+            GuideSearchPanel(
+              controller: controller,
+              textController: _searchController,
+              hint: 'Search all forms, categories, or keywords...',
             ),
             const SizedBox(height: AppSpacing.sm),
             SizedBox(
@@ -81,15 +70,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
             const SizedBox(height: AppSpacing.md),
             Expanded(
               child: visible.isEmpty
-                  ? EmptyStateView(
-                      icon: Icons.explore_off_rounded,
-                      title: 'No guides found',
-                      subtitle: 'Try clearing your search or category filter.',
-                      actionLabel: AppStrings.clearSearch,
-                      onAction: () {
-                        _searchController.clear();
-                        controller.clearFilters();
-                      },
+                  ? SingleChildScrollView(
+                      child: GuideEmptySearchState(
+                        controller: controller,
+                        textController: _searchController,
+                      ),
                     )
                   : ListView.separated(
                       key: const PageStorageKey('explore_guides_list'),

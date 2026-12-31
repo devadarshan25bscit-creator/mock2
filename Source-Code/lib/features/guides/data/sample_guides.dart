@@ -20,6 +20,7 @@ abstract final class SampleGuides {
       category: GuideCategory.government,
       readMinutes: 4,
       icon: Icons.badge_rounded,
+      keywords: ['passport', 'visa', 'national id', 'renewal', 'identity'],
       isFeatured: true,
       isPopular: true,
     ),
@@ -36,6 +37,7 @@ abstract final class SampleGuides {
       category: GuideCategory.government,
       readMinutes: 5,
       icon: Icons.receipt_long_rounded,
+      keywords: ['tax', 'pan', 'tin', 'filing', 'civic', 'declaration'],
     ),
 
     // Education
@@ -52,6 +54,7 @@ abstract final class SampleGuides {
       category: GuideCategory.education,
       readMinutes: 4,
       icon: Icons.school_rounded,
+      keywords: ['university', 'college', 'admission', 'gpa', 'enrollment'],
       isFeatured: true,
       isPopular: true,
     ),
@@ -68,6 +71,7 @@ abstract final class SampleGuides {
       category: GuideCategory.education,
       readMinutes: 3,
       icon: Icons.auto_stories_rounded,
+      keywords: ['scholarship', 'grant', 'financial aid', 'student', 'referee'],
     ),
 
     // Employment
@@ -84,6 +88,7 @@ abstract final class SampleGuides {
       category: GuideCategory.employment,
       readMinutes: 4,
       icon: Icons.work_history_rounded,
+      keywords: ['job', 'career', 'onboarding', 'resume', 'cv', 'hr'],
       isFeatured: true,
     ),
     GuideItem(
@@ -99,6 +104,7 @@ abstract final class SampleGuides {
       category: GuideCategory.employment,
       readMinutes: 3,
       icon: Icons.payments_rounded,
+      keywords: ['payroll', 'salary', 'direct deposit', 'withholding', 'w4'],
     ),
 
     // Banking
@@ -115,6 +121,7 @@ abstract final class SampleGuides {
       category: GuideCategory.banking,
       readMinutes: 3,
       icon: Icons.account_balance_wallet_rounded,
+      keywords: ['bank', 'kyc', 'account', 'nominee', 'savings', 'ifsc'],
       isFeatured: true,
       isPopular: true,
     ),
@@ -131,6 +138,7 @@ abstract final class SampleGuides {
       category: GuideCategory.banking,
       readMinutes: 5,
       icon: Icons.credit_score_rounded,
+      keywords: ['loan', 'credit', 'emi', 'mortgage', 'finance'],
     ),
 
     // Certificates
@@ -147,6 +155,7 @@ abstract final class SampleGuides {
       category: GuideCategory.certificates,
       readMinutes: 3,
       icon: Icons.workspace_premium_rounded,
+      keywords: ['birth', 'residency', 'domicile', 'marriage', 'certificate'],
       isPopular: true,
     ),
     GuideItem(
@@ -162,6 +171,7 @@ abstract final class SampleGuides {
       category: GuideCategory.certificates,
       readMinutes: 4,
       icon: Icons.verified_rounded,
+      keywords: ['transcript', 'attestation', 'apostille', 'notary', 'degree'],
     ),
 
     // Personal Documents
@@ -178,6 +188,7 @@ abstract final class SampleGuides {
       category: GuideCategory.personalDocuments,
       readMinutes: 2,
       icon: Icons.home_work_rounded,
+      keywords: ['address', 'lease', 'utility', 'bill', 'zip', 'proof'],
     ),
     GuideItem(
       id: 'g12',
@@ -192,6 +203,7 @@ abstract final class SampleGuides {
       category: GuideCategory.personalDocuments,
       readMinutes: 3,
       icon: Icons.medical_information_rounded,
+      keywords: ['medical', 'health', 'insurance', 'allergy', 'emergency'],
     ),
   ];
 }

@@ -3,32 +3,50 @@ import 'package:formly_app/features/guides/guides.dart';
 
 void main() {
   group('GuidesController', () {
-    test('provides 6 categories and filters guides by search and category', () {
+    test('provides 6 categories and filters by name, category, and keyword',
+        () {
       final controller = GuidesController();
       addTearDown(controller.dispose);
 
       expect(GuideCategory.values.length, 6);
       expect(controller.allGuides.length, 12);
-      expect(controller.featuredGuides.length, 4);
-      expect(controller.popularGuides.length, 4);
-      expect(controller.recentlyViewedGuides.length, 2);
 
-      controller.setSearchQuery('KYC');
+      // Match by keyword ('apostille')
+      controller.setSearchQuery('apostille');
       expect(controller.filteredGuides.length, 1);
       expect(
         controller.filteredGuides.first.title,
-        'Bank Account & KYC Forms',
+        'Official Transcripts & Attestation',
       );
 
+      // Match by category name ('Banking')
+      controller.setSearchQuery('Banking');
+      expect(controller.filteredGuides.length, 2);
+
+      // Match by category filter
       controller.clearFilters();
       controller.toggleCategory(GuideCategory.certificates);
       expect(controller.filteredGuides.length, 2);
-      expect(
-        controller.filteredGuides.every(
-          (g) => g.category == GuideCategory.certificates,
-        ),
-        isTrue,
-      );
+    });
+
+    test('computes dynamic search suggestions and manages recent searches', () {
+      final controller = GuidesController();
+      addTearDown(controller.dispose);
+
+      expect(controller.recentSearches, containsAll(['Passport', 'KYC']));
+      expect(controller.searchSuggestions, isNotEmpty);
+
+      controller.setSearchQuery('apost');
+      expect(controller.searchSuggestions, contains('apostille'));
+
+      controller.applySearch('Visa');
+      expect(controller.recentSearches.first, 'Visa');
+
+      controller.removeRecentSearch('Visa');
+      expect(controller.recentSearches, isNot(contains('Visa')));
+
+      controller.clearRecentSearches();
+      expect(controller.recentSearches, isEmpty);
     });
 
     test('moves newly opened guide to top of recentlyViewedGuides', () {

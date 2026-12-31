@@ -5,6 +5,7 @@ import 'package:formly_app/app/app_dependencies.dart';
 import 'package:formly_app/app/router/app_routes.dart';
 import 'package:formly_app/core/constants/app_strings.dart';
 import 'package:formly_app/features/auth/auth.dart';
+import 'package:formly_app/features/home/home.dart';
 import 'package:formly_app/features/onboarding/onboarding.dart';
 
 void main() {
@@ -232,7 +233,16 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('FORMLY WORKSPACE'), findsOneWidget);
-    expect(find.text(AppStrings.quickActions), findsOneWidget);
+    final quickActionsFinder = find.descendant(
+      of: find.byKey(const PageStorageKey('dashboard_scroll')),
+      matching: find.text(AppStrings.quickActions),
+    );
+    await tester.scrollUntilVisible(
+      quickActionsFinder,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(quickActionsFinder, findsOneWidget);
 
     await tester.tap(
       find.descendant(
@@ -298,7 +308,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final createButton = find.text(AppStrings.createItem);
+    final createButton = find.descendant(
+      of: find.byKey(const PageStorageKey('dashboard_scroll')),
+      matching: find.text(AppStrings.createItem),
+    );
+    await tester.scrollUntilVisible(
+      createButton,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(createButton);
     await tester.pumpAndSettle();
     await tester.tap(createButton);
@@ -351,7 +369,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final guideFinder = find.descendant(
-      of: find.byKey(const PageStorageKey('dashboard_scroll')),
+      of: find.byType(FeaturedGuideCard),
       matching: find.text('Bank Account & KYC Forms'),
     );
     await tester.scrollUntilVisible(
@@ -359,6 +377,7 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(guideFinder.first);
     await tester.pumpAndSettle();
     await tester.tap(guideFinder.first);
     await tester.pumpAndSettle();
@@ -366,6 +385,49 @@ void main() {
     expect(find.text('Got it'), findsOneWidget);
     await tester.tap(find.text('Got it'));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('dashboard search shows useful empty state and recovery chip',
+      (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(initiallyAuthenticated: true),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField).first, 'zzzzzz');
+    await tester.pumpAndSettle();
+
+    final emptyFinder = find.descendant(
+      of: find.byKey(const PageStorageKey('dashboard_scroll')),
+      matching: find.text('No matches for "zzzzzz"'),
+    );
+    await tester.scrollUntilVisible(
+      emptyFinder,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(emptyFinder, findsOneWidget);
+
+    final tryChip = find.descendant(
+      of: find.byKey(const PageStorageKey('dashboard_scroll')),
+      matching: find.text('Try "Passport"'),
+    );
+    await tester.ensureVisible(tryChip);
+    await tester.pumpAndSettle();
+    await tester.tap(tryChip);
+    await tester.pumpAndSettle();
+
+    expect(dependencies.guidesController.searchQuery, 'Passport');
+    expect(dependencies.guidesController.recentSearches.first, 'Passport');
   });
 
   testWidgets('switches theme mode from Settings', (tester) async {

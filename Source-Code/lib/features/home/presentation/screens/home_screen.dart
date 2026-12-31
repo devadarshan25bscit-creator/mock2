@@ -219,21 +219,9 @@ class _DashboardTabState extends State<_DashboardTab> {
               completedCount: widget.itemsController.completedCount,
             ),
             const SizedBox(height: AppSpacing.md),
-            AppTextField(
-              controller: _searchController,
-              hint: 'Search guides, topics, or categories...',
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon: guides.hasActiveFilter
-                  ? IconButton(
-                      tooltip: AppStrings.clearSearch,
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () {
-                        _searchController.clear();
-                        guides.clearFilters();
-                      },
-                    )
-                  : null,
-              onChanged: guides.setSearchQuery,
+            GuideSearchPanel(
+              controller: guides,
+              textController: _searchController,
             ),
             const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.quickActions),
@@ -308,16 +296,9 @@ class _DashboardTabState extends State<_DashboardTab> {
             ),
             const SizedBox(height: AppSpacing.lg),
             if (guides.filteredGuides.isEmpty)
-              EmptyStateView(
-                icon: Icons.search_off_rounded,
-                title: 'No matching guides',
-                subtitle: 'Try a different keyword or clear your filters.',
-                tone: AppIconBadgeTone.secondary,
-                actionLabel: AppStrings.clearSearch,
-                onAction: () {
-                  _searchController.clear();
-                  guides.clearFilters();
-                },
+              GuideEmptySearchState(
+                controller: guides,
+                textController: _searchController,
               )
             else ...[
               if (featured.isNotEmpty) ...[

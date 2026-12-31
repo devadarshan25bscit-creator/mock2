@@ -51,6 +51,7 @@ class GuideItem {
     required this.category,
     required this.readMinutes,
     required this.icon,
+    this.keywords = const [],
     this.isFeatured = false,
     this.isPopular = false,
   });
@@ -62,6 +63,7 @@ class GuideItem {
   final GuideCategory category;
   final int readMinutes;
   final IconData icon;
+  final List<String> keywords;
   final bool isFeatured;
   final bool isPopular;
 }
