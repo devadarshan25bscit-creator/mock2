@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e3576b9] - 2026-12-31 11:16:40 IST
+
+- **Progression**: `fdd14c4` --> `e3576b9`
+- **Old Commit Hash**: `fdd14c4`
+- **New Commit Hash**: `e3576b9`
+- **Timestamp (IST)**: `2026-12-31 11:16:40 IST`
+- **Commit Message**: `feat(guides): add interactive step-by-step progress, next actions, and explanations`
+
+### Progression Summary
+Added `GuideStep` (`title`, `explanation`, `actionHint`) to `GuideItem` and populated structured interactive steps across all 12 guides in `SampleGuides.all`.
+Added per-guide step progress tracking (`toggleStep`, `completeNextStep`, `resetGuideProgress`, `progressForGuide`, `nextIncompleteStepIndex`) to `GuidesController`.
+Upgraded `GuideDetailScreen` with an Application Progress card, linear progress bar, Next Action callout, interactive step cards, and completion reset.
+Verified with `flutter analyze` (0 issues) and `flutter test` (33/33 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [4ac3a8c] - 2026-12-31 11:10:40 IST
 
 - **Progression**: `2524731` --> `4ac3a8c`
