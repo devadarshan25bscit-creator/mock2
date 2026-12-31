@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e47675c] - 2026-12-31 11:08:05 IST
+
+- **Progression**: `05f58d2` --> `e47675c`
+- **Old Commit Hash**: `05f58d2`
+- **New Commit Hash**: `e47675c`
+- **Timestamp (IST)**: `2026-12-31 11:08:05 IST`
+- **Commit Message**: `feat(explore): add Popular, Latest, Recommended sections, filters, and sorting`
+
+### Progression Summary
+Added `isLatest`, `isRecommended`, `popularityScore`, and `publishedOrder` metadata to `GuideItem` and `SampleGuides.all`.
+Added `GuideFilterTab` (`All`, `Popular`, `Latest`, `Recommended`) and `GuideSortOption` (`Recommended`, `Most Popular`, `Latest`, `Quickest Read`) to `GuidesController`.
+Upgraded `ExploreScreen` with a Recommended carousel, Popular and Latest sections, category chips, filter tabs, sort menu, and clean card layouts.
+Verified with `flutter analyze` (0 issues) and `flutter test` (32/32 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [45276b5] - 2026-12-31 11:04:38 IST
 
 - **Progression**: `72eb806` --> `45276b5`
