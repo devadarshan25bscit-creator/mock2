@@ -614,4 +614,108 @@ void main() {
 
     expect(dependencies.remindersController.activeCount, 1);
   });
+
+  testWidgets('completes topic quiz and shows animated summary & retry options',
+      (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(initiallyAuthenticated: true),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navQuiz),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ChoiceChip),
+        matching: find.text('Forms'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final quizScrollable = find.descendant(
+      of: find.byKey(const PageStorageKey('quiz_scroll')),
+      matching: find.byType(Scrollable),
+    );
+
+    // Q1: correct (option 0)
+    await tester.tap(find.text('So labels remain visible even while typing'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Next Question'),
+      200,
+      scrollable: quizScrollable.first,
+    );
+    await tester.tap(find.text('Next Question'));
+    await tester.pumpAndSettle();
+
+    // Q2: correct (option 1)
+    await tester.scrollUntilVisible(
+      find.text('Your family or last name'),
+      -200,
+      scrollable: quizScrollable.first,
+    );
+    await tester.tap(find.text('Your family or last name'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Next Question'),
+      200,
+      scrollable: quizScrollable.first,
+    );
+    await tester.tap(find.text('Next Question'));
+    await tester.pumpAndSettle();
+
+    // Q3: wrong (option 1)
+    await tester.scrollUntilVisible(
+      find.text('Net is always higher than Gross'),
+      -200,
+      scrollable: quizScrollable.first,
+    );
+    await tester.tap(find.text('Net is always higher than Gross'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Finish Quiz'),
+      200,
+      scrollable: quizScrollable.first,
+    );
+    await tester.tap(find.text('Finish Quiz'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('67%'), findsOneWidget);
+    expect(find.text('2 Correct'), findsOneWidget);
+    expect(find.text('1 Missed'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Performance Summary'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Performance Summary'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Retry Missed (1)'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(find.text('Retry Missed (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Retry Quiz'), findsOneWidget);
+    expect(find.text('Retry Missed (1)'), findsOneWidget);
+
+    await tester.tap(find.text('Retry Missed (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 1'), findsOneWidget);
+  });
 }

@@ -50,8 +50,18 @@ void main() {
 
       expect(controller.isCompleted, isTrue);
       expect(controller.score, 2);
+      expect(controller.missedQuestions.length, 1);
+      expect(controller.topicSummaries.length, 1);
+      expect(controller.topicSummaries.first.correct, 2);
+      expect(controller.topicSummaries.first.total, 3);
+
+      controller.retryMissed();
+      expect(controller.isRetryingMissed, isTrue);
+      expect(controller.questions.length, 1);
+      expect(controller.isCompleted, isFalse);
 
       controller.reset();
+      expect(controller.isRetryingMissed, isFalse);
       expect(controller.isCompleted, isFalse);
       expect(controller.currentIndex, 0);
       expect(controller.score, 0);
