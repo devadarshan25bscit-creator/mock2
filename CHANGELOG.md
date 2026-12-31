@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [33d5960] - 2026-12-31 11:44:13 IST
+
+- **Progression**: `1b924f0` --> `1fd22f0` --> `33d5960`
+- **Old Commit Hash**: `1b924f0`
+- **New Commit Hash**: `33d5960`
+- **Timestamp (IST)**: `2026-12-31 11:44:13 IST`
+- **Commit Message**: `feat(theme): complete light/dark themes, contrast, scalable text, accessible controls, and responsive layouts`
+
+### Progression Summary
+Completed light and dark `ColorScheme` surface hierarchy and WCAG AA-readable contrast tokens in `AppColors`, plus `labelSmall` typography in `AppTypography`.
+Configured `IconButton`, `Chip`, `Switch`, `Dialog`, `BottomSheet`, `ListTile`, `ProgressIndicator`, `Tooltip`, and `PopupMenu` themes with 48dp touch targets in `AppTheme`.
+Added `AppBreakpoints` and `ResponsiveContent`, updated `AppScaffold`, clamped text scaling (`0.85x`–`2.0x`) in `FormlyApp`, and fixed `Row` wrapping under `1.8x` text scaling.
+Added `app_theme_test.dart` verifying WCAG AA contrast, responsive breakpoints, and overflow-free dark mode rendering; verified `flutter analyze` (0 issues) and `flutter test` (50/50 passing).
+
+### Keylogger Report
+Session log files exist under `setup/keylogger/Windows/logs/` (`2026-12-31__10-18-32.log`, `2026-12-31__11-04-15.log`).
+Their contents were not read or accessed, in accordance with repository privacy guidelines.
+The log files remain untracked and were excluded from both commits.
+
+---
+
 ## [1b924f0] - 2026-12-31 11:42:15 IST
 
 - **Progression**: `87f1d04` --> `24ef1ea` --> `1b924f0`
