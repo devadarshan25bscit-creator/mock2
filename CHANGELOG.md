@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [44103e9] - 2026-12-31 11:45:51 IST
+
+- **Progression**: `33d5960` --> `32496c3` --> `44103e9`
+- **Old Commit Hash**: `33d5960`
+- **New Commit Hash**: `44103e9`
+- **Timestamp (IST)**: `2026-12-31 11:45:51 IST`
+- **Commit Message**: `chore(perf): optimize guide queries, remove unused cupertino_icons, and add route & storage smoke tests`
+
+### Progression Summary
+Removed the unused `cupertino_icons` dependency from `pubspec.yaml` and updated `pubspec.lock`.
+Memoized `filteredGuides`, `exploreGuides`, `featuredGuides`, `popularGuides`, `latestGuides`, `recommendedGuides`, `recentlyViewedGuides`, and `totalStepsAvailable` in `GuidesController`.
+Added `test/integration/app_smoke_test.dart` covering all secondary routes, unknown route fallback, and malformed JSON recovery across all `SharedPreferences` storage adapters.
+Verified with `flutter analyze` (0 issues) and `flutter test` (52/52 passing).
+
+### Keylogger Report
+Session log files exist under `setup/keylogger/Windows/logs/` (`2026-12-31__10-18-32.log`, `2026-12-31__11-04-15.log`).
+Their contents were not read or accessed, in accordance with repository privacy guidelines.
+The log files remain untracked and were excluded from both commits.
+
+---
+
 ## [33d5960] - 2026-12-31 11:44:13 IST
 
 - **Progression**: `1b924f0` --> `1fd22f0` --> `33d5960`
