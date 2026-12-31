@@ -430,6 +430,53 @@ void main() {
     expect(dependencies.guidesController.recentSearches.first, 'Passport');
   });
 
+  testWidgets('explore shows Recommended, Popular, Latest and filters by tab',
+      (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(initiallyAuthenticated: true),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navExplore),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Recommended'), findsWidgets);
+    expect(find.text('Popular'), findsWidgets);
+    expect(find.text('Latest'), findsWidgets);
+
+    final latestChip = find.descendant(
+      of: find.byType(ChoiceChip),
+      matching: find.text('Latest'),
+    );
+    await tester.tap(latestChip);
+    await tester.pumpAndSettle();
+
+    expect(find.text('4 guides'), findsOneWidget);
+    final loanGuide = find.text('Loan & Credit Applications');
+    await tester.scrollUntilVisible(
+      loanGuide,
+      200,
+      scrollable: find.descendant(
+        of: find.byKey(const PageStorageKey('explore_guides_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    expect(loanGuide, findsOneWidget);
+  });
+
   testWidgets('switches theme mode from Settings', (tester) async {
     final dependencies = AppDependencies(
       authController: AuthController(initiallyAuthenticated: true),

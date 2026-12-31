@@ -3,8 +3,30 @@ import 'package:flutter/foundation.dart';
 import '../../data/sample_guides.dart';
 import '../../domain/models/guide_item.dart';
 
+enum GuideFilterTab {
+  all('All'),
+  popular('Popular'),
+  latest('Latest'),
+  recommended('Recommended');
+
+  const GuideFilterTab(this.label);
+
+  final String label;
+}
+
+enum GuideSortOption {
+  recommended('Recommended'),
+  popular('Most Popular'),
+  latest('Latest'),
+  quickest('Quickest Read');
+
+  const GuideSortOption(this.label);
+
+  final String label;
+}
+
 /// Manages instant guide search, suggestions, recent searches, category filters,
-/// saved bookmarks, and recently-viewed history.
+/// Explore filter/sort state, saved bookmarks, and recently-viewed history.
 class GuidesController extends ChangeNotifier {
   GuidesController({
     List<GuideItem>? guides,
@@ -34,14 +56,21 @@ class GuidesController extends ChangeNotifier {
 
   String _searchQuery = '';
   GuideCategory? _selectedCategory;
+  GuideFilterTab _filterTab = GuideFilterTab.all;
+  GuideSortOption _sortOption = GuideSortOption.recommended;
 
   String get searchQuery => _searchQuery;
   GuideCategory? get selectedCategory => _selectedCategory;
+  GuideFilterTab get filterTab => _filterTab;
+  GuideSortOption get sortOption => _sortOption;
   List<GuideItem> get allGuides => _guides;
   List<String> get recentSearches => List<String>.unmodifiable(_recentSearches);
 
   bool get hasActiveFilter =>
-      _searchQuery.trim().isNotEmpty || _selectedCategory != null;
+      _searchQuery.trim().isNotEmpty ||
+      _selectedCategory != null ||
+      _filterTab != GuideFilterTab.all ||
+      _sortOption != GuideSortOption.recommended;
 
   bool isSaved(String guideId) => _savedIds.contains(guideId);
 
@@ -63,6 +92,35 @@ class GuidesController extends ChangeNotifier {
           guide.keywords.any((k) => k.toLowerCase().contains(query)) ||
           guide.steps.any((s) => s.toLowerCase().contains(query));
     }).toList(growable: false);
+  }
+
+  /// Guides filtered by [filterTab] and sorted by [sortOption] for Explore.
+  List<GuideItem> get exploreGuides {
+    final list = filteredGuides.where((guide) {
+      return switch (_filterTab) {
+        GuideFilterTab.all => true,
+        GuideFilterTab.popular => guide.isPopular,
+        GuideFilterTab.latest => guide.isLatest,
+        GuideFilterTab.recommended => guide.isRecommended,
+      };
+    }).toList(growable: true);
+
+    list.sort((a, b) {
+      return switch (_sortOption) {
+        GuideSortOption.recommended => () {
+            final recCompare =
+                (b.isRecommended ? 1 : 0).compareTo(a.isRecommended ? 1 : 0);
+            if (recCompare != 0) return recCompare;
+            return b.popularityScore.compareTo(a.popularityScore);
+          }(),
+        GuideSortOption.popular =>
+          b.popularityScore.compareTo(a.popularityScore),
+        GuideSortOption.latest => b.publishedOrder.compareTo(a.publishedOrder),
+        GuideSortOption.quickest => a.readMinutes.compareTo(b.readMinutes),
+      };
+    });
+
+    return List<GuideItem>.unmodifiable(list);
   }
 
   /// Dynamic search suggestions based on the current query or popular terms.
@@ -100,8 +158,23 @@ class GuidesController extends ChangeNotifier {
   List<GuideItem> get featuredGuides =>
       filteredGuides.where((g) => g.isFeatured).toList(growable: false);
 
-  List<GuideItem> get popularGuides =>
-      filteredGuides.where((g) => g.isPopular).toList(growable: false);
+  List<GuideItem> get popularGuides {
+    final list = filteredGuides.where((g) => g.isPopular).toList()
+      ..sort((a, b) => b.popularityScore.compareTo(a.popularityScore));
+    return List<GuideItem>.unmodifiable(list);
+  }
+
+  List<GuideItem> get latestGuides {
+    final list = filteredGuides.where((g) => g.isLatest).toList()
+      ..sort((a, b) => b.publishedOrder.compareTo(a.publishedOrder));
+    return List<GuideItem>.unmodifiable(list);
+  }
+
+  List<GuideItem> get recommendedGuides {
+    final list = filteredGuides.where((g) => g.isRecommended).toList()
+      ..sort((a, b) => b.popularityScore.compareTo(a.popularityScore));
+    return List<GuideItem>.unmodifiable(list);
+  }
 
   List<GuideItem> get recentlyViewedGuides {
     final byId = {for (final g in filteredGuides) g.id: g};
@@ -118,6 +191,18 @@ class GuidesController extends ChangeNotifier {
   void setSearchQuery(String query) {
     if (_searchQuery == query) return;
     _searchQuery = query;
+    notifyListeners();
+  }
+
+  void setFilterTab(GuideFilterTab tab) {
+    if (_filterTab == tab) return;
+    _filterTab = tab;
+    notifyListeners();
+  }
+
+  void setSortOption(GuideSortOption option) {
+    if (_sortOption == option) return;
+    _sortOption = option;
     notifyListeners();
   }
 
@@ -168,6 +253,8 @@ class GuidesController extends ChangeNotifier {
     if (!hasActiveFilter) return;
     _searchQuery = '';
     _selectedCategory = null;
+    _filterTab = GuideFilterTab.all;
+    _sortOption = GuideSortOption.recommended;
     notifyListeners();
   }
 

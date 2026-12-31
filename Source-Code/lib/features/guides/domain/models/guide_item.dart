@@ -54,6 +54,10 @@ class GuideItem {
     this.keywords = const [],
     this.isFeatured = false,
     this.isPopular = false,
+    this.isLatest = false,
+    this.isRecommended = false,
+    this.popularityScore = 80,
+    this.publishedOrder = 1,
   });
 
   final String id;
@@ -66,4 +70,8 @@ class GuideItem {
   final List<String> keywords;
   final bool isFeatured;
   final bool isPopular;
+  final bool isLatest;
+  final bool isRecommended;
+  final int popularityScore;
+  final int publishedOrder;
 }

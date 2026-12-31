@@ -59,5 +59,27 @@ void main() {
 
       expect(controller.recentlyViewedGuides.first.id, 'g10');
     });
+
+    test('filters Explore by Popular, Latest, Recommended and sorts results',
+        () {
+      final controller = GuidesController();
+      addTearDown(controller.dispose);
+
+      controller.setFilterTab(GuideFilterTab.latest);
+      expect(controller.exploreGuides.every((g) => g.isLatest), isTrue);
+
+      controller.setFilterTab(GuideFilterTab.popular);
+      expect(controller.exploreGuides.every((g) => g.isPopular), isTrue);
+
+      controller.setFilterTab(GuideFilterTab.recommended);
+      expect(controller.exploreGuides.every((g) => g.isRecommended), isTrue);
+
+      controller.setFilterTab(GuideFilterTab.all);
+      controller.setSortOption(GuideSortOption.quickest);
+      expect(controller.exploreGuides.first.readMinutes, 2);
+
+      controller.setSortOption(GuideSortOption.popular);
+      expect(controller.exploreGuides.first.id, 'g1');
+    });
   });
 }

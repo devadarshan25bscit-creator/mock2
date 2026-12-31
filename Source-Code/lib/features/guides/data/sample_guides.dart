@@ -23,6 +23,9 @@ abstract final class SampleGuides {
       keywords: ['passport', 'visa', 'national id', 'renewal', 'identity'],
       isFeatured: true,
       isPopular: true,
+      isRecommended: true,
+      popularityScore: 98,
+      publishedOrder: 8,
     ),
     GuideItem(
       id: 'g2',
@@ -38,6 +41,9 @@ abstract final class SampleGuides {
       readMinutes: 5,
       icon: Icons.receipt_long_rounded,
       keywords: ['tax', 'pan', 'tin', 'filing', 'civic', 'declaration'],
+      isLatest: true,
+      popularityScore: 84,
+      publishedOrder: 11,
     ),
 
     // Education
@@ -57,6 +63,9 @@ abstract final class SampleGuides {
       keywords: ['university', 'college', 'admission', 'gpa', 'enrollment'],
       isFeatured: true,
       isPopular: true,
+      isRecommended: true,
+      popularityScore: 94,
+      publishedOrder: 7,
     ),
     GuideItem(
       id: 'g4',
@@ -72,6 +81,9 @@ abstract final class SampleGuides {
       readMinutes: 3,
       icon: Icons.auto_stories_rounded,
       keywords: ['scholarship', 'grant', 'financial aid', 'student', 'referee'],
+      isLatest: true,
+      popularityScore: 87,
+      publishedOrder: 10,
     ),
 
     // Employment
@@ -90,6 +102,9 @@ abstract final class SampleGuides {
       icon: Icons.work_history_rounded,
       keywords: ['job', 'career', 'onboarding', 'resume', 'cv', 'hr'],
       isFeatured: true,
+      isRecommended: true,
+      popularityScore: 91,
+      publishedOrder: 6,
     ),
     GuideItem(
       id: 'g6',
@@ -105,6 +120,8 @@ abstract final class SampleGuides {
       readMinutes: 3,
       icon: Icons.payments_rounded,
       keywords: ['payroll', 'salary', 'direct deposit', 'withholding', 'w4'],
+      popularityScore: 79,
+      publishedOrder: 4,
     ),
 
     // Banking
@@ -124,6 +141,9 @@ abstract final class SampleGuides {
       keywords: ['bank', 'kyc', 'account', 'nominee', 'savings', 'ifsc'],
       isFeatured: true,
       isPopular: true,
+      isRecommended: true,
+      popularityScore: 96,
+      publishedOrder: 9,
     ),
     GuideItem(
       id: 'g8',
@@ -139,6 +159,9 @@ abstract final class SampleGuides {
       readMinutes: 5,
       icon: Icons.credit_score_rounded,
       keywords: ['loan', 'credit', 'emi', 'mortgage', 'finance'],
+      isLatest: true,
+      popularityScore: 86,
+      publishedOrder: 12,
     ),
 
     // Certificates
@@ -157,6 +180,8 @@ abstract final class SampleGuides {
       icon: Icons.workspace_premium_rounded,
       keywords: ['birth', 'residency', 'domicile', 'marriage', 'certificate'],
       isPopular: true,
+      popularityScore: 90,
+      publishedOrder: 5,
     ),
     GuideItem(
       id: 'g10',
@@ -172,6 +197,8 @@ abstract final class SampleGuides {
       readMinutes: 4,
       icon: Icons.verified_rounded,
       keywords: ['transcript', 'attestation', 'apostille', 'notary', 'degree'],
+      popularityScore: 82,
+      publishedOrder: 3,
     ),
 
     // Personal Documents
@@ -189,6 +216,8 @@ abstract final class SampleGuides {
       readMinutes: 2,
       icon: Icons.home_work_rounded,
       keywords: ['address', 'lease', 'utility', 'bill', 'zip', 'proof'],
+      popularityScore: 78,
+      publishedOrder: 2,
     ),
     GuideItem(
       id: 'g12',
@@ -204,6 +233,9 @@ abstract final class SampleGuides {
       readMinutes: 3,
       icon: Icons.medical_information_rounded,
       keywords: ['medical', 'health', 'insurance', 'allergy', 'emergency'],
+      isLatest: true,
+      popularityScore: 85,
+      publishedOrder: 1,
     ),
   ];
 }
