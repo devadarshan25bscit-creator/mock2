@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_strings.dart';
+import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../domain/models/guide_item.dart';
 import '../controllers/guides_controller.dart';
-import '../widgets/guide_detail_sheet.dart';
 import '../widgets/guide_search_panel.dart';
 
 /// Explore screen featuring Recommended, Popular, and Latest guides,
@@ -33,7 +33,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   void _openGuide(GuideItem guide) {
     widget.guidesController.markViewed(guide);
-    GuideDetailSheet.show(context, guide);
+    Navigator.of(context).pushNamed(AppRoutes.guideDetail, arguments: guide);
   }
 
   void _resetAll() {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_strings.dart';
 import '../../features/auth/auth.dart';
+import '../../features/guides/guides.dart';
 import '../../features/home/home.dart';
 import '../../features/items/items.dart';
 import '../../features/onboarding/onboarding.dart';
@@ -69,6 +70,18 @@ class AppRouter {
             quizController: _dependencies.quizController,
             themeController: _dependencies.themeController,
             authController: _dependencies.authController,
+          ),
+        );
+
+      case AppRoutes.guideDetail:
+        final guide = settings.arguments is GuideItem
+            ? settings.arguments as GuideItem
+            : SampleGuides.all.first;
+        return _buildSmoothRoute(
+          settings: settings,
+          builder: (_) => GuideDetailScreen(
+            guide: guide,
+            guidesController: _dependencies.guidesController,
           ),
         );
 

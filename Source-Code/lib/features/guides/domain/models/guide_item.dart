@@ -41,12 +41,29 @@ enum GuideCategory {
   final AppIconBadgeTone tone;
 }
 
-/// Immutable form guide article displayed on the Formly dashboard and Explore.
+/// Reference link to an official portal or form resource.
+class GuideOfficialLink {
+  const GuideOfficialLink({
+    required this.label,
+    required this.url,
+  });
+
+  final String label;
+  final String url;
+}
+
+/// Immutable form guide article displayed on the Formly dashboard, Explore, and Detail page.
 class GuideItem {
   const GuideItem({
     required this.id,
     required this.title,
     required this.summary,
+    required this.purpose,
+    required this.eligibility,
+    required this.requiredDocuments,
+    required this.feeSummary,
+    required this.deadlineNote,
+    required this.officialLinks,
     required this.steps,
     required this.category,
     required this.readMinutes,
@@ -63,6 +80,12 @@ class GuideItem {
   final String id;
   final String title;
   final String summary;
+  final String purpose;
+  final List<String> eligibility;
+  final List<String> requiredDocuments;
+  final String feeSummary;
+  final String deadlineNote;
+  final List<GuideOfficialLink> officialLinks;
   final List<String> steps;
   final GuideCategory category;
   final int readMinutes;

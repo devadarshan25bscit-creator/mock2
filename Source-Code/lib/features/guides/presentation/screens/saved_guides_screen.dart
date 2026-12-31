@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../controllers/guides_controller.dart';
-import '../widgets/guide_detail_sheet.dart';
 
 /// Saved tab displaying bookmarked Formly guides.
 class SavedGuidesScreen extends StatelessWidget {
@@ -44,7 +44,10 @@ class SavedGuidesScreen extends StatelessWidget {
             return AppCard(
               onTap: () {
                 guidesController.markViewed(guide);
-                GuideDetailSheet.show(context, guide);
+                Navigator.of(context).pushNamed(
+                  AppRoutes.guideDetail,
+                  arguments: guide,
+                );
               },
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,

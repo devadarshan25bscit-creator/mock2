@@ -192,7 +192,7 @@ class _DashboardTabState extends State<_DashboardTab> {
 
   void _openGuide(GuideItem guide) {
     widget.guidesController.markViewed(guide);
-    GuideDetailSheet.show(context, guide);
+    Navigator.of(context).pushNamed(AppRoutes.guideDetail, arguments: guide);
   }
 
   @override

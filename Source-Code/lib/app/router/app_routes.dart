@@ -6,6 +6,7 @@ abstract final class AppRoutes {
   static const String register = '/register';
   static const String guestAccess = '/guest';
   static const String home = '/home';
+  static const String guideDetail = '/guides/detail';
   static const String items = '/items';
   static const String itemForm = '/items/form';
 }

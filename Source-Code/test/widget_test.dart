@@ -345,7 +345,7 @@ void main() {
     expect(find.text('Build MVP'), findsOneWidget);
   });
 
-  testWidgets('dashboard filters guides by search and opens guide sheet',
+  testWidgets('dashboard filters guides by search and opens detailed guide page',
       (tester) async {
     final dependencies = AppDependencies(
       authController: AuthController(
@@ -382,9 +382,15 @@ void main() {
     await tester.tap(guideFinder.first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Got it'), findsOneWidget);
-    await tester.tap(find.text('Got it'));
-    await tester.pumpAndSettle();
+    expect(find.text('Form Purpose'), findsOneWidget);
+    expect(find.text('Fees'), findsOneWidget);
+    expect(find.text('Deadlines'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Official Links'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Official Links'), findsOneWidget);
   });
 
   testWidgets('dashboard search shows useful empty state and recovery chip',
