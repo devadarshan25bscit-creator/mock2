@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [57c914f] - 2026-12-31 11:24:34 IST
+
+- **Progression**: `50b7494` --> `57c914f`
+- **Old Commit Hash**: `50b7494`
+- **New Commit Hash**: `57c914f`
+- **Timestamp (IST)**: `2026-12-31 11:24:34 IST`
+- **Commit Message**: `feat(guides): add plain-language field explanations and illustrative examples`
+
+### Progression Summary
+Added `GuideFieldExample` (`fieldLabel`, `plainExplanation`, `illustrativeExample`, `avoidMistake`) to `GuideItem` and populated sample form explanations across all 12 guides in `SampleGuides.all`.
+Updated `GuidesController.filteredGuides` so instant search also matches field example labels, explanations, and examples.
+Added the Sample Form & Confusing Fields section (`_FieldExampleCard`) to `GuideDetailScreen` with clearly labelled `EXAMPLE` boxes and `Avoid` tips.
+Verified with `flutter analyze` (0 issues) and `flutter test` (35/35 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [a2cab4a] - 2026-12-31 11:19:27 IST
 
 - **Progression**: `eda1c4c` --> `a2cab4a`
