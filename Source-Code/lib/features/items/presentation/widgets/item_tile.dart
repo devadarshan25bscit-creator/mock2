@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_constants.dart';
+import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../domain/models/sample_item.dart';
 
@@ -22,7 +22,7 @@ class ItemTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final mutedStyle = theme.textTheme.titleMedium?.copyWith(
+    final titleStyle = theme.textTheme.titleMedium?.copyWith(
       decoration: item.isCompleted ? TextDecoration.lineThrough : null,
       color: item.isCompleted
           ? theme.colorScheme.onSurfaceVariant
@@ -32,8 +32,8 @@ class ItemTile extends StatelessWidget {
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.symmetric(
-        horizontal: AppConstants.spacingXs,
-        vertical: AppConstants.spacingXs,
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xs,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -44,15 +44,13 @@ class ItemTile extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: AppConstants.spacingXxs,
-              ),
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(item.title, style: mutedStyle),
+                  Text(item.title, style: titleStyle),
                   if (item.description.isNotEmpty) ...[
-                    const SizedBox(height: AppConstants.spacingXxs),
+                    const SizedBox(height: AppSpacing.xxs),
                     Text(
                       item.description,
                       style: theme.textTheme.bodyMedium,
@@ -66,7 +64,10 @@ class ItemTile extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Delete item',
-            icon: const Icon(Icons.delete_outline),
+            icon: Icon(
+              Icons.delete_outline_rounded,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
             onPressed: onDelete,
           ),
         ],

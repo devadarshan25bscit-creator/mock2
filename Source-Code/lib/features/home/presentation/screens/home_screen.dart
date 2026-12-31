@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../../items/items.dart';
 import '../../../settings/settings.dart';
@@ -43,7 +43,7 @@ class HomeScreen extends StatelessWidget {
                   tooltip: AppStrings.createItem,
                   onPressed: () =>
                       Navigator.of(context).pushNamed(AppRoutes.itemForm),
-                  child: const Icon(Icons.add),
+                  child: const Icon(Icons.add_rounded),
                 )
               : null,
           bottomNavigationBar: NavigationBar(
@@ -52,17 +52,17 @@ class HomeScreen extends StatelessWidget {
             destinations: const [
               NavigationDestination(
                 icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
+                selectedIcon: Icon(Icons.home_rounded),
                 label: AppStrings.navHome,
               ),
               NavigationDestination(
-                icon: Icon(Icons.checklist_outlined),
-                selectedIcon: Icon(Icons.checklist),
+                icon: Icon(Icons.check_circle_outline_rounded),
+                selectedIcon: Icon(Icons.check_circle_rounded),
                 label: AppStrings.navItems,
               ),
               NavigationDestination(
-                icon: Icon(Icons.settings_outlined),
-                selectedIcon: Icon(Icons.settings),
+                icon: Icon(Icons.tune_outlined),
+                selectedIcon: Icon(Icons.tune_rounded),
                 label: AppStrings.navSettings,
               ),
             ],
@@ -107,95 +107,139 @@ class _DashboardTab extends StatelessWidget {
         return ListView(
           children: [
             AppCard(
-              color: theme.colorScheme.primaryContainer.withValues(alpha: 0.45),
+              gradient: AppColors.primaryGradient,
+              elevated: true,
+              borderRadius: AppRadii.heroCard,
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(AppSpacing.xs),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.18),
+                          borderRadius: AppRadii.badge,
+                        ),
+                        child: const Icon(
+                          Icons.auto_awesome_rounded,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Text(
+                        'MODULAR STARTER',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          letterSpacing: 1.0,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                   Text(
                     AppStrings.welcomeTitle,
-                    style: theme.textTheme.headlineMedium,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      color: Colors.white,
+                    ),
                   ),
-                  const SizedBox(height: AppConstants.spacingXs),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     AppStrings.welcomeSubtitle,
-                    style: theme.textTheme.bodyLarge,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: AppConstants.spacingLg),
+            const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.quickOverview),
-            const SizedBox(height: AppConstants.spacingXs),
+            const SizedBox(height: AppSpacing.xs),
             Row(
               children: [
                 Expanded(
                   child: QuickStatCard(
-                    icon: Icons.layers_outlined,
+                    icon: Icons.layers_rounded,
                     label: AppStrings.totalItems,
                     value: '${itemsController.totalCount}',
+                    tone: AppIconBadgeTone.primary,
                   ),
                 ),
-                const SizedBox(width: AppConstants.spacingSm),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: QuickStatCard(
-                    icon: Icons.pending_actions_outlined,
+                    icon: Icons.pending_actions_rounded,
                     label: AppStrings.activeItems,
                     value: '${itemsController.activeCount}',
-                    accentColor: AppColors.info,
+                    tone: AppIconBadgeTone.secondary,
                   ),
                 ),
-                const SizedBox(width: AppConstants.spacingSm),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: QuickStatCard(
-                    icon: Icons.check_circle_outline,
+                    icon: Icons.verified_rounded,
                     label: AppStrings.completedItems,
                     value: '${itemsController.completedCount}',
-                    accentColor: AppColors.success,
+                    tone: AppIconBadgeTone.success,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: AppConstants.spacingLg),
+            const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.quickActions),
-            const SizedBox(height: AppConstants.spacingXs),
+            const SizedBox(height: AppSpacing.xs),
             Wrap(
-              spacing: AppConstants.spacingSm,
-              runSpacing: AppConstants.spacingSm,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
               children: [
                 AppButton(
                   label: AppStrings.createItem,
-                  icon: Icons.add,
+                  icon: Icons.add_rounded,
                   onPressed: onCreateItem,
                 ),
                 AppButton(
                   label: AppStrings.viewItems,
-                  icon: Icons.arrow_forward,
+                  icon: Icons.arrow_forward_rounded,
                   variant: AppButtonVariant.outlined,
                   onPressed: onBrowseItems,
                 ),
               ],
             ),
-            const SizedBox(height: AppConstants.spacingLg),
+            const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.architectureHighlights),
-            const SizedBox(height: AppConstants.spacingXs),
+            const SizedBox(height: AppSpacing.xs),
             const AppCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
                   ListTile(
-                    leading: Icon(Icons.folder_outlined),
+                    leading: AppIconBadge(
+                      icon: Icons.account_tree_rounded,
+                      tone: AppIconBadgeTone.primary,
+                    ),
                     title: Text('Feature-first modules'),
                     subtitle: Text('Each feature owns its data, domain, and UI.'),
                   ),
                   Divider(),
                   ListTile(
-                    leading: Icon(Icons.widgets_outlined),
-                    title: Text('Reusable design system'),
-                    subtitle: Text('Shared Material 3 widgets and theme tokens.'),
+                    leading: AppIconBadge(
+                      icon: Icons.palette_rounded,
+                      tone: AppIconBadgeTone.secondary,
+                    ),
+                    title: Text('Blue, White & Indigo system'),
+                    subtitle: Text(
+                      'Accessible tokens, rounded cards, and subtle shadows.',
+                    ),
                   ),
                   Divider(),
                   ListTile(
-                    leading: Icon(Icons.android_outlined),
+                    leading: AppIconBadge(
+                      icon: Icons.android_rounded,
+                      tone: AppIconBadgeTone.info,
+                    ),
                     title: Text('Android ready'),
                     subtitle: Text(
                       'Edge-to-edge UI, SafeArea, and keyboard-safe layouts.',

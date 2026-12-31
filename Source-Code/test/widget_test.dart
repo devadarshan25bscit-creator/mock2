@@ -30,11 +30,16 @@ void main() {
     await tester.pumpWidget(FormlyApp(dependencies: dependencies));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(AppStrings.createItem));
+    final createButton = find.text(AppStrings.createItem);
+    await tester.ensureVisible(createButton);
+    await tester.pumpAndSettle();
+    await tester.tap(createButton);
     await tester.pumpAndSettle();
 
     // Submitting empty form shows validation message and stays on form.
-    await tester.tap(find.text(AppStrings.save));
+    final saveButton = find.text(AppStrings.save);
+    await tester.ensureVisible(saveButton);
+    await tester.tap(saveButton);
     await tester.pumpAndSettle();
     expect(find.text('Title is required.'), findsOneWidget);
 

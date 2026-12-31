@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
+import '../../core/theme/theme.dart';
+import 'app_icon_badge.dart';
 import 'app_button.dart';
 
 /// Friendly placeholder for empty lists, missing search results, or recoverable errors.
@@ -11,6 +12,7 @@ class EmptyStateView extends StatelessWidget {
     required this.subtitle,
     this.actionLabel,
     this.onAction,
+    this.tone = AppIconBadgeTone.primary,
     super.key,
   });
 
@@ -19,6 +21,7 @@ class EmptyStateView extends StatelessWidget {
   final String subtitle;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final AppIconBadgeTone tone;
 
   @override
   Widget build(BuildContext context) {
@@ -26,36 +29,31 @@ class EmptyStateView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(AppConstants.spacingLg),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(AppConstants.spacingMd),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primaryContainer.withValues(alpha: 0.45),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                icon,
-                size: 36,
-                color: theme.colorScheme.primary,
-              ),
+            AppIconBadge(
+              icon: icon,
+              tone: tone,
+              size: 68,
+              iconSize: 32,
+              isCircular: true,
             ),
-            const SizedBox(height: AppConstants.spacingMd),
+            const SizedBox(height: AppSpacing.md),
             Text(
               title,
-              style: theme.textTheme.titleMedium,
+              style: theme.textTheme.titleLarge,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: AppConstants.spacingXs),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               subtitle,
               style: theme.textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: AppConstants.spacingLg),
+              const SizedBox(height: AppSpacing.lg),
               AppButton(
                 label: actionLabel!,
                 onPressed: onAction,

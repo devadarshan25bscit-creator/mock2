@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../controllers/theme_controller.dart';
 
@@ -28,16 +29,27 @@ class SettingsScreen extends StatelessWidget {
         return ListView(
           children: [
             const SectionHeader(title: AppStrings.appearanceSection),
-            const SizedBox(height: AppConstants.spacingXs),
+            const SizedBox(height: AppSpacing.xs),
             AppCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    AppStrings.themeModeLabel,
-                    style: Theme.of(context).textTheme.titleMedium,
+                  Row(
+                    children: [
+                      const AppIconBadge(
+                        icon: Icons.contrast_rounded,
+                        tone: AppIconBadgeTone.secondary,
+                        size: 36,
+                        iconSize: 20,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Text(
+                        AppStrings.themeModeLabel,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: AppConstants.spacingSm),
+                  const SizedBox(height: AppSpacing.md),
                   SizedBox(
                     width: double.infinity,
                     child: SegmentedButton<ThemeMode>(
@@ -45,17 +57,17 @@ class SettingsScreen extends StatelessWidget {
                         ButtonSegment(
                           value: ThemeMode.system,
                           label: Text(AppStrings.themeSystem),
-                          icon: Icon(Icons.brightness_auto_outlined),
+                          icon: Icon(Icons.brightness_auto_rounded),
                         ),
                         ButtonSegment(
                           value: ThemeMode.light,
                           label: Text(AppStrings.themeLight),
-                          icon: Icon(Icons.light_mode_outlined),
+                          icon: Icon(Icons.light_mode_rounded),
                         ),
                         ButtonSegment(
                           value: ThemeMode.dark,
                           label: Text(AppStrings.themeDark),
-                          icon: Icon(Icons.dark_mode_outlined),
+                          icon: Icon(Icons.dark_mode_rounded),
                         ),
                       ],
                       selected: {themeController.themeMode},
@@ -67,27 +79,42 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: AppConstants.spacingLg),
+            const SizedBox(height: AppSpacing.lg),
             const SectionHeader(title: AppStrings.aboutSection),
-            const SizedBox(height: AppConstants.spacingXs),
+            const SizedBox(height: AppSpacing.xs),
             AppCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
                   const ListTile(
-                    leading: Icon(Icons.info_outline),
+                    leading: AppIconBadge(
+                      icon: Icons.info_outline_rounded,
+                      tone: AppIconBadgeTone.primary,
+                      size: 36,
+                      iconSize: 20,
+                    ),
                     title: Text(AppStrings.versionLabel),
                     trailing: Text(AppConstants.appVersion),
                   ),
                   const Divider(),
                   ListTile(
-                    leading: const Icon(Icons.devices_outlined),
+                    leading: const AppIconBadge(
+                      icon: Icons.devices_rounded,
+                      tone: AppIconBadgeTone.info,
+                      size: 36,
+                      iconSize: 20,
+                    ),
                     title: const Text(AppStrings.platformLabel),
                     trailing: Text(_platformLabel),
                   ),
                   const Divider(),
                   const ListTile(
-                    leading: Icon(Icons.layers_outlined),
+                    leading: AppIconBadge(
+                      icon: Icons.layers_rounded,
+                      tone: AppIconBadgeTone.secondary,
+                      size: 36,
+                      iconSize: 20,
+                    ),
                     title: Text(AppStrings.architectureLabel),
                     trailing: Text(AppStrings.architectureValue),
                   ),

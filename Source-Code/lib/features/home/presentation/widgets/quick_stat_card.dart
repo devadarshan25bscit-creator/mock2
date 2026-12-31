@@ -1,43 +1,47 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_constants.dart';
+import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 
-/// Compact KPI / metric tile composed from [AppCard].
+/// Compact metric card composed from [AppCard] and [AppIconBadge].
 class QuickStatCard extends StatelessWidget {
   const QuickStatCard({
     required this.icon,
     required this.label,
     required this.value,
-    this.accentColor,
+    this.tone = AppIconBadgeTone.primary,
     super.key,
   });
 
   final IconData icon;
   final String label;
   final String value;
-  final Color? accentColor;
+  final AppIconBadgeTone tone;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = accentColor ?? theme.colorScheme.primary;
 
     return AppCard(
-      padding: const EdgeInsets.all(AppConstants.spacingSm + 2),
+      padding: AppSpacing.cardCompact,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 22),
-          const SizedBox(height: AppConstants.spacingXs),
+          AppIconBadge(
+            icon: icon,
+            tone: tone,
+            size: 36,
+            iconSize: 20,
+          ),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             value,
             style: theme.textTheme.headlineMedium,
           ),
-          const SizedBox(height: AppConstants.spacingXxs),
+          const SizedBox(height: AppSpacing.xxs),
           Text(
             label,
-            style: theme.textTheme.bodyMedium,
+            style: theme.textTheme.bodySmall,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

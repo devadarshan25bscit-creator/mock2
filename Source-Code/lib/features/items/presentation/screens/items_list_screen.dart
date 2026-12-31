@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/router/app_routes.dart';
-import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/theme/theme.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../domain/models/sample_item.dart';
 import '../controllers/items_controller.dart';
@@ -59,12 +59,12 @@ class _ItemsListScreenState extends State<ItemsListScreen> {
             AppTextField(
               controller: _searchController,
               hint: AppStrings.searchHint,
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: controller.searchQuery.isEmpty
                   ? null
                   : IconButton(
                       tooltip: AppStrings.clearSearch,
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(Icons.close_rounded),
                       onPressed: () {
                         _searchController.clear();
                         controller.setSearchQuery('');
@@ -72,7 +72,7 @@ class _ItemsListScreenState extends State<ItemsListScreen> {
                     ),
               onChanged: controller.setSearchQuery,
             ),
-            const SizedBox(height: AppConstants.spacingMd),
+            const SizedBox(height: AppSpacing.md),
             Expanded(child: _buildBody(controller)),
           ],
         );
@@ -87,7 +87,7 @@ class _ItemsListScreenState extends State<ItemsListScreen> {
 
     if (controller.errorMessage != null && controller.items.isEmpty) {
       return EmptyStateView(
-        icon: Icons.error_outline,
+        icon: Icons.error_outline_rounded,
         title: AppStrings.genericError,
         subtitle: controller.errorMessage!,
         actionLabel: AppStrings.retry,
@@ -97,7 +97,7 @@ class _ItemsListScreenState extends State<ItemsListScreen> {
 
     if (controller.items.isEmpty) {
       return EmptyStateView(
-        icon: Icons.inbox_outlined,
+        icon: Icons.inbox_rounded,
         title: AppStrings.noItemsTitle,
         subtitle: AppStrings.noItemsSubtitle,
         actionLabel: AppStrings.createItem,
@@ -108,9 +108,10 @@ class _ItemsListScreenState extends State<ItemsListScreen> {
     final visibleItems = controller.filteredItems;
     if (visibleItems.isEmpty) {
       return EmptyStateView(
-        icon: Icons.search_off_outlined,
+        icon: Icons.search_off_rounded,
         title: AppStrings.noSearchResultsTitle,
         subtitle: AppStrings.noSearchResultsSubtitle,
+        tone: AppIconBadgeTone.secondary,
         actionLabel: AppStrings.clearSearch,
         onAction: () {
           _searchController.clear();
@@ -121,7 +122,7 @@ class _ItemsListScreenState extends State<ItemsListScreen> {
 
     return ListView.separated(
       itemCount: visibleItems.length,
-      separatorBuilder: (_, _) => const SizedBox(height: AppConstants.spacingSm),
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
       itemBuilder: (context, index) {
         final item = visibleItems[index];
         return ItemTile(

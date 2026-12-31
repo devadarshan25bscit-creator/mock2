@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
+import '../../core/theme/theme.dart';
 
-/// Consistent surface card with optional tap interaction and custom padding.
+/// Rounded surface card with subtle layered shadows and optional gradient/tap support.
 class AppCard extends StatelessWidget {
   const AppCard({
     required this.child,
-    this.padding = const EdgeInsets.all(AppConstants.spacingMd),
+    this.padding = AppSpacing.card,
     this.onTap,
     this.color,
+    this.gradient,
+    this.elevated = false,
+    this.borderRadius,
     super.key,
   });
 
@@ -16,26 +19,41 @@ class AppCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
   final Color? color;
+  final Gradient? gradient;
+  final bool elevated;
+  final BorderRadius? borderRadius;
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(AppConstants.radiusLg);
-    final content = Padding(padding: padding, child: child);
+    final theme = Theme.of(context);
+    final radius = borderRadius ?? AppRadii.card;
+    final hasGradient = gradient != null;
+    final shadows = elevated
+        ? AppShadows.forElevated(theme.brightness)
+        : AppShadows.forCard(theme.brightness);
 
-    return Card(
-      color: color,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: hasGradient ? null : (color ?? theme.colorScheme.surface),
+        gradient: gradient,
         borderRadius: radius,
-        side: BorderSide(color: Theme.of(context).dividerColor),
+        border: hasGradient
+            ? null
+            : Border.all(color: theme.colorScheme.outlineVariant),
+        boxShadow: shadows,
       ),
-      child: onTap == null
-          ? content
-          : InkWell(
-              onTap: onTap,
-              borderRadius: radius,
-              child: content,
-            ),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: onTap == null
+            ? Padding(padding: padding, child: child)
+            : InkWell(
+                onTap: onTap,
+                borderRadius: radius,
+                child: Padding(padding: padding, child: child),
+              ),
+      ),
     );
   }
 }
