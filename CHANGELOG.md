@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ab56a16] - 2026-12-31 12:00:44 IST
+
+- **Progression**: `44103e9` --> `50ffac4` --> `ab56a16`
+- **Old Commit Hash**: `44103e9`
+- **New Commit Hash**: `ab56a16`
+- **Timestamp (IST)**: `2026-12-31 12:00:44 IST`
+- **Commit Message**: `build(android): configure adaptive app icon, permissions, R8 shrinking, and release signing`
+
+### Progression Summary
+Added Formly adaptive vector launcher icons (`ic_launcher_background.xml`, `ic_launcher_foreground.xml`, `mipmap-anydpi-v26/ic_launcher*.xml`) and updated `AndroidManifest.xml` with `INTERNET`, `POST_NOTIFICATIONS`, and `VIBRATE` permissions plus `usesCleartextTraffic="false"`.
+Configured `build.gradle.kts` and `proguard-rules.pro` for `com.formly.formly_app` (`1.0.0+1`) release signing via `android/key.properties` and R8 code/resource shrinking.
+Added `android/key.properties.example` and updated `.gitignore` to exclude `key.properties`, `local.properties`, `*.jks`, and `*.keystore`.
+Built and verified the signed release APK (`build/app/outputs/flutter-apk/app-release.apk`, 50.8MB) via `flutter build apk --release` and `apksigner verify --print-certs`.
+
+### Keylogger Report
+Session log files exist under `setup/keylogger/Windows/logs/` (`2026-12-31__10-18-32.log`, `2026-12-31__11-04-15.log`).
+Their contents were not read or accessed, in accordance with repository privacy guidelines.
+The log files remain untracked and were excluded from both commits.
+
+---
+
 ## [44103e9] - 2026-12-31 11:45:51 IST
 
 - **Progression**: `33d5960` --> `32496c3` --> `44103e9`
