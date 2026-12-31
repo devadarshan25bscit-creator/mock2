@@ -37,9 +37,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Enter your full legal name exactly as printed on your primary ID.',
-        'Use DD/MM/YYYY or the exact date format shown in the field hint.',
-        'Double-check permanent vs. current residential address fields.',
+        GuideStep(
+          title: 'Match your legal name',
+          explanation:
+              'Enter your full legal name exactly as printed on your primary ID, including middle names.',
+          actionHint: 'Keep your birth certificate or national ID beside you.',
+        ),
+        GuideStep(
+          title: 'Format dates accurately',
+          explanation:
+              'Use DD/MM/YYYY or the exact date format shown in the field hint to avoid parsing errors.',
+          actionHint: 'Double-check day vs. month order before moving on.',
+        ),
+        GuideStep(
+          title: 'Verify address & photo specs',
+          explanation:
+              'Confirm permanent vs. current residential address fields and attach a compliant photo.',
+          actionHint: 'Use a plain light background with no shadows.',
+        ),
       ],
       category: GuideCategory.government,
       readMinutes: 4,
@@ -76,9 +91,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Verify your taxpayer or national ID number before starting.',
-        'Review income or exemption sections carefully before signing.',
-        'Keep digital copies of receipts ready for reference numbers.',
+        GuideStep(
+          title: 'Confirm your taxpayer ID',
+          explanation:
+              'Verify your taxpayer or national ID number before entering income figures.',
+          actionHint: 'Match the ID against last year’s filing summary.',
+        ),
+        GuideStep(
+          title: 'Enter income & deductions',
+          explanation:
+              'Review wage statements and eligible exemption sections carefully.',
+          actionHint: 'Keep digital copies of receipts ready for reference.',
+        ),
+        GuideStep(
+          title: 'Sign & save confirmation',
+          explanation:
+              'Check declaration boxes and download your timestamped acknowledgment.',
+          actionHint: 'Store the PDF in a dedicated tax-year folder.',
+        ),
       ],
       category: GuideCategory.government,
       readMinutes: 5,
@@ -116,9 +146,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Convert grades only if the form asks for a specific GPA scale.',
-        'List institutions in reverse chronological order with exact dates.',
-        'Proofread short-answer prompts in a draft before pasting.',
+        GuideStep(
+          title: 'Check GPA scale rules',
+          explanation:
+              'Convert grades only if the form explicitly asks for a 4.0 or 10.0 scale.',
+          actionHint: 'Leave original percentages if conversion is optional.',
+        ),
+        GuideStep(
+          title: 'List academic history',
+          explanation:
+              'Enter schools in reverse chronological order with exact start and end dates.',
+          actionHint: 'Use your official transcript for institution names.',
+        ),
+        GuideStep(
+          title: 'Draft & review essays',
+          explanation:
+              'Proofread short-answer prompts in a separate editor before pasting.',
+          actionHint: 'Check word-count limits after pasting.',
+        ),
       ],
       category: GuideCategory.education,
       readMinutes: 4,
@@ -155,9 +200,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Confirm referee email addresses and titles before submitting.',
-        'Attach only the requested financial or enrollment documents.',
-        'Submit ahead of deadlines to leave time for verification.',
+        GuideStep(
+          title: 'Verify referee contacts',
+          explanation:
+              'Confirm referee email addresses and official titles before submitting.',
+          actionHint: 'Notify referees at least 2 weeks in advance.',
+        ),
+        GuideStep(
+          title: 'Attach income & enrollment proofs',
+          explanation:
+              'Upload only the requested financial or enrollment documents in PDF format.',
+          actionHint: 'Ensure file sizes are under the portal limit.',
+        ),
+        GuideStep(
+          title: 'Submit before priority cutoff',
+          explanation:
+              'Complete submission ahead of deadlines to allow time for verification.',
+          actionHint: 'Save the confirmation ID for follow-up.',
+        ),
       ],
       category: GuideCategory.education,
       readMinutes: 3,
@@ -194,9 +254,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Use consistent job titles and month/year ranges across your CV and form.',
-        'Include an accurate work authorization and availability date.',
-        'Review bank and tax details carefully during onboarding.',
+        GuideStep(
+          title: 'Align CV & form dates',
+          explanation:
+              'Use consistent job titles and month/year ranges across your CV and form.',
+          actionHint: 'Avoid unexplained gaps in employment dates.',
+        ),
+        GuideStep(
+          title: 'Confirm work authorization',
+          explanation:
+              'Select the accurate authorization status and start availability date.',
+          actionHint: 'Keep your work permit or ID ready for HR verification.',
+        ),
+        GuideStep(
+          title: 'Review emergency & payroll info',
+          explanation:
+              'Double-check phone numbers, bank details, and tax fields before signing.',
+          actionHint: 'Verify country codes on emergency contacts.',
+        ),
       ],
       category: GuideCategory.employment,
       readMinutes: 4,
@@ -231,9 +306,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Verify your account and routing numbers directly from your bank statement.',
-        'Check filing status options carefully before signing.',
-        'Save a copy of the submitted confirmation for your records.',
+        GuideStep(
+          title: 'Verify bank routing & account',
+          explanation:
+              'Copy account and routing/IFSC numbers directly from your bank statement.',
+          actionHint: 'Never type routing numbers from memory.',
+        ),
+        GuideStep(
+          title: 'Select filing status',
+          explanation:
+              'Choose single, married, or head-of-household options accurately.',
+          actionHint: 'Use the official estimator if you have multiple jobs.',
+        ),
+        GuideStep(
+          title: 'Archive your confirmation',
+          explanation:
+              'Save a copy of the submitted payroll form for your personal records.',
+          actionHint: 'Verify your first payslip matches your selections.',
+        ),
       ],
       category: GuideCategory.employment,
       readMinutes: 3,
@@ -270,9 +360,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Ensure your mobile number and email match your verified ID records.',
-        'Fill nominee details accurately to avoid future claim delays.',
-        'Review interest, fee, and statement delivery preferences.',
+        GuideStep(
+          title: 'Match mobile & email to ID',
+          explanation:
+              'Ensure your phone number and email match your verified identity records.',
+          actionHint: 'OTP verification will be sent to this mobile number.',
+        ),
+        GuideStep(
+          title: 'Add nominee details',
+          explanation:
+              'Enter your nominee’s full legal name, relationship, and date of birth.',
+          actionHint: 'Adding a nominee prevents future claim delays.',
+        ),
+        GuideStep(
+          title: 'Set statement & alert preferences',
+          explanation:
+              'Review interest, fee schedules, and e-statement delivery options.',
+          actionHint: 'Enable SMS/email transaction alerts for safety.',
+        ),
       ],
       category: GuideCategory.banking,
       readMinutes: 3,
@@ -309,9 +414,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Report gross vs. net monthly income exactly as requested.',
-        'List existing EMIs or credit commitments accurately.',
-        'Check tenure and interest rate summaries before final consent.',
+        GuideStep(
+          title: 'Check gross vs. net income',
+          explanation:
+              'Report gross or net monthly income exactly as requested by the lender.',
+          actionHint: 'Match figures with your last 3 pay stubs.',
+        ),
+        GuideStep(
+          title: 'List existing obligations',
+          explanation:
+              'Disclose active EMIs or credit commitments accurately.',
+          actionHint: 'Incomplete disclosures can delay underwriting.',
+        ),
+        GuideStep(
+          title: 'Review APR & tenure terms',
+          explanation:
+              'Verify total interest, tenure, and prepayment rules before giving consent.',
+          actionHint: 'Compare total repayment cost, not just monthly EMI.',
+        ),
       ],
       category: GuideCategory.banking,
       readMinutes: 5,
@@ -347,9 +467,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Cross-check parent names and place of birth against hospital records.',
-        'Select the correct municipal or regional issuing authority.',
-        'Verify postal delivery address if requesting a physical copy.',
+        GuideStep(
+          title: 'Verify parent & birth details',
+          explanation:
+              'Cross-check parent names and place of birth against hospital records.',
+          actionHint: 'Avoid abbreviations in parent names.',
+        ),
+        GuideStep(
+          title: 'Select issuing authority',
+          explanation:
+              'Choose the municipal or regional office where the record was registered.',
+          actionHint: 'Confirm jurisdiction by postal code.',
+        ),
+        GuideStep(
+          title: 'Confirm delivery address',
+          explanation:
+              'Verify postal delivery details if requesting a stamped physical copy.',
+          actionHint: 'Order 2 copies if applying for multiple agencies.',
+        ),
       ],
       category: GuideCategory.certificates,
       readMinutes: 3,
@@ -379,13 +514,29 @@ abstract final class SampleGuides {
       officialLinks: [
         GuideOfficialLink(
           label: 'Apostille Authentication Guide',
-          url: 'https://travel.state.gov/content/travel/en/records-and-authentications.html',
+          url:
+              'https://travel.state.gov/content/travel/en/records-and-authentications.html',
         ),
       ],
       steps: [
-        'Specify whether you need a digital PDF or sealed physical envelope.',
-        'Include your student or registration ID from the issuing year.',
-        'Enter the recipient institution address verbatim.',
+        GuideStep(
+          title: 'Choose digital or sealed format',
+          explanation:
+              'Specify whether the recipient requires an encrypted PDF or sealed envelope.',
+          actionHint: 'Check recipient university instructions first.',
+        ),
+        GuideStep(
+          title: 'Enter registration ID',
+          explanation:
+              'Include your exact student ID or roll number from your graduating year.',
+          actionHint: 'Look at your provisional certificate for the code.',
+        ),
+        GuideStep(
+          title: 'Provide recipient address',
+          explanation:
+              'Enter the destination institution department and address verbatim.',
+          actionHint: 'Include an attention/reference line if provided.',
+        ),
       ],
       category: GuideCategory.certificates,
       readMinutes: 4,
@@ -420,9 +571,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'Include apartment, floor, and landmark details in the right fields.',
-        'Match postal/ZIP codes to your official utility statement.',
-        'Update billing and correspondence addresses together when moving.',
+        GuideStep(
+          title: 'Split unit & street lines',
+          explanation:
+              'Place apartment, floor, and landmark details in their dedicated fields.',
+          actionHint: 'Keep street number and name on Address Line 1.',
+        ),
+        GuideStep(
+          title: 'Match postal/ZIP code',
+          explanation:
+              'Ensure the postal code matches your official lease or utility bill.',
+          actionHint: 'Avoid trailing spaces in code fields.',
+        ),
+        GuideStep(
+          title: 'Sync billing & mail forwarding',
+          explanation:
+              'Update billing and correspondence addresses together when moving.',
+          actionHint: 'Enable mail forwarding for at least 6 months.',
+        ),
       ],
       category: GuideCategory.personalDocuments,
       readMinutes: 2,
@@ -455,9 +621,24 @@ abstract final class SampleGuides {
         ),
       ],
       steps: [
-        'List primary and secondary emergency contacts with country codes.',
-        'Note allergies and current medications clearly without abbreviations.',
-        'Verify insurance group and member ID numbers before saving.',
+        GuideStep(
+          title: 'Add emergency contacts',
+          explanation:
+              'List primary and secondary contacts with full names and country codes.',
+          actionHint: 'Pick contacts who are reachable during work hours.',
+        ),
+        GuideStep(
+          title: 'List allergies & medications',
+          explanation:
+              'Write drug or food allergies clearly without shorthand abbreviations.',
+          actionHint: 'Include dosage for daily prescriptions.',
+        ),
+        GuideStep(
+          title: 'Verify insurance member ID',
+          explanation:
+              'Confirm policy, group, and member ID numbers directly from your card.',
+          actionHint: 'Photograph both sides of your insurance card.',
+        ),
       ],
       category: GuideCategory.personalDocuments,
       readMinutes: 3,

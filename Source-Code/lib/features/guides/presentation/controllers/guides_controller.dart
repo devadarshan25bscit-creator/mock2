@@ -26,7 +26,8 @@ enum GuideSortOption {
 }
 
 /// Manages instant guide search, suggestions, recent searches, category filters,
-/// Explore filter/sort state, saved bookmarks, and recently-viewed history.
+/// Explore filter/sort state, saved bookmarks, recently-viewed history,
+/// and interactive step-by-step progress per guide.
 class GuidesController extends ChangeNotifier {
   GuidesController({
     List<GuideItem>? guides,
@@ -53,6 +54,7 @@ class GuidesController extends ChangeNotifier {
   final List<String> _recentIds;
   final Set<String> _savedIds;
   final List<String> _recentSearches;
+  final Map<String, Set<int>> _completedStepsByGuide = {};
 
   String _searchQuery = '';
   GuideCategory? _selectedCategory;
@@ -77,6 +79,50 @@ class GuidesController extends ChangeNotifier {
   List<GuideItem> get savedGuides =>
       _guides.where((g) => _savedIds.contains(g.id)).toList(growable: false);
 
+  bool isStepCompleted(String guideId, int stepIndex) {
+    return _completedStepsByGuide[guideId]?.contains(stepIndex) ?? false;
+  }
+
+  int completedStepCount(String guideId) {
+    return _completedStepsByGuide[guideId]?.length ?? 0;
+  }
+
+  double progressForGuide(GuideItem guide) {
+    if (guide.steps.isEmpty) return 0;
+    return completedStepCount(guide.id) / guide.steps.length;
+  }
+
+  int? nextIncompleteStepIndex(GuideItem guide) {
+    for (var i = 0; i < guide.steps.length; i++) {
+      if (!isStepCompleted(guide.id, i)) return i;
+    }
+    return null;
+  }
+
+  void toggleStep(String guideId, int stepIndex) {
+    final steps = _completedStepsByGuide.putIfAbsent(guideId, () => <int>{});
+    if (!steps.add(stepIndex)) {
+      steps.remove(stepIndex);
+    }
+    notifyListeners();
+  }
+
+  void completeNextStep(GuideItem guide) {
+    final nextIndex = nextIncompleteStepIndex(guide);
+    if (nextIndex == null) return;
+    _completedStepsByGuide
+        .putIfAbsent(guide.id, () => <int>{})
+        .add(nextIndex);
+    notifyListeners();
+  }
+
+  void resetGuideProgress(String guideId) {
+    final steps = _completedStepsByGuide[guideId];
+    if (steps == null || steps.isEmpty) return;
+    steps.clear();
+    notifyListeners();
+  }
+
   /// Instant search matching form name, category, keywords, summary, and steps.
   List<GuideItem> get filteredGuides {
     final query = _searchQuery.trim().toLowerCase();
@@ -90,7 +136,11 @@ class GuidesController extends ChangeNotifier {
           guide.summary.toLowerCase().contains(query) ||
           guide.category.label.toLowerCase().contains(query) ||
           guide.keywords.any((k) => k.toLowerCase().contains(query)) ||
-          guide.steps.any((s) => s.toLowerCase().contains(query));
+          guide.steps.any(
+            (s) =>
+                s.title.toLowerCase().contains(query) ||
+                s.explanation.toLowerCase().contains(query),
+          );
     }).toList(growable: false);
   }
 

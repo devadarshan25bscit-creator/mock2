@@ -52,6 +52,19 @@ class GuideOfficialLink {
   final String url;
 }
 
+/// A single actionable step in an interactive application guide.
+class GuideStep {
+  const GuideStep({
+    required this.title,
+    required this.explanation,
+    required this.actionHint,
+  });
+
+  final String title;
+  final String explanation;
+  final String actionHint;
+}
+
 /// Immutable form guide article displayed on the Formly dashboard, Explore, and Detail page.
 class GuideItem {
   const GuideItem({
@@ -86,7 +99,7 @@ class GuideItem {
   final String feeSummary;
   final String deadlineNote;
   final List<GuideOfficialLink> officialLinks;
-  final List<String> steps;
+  final List<GuideStep> steps;
   final GuideCategory category;
   final int readMinutes;
   final IconData icon;

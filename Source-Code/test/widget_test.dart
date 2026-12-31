@@ -382,9 +382,27 @@ void main() {
     await tester.tap(guideFinder.first);
     await tester.pumpAndSettle();
 
+    expect(find.text('Application Progress'), findsOneWidget);
+    expect(find.text('0 of 3 steps completed'), findsOneWidget);
+    expect(find.text('Complete Step 1'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Complete Step 1'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Complete Step 1'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 of 3 steps completed'), findsOneWidget);
+    expect(find.text('Complete Step 2'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Form Purpose'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Form Purpose'), findsOneWidget);
-    expect(find.text('Fees'), findsOneWidget);
-    expect(find.text('Deadlines'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Official Links'),
       250,

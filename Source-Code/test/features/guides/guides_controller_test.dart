@@ -81,5 +81,29 @@ void main() {
       controller.setSortOption(GuideSortOption.popular);
       expect(controller.exploreGuides.first.id, 'g1');
     });
+
+    test('tracks interactive step progress, next action, and reset', () {
+      final controller = GuidesController();
+      addTearDown(controller.dispose);
+
+      final guide = SampleGuides.all.first;
+      expect(controller.completedStepCount(guide.id), 0);
+      expect(controller.progressForGuide(guide), 0.0);
+      expect(controller.nextIncompleteStepIndex(guide), 0);
+
+      controller.completeNextStep(guide);
+      expect(controller.completedStepCount(guide.id), 1);
+      expect(controller.nextIncompleteStepIndex(guide), 1);
+
+      controller.completeNextStep(guide);
+      controller.completeNextStep(guide);
+      expect(controller.completedStepCount(guide.id), 3);
+      expect(controller.progressForGuide(guide), 1.0);
+      expect(controller.nextIncompleteStepIndex(guide), isNull);
+
+      controller.resetGuideProgress(guide.id);
+      expect(controller.completedStepCount(guide.id), 0);
+      expect(controller.nextIncompleteStepIndex(guide), 0);
+    });
   });
 }

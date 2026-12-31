@@ -7,8 +7,9 @@ import '../../../../shared/widgets/widgets.dart';
 import '../../domain/models/guide_item.dart';
 import '../controllers/guides_controller.dart';
 
-/// Full-page guide view covering Form Purpose, Eligibility, Required Documents,
-/// Fees, Deadlines, Application Instructions, and Official Links.
+/// Full-page interactive guide covering Form Purpose, Eligibility,
+/// Required Documents, Fees, Deadlines, Interactive Step-by-Step Progress,
+/// Next Actions, and Official Links.
 class GuideDetailScreen extends StatelessWidget {
   const GuideDetailScreen({
     required this.guide,
@@ -33,6 +34,11 @@ class GuideDetailScreen extends StatelessWidget {
       listenable: guidesController,
       builder: (context, _) {
         final isSaved = guidesController.isSaved(guide.id);
+        final completedCount = guidesController.completedStepCount(guide.id);
+        final totalSteps = guide.steps.length;
+        final progress = guidesController.progressForGuide(guide);
+        final nextIndex = guidesController.nextIncompleteStepIndex(guide);
+        final allDone = nextIndex == null && totalSteps > 0;
 
         return AppScaffold(
           title: guide.category.label,
@@ -101,6 +107,152 @@ class GuideDetailScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.lg),
 
+              // Interactive Progress & Next Action Card
+              AppCard(
+                elevated: true,
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        AppIconBadge(
+                          icon: allDone
+                              ? Icons.task_alt_rounded
+                              : Icons.directions_run_rounded,
+                          tone: allDone
+                              ? AppIconBadgeTone.success
+                              : AppIconBadgeTone.primary,
+                          size: 36,
+                          iconSize: 20,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Application Progress',
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              Text(
+                                '$completedCount of $totalSteps steps completed',
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          '${(progress * 100).round()}%',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadii.pill),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 7,
+                        backgroundColor: theme.colorScheme.primaryContainer,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    if (nextIndex != null) ...[
+                      Container(
+                        padding: const EdgeInsets.all(AppSpacing.sm),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primaryContainer
+                              .withValues(alpha: 0.55),
+                          borderRadius: AppRadii.control,
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 18,
+                              color: theme.colorScheme.primary,
+                            ),
+                            const SizedBox(width: AppSpacing.xs),
+                            Expanded(
+                              child: Text(
+                                'Next action: ${guide.steps[nextIndex].title}',
+                                style: theme.textTheme.titleSmall,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      AppButton(
+                        label: 'Complete Step ${nextIndex + 1}',
+                        icon: Icons.check_rounded,
+                        isExpanded: true,
+                        onPressed: () =>
+                            guidesController.completeNextStep(guide),
+                      ),
+                    ] else ...[
+                      Container(
+                        padding: const EdgeInsets.all(AppSpacing.sm),
+                        decoration: BoxDecoration(
+                          color: AppColors.successTintLight,
+                          borderRadius: AppRadii.control,
+                        ),
+                        child: const Row(
+                          children: [
+                            Icon(
+                              Icons.verified_rounded,
+                              size: 18,
+                              color: AppColors.success,
+                            ),
+                            SizedBox(width: AppSpacing.xs),
+                            Expanded(
+                              child: Text(
+                                'All steps completed! You are ready to submit.',
+                                style: TextStyle(
+                                  color: AppColors.success,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      AppButton(
+                        label: 'Reset Progress',
+                        icon: Icons.refresh_rounded,
+                        variant: AppButtonVariant.outlined,
+                        isExpanded: true,
+                        onPressed: () =>
+                            guidesController.resetGuideProgress(guide.id),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+
+              // Interactive Step-by-Step Application Instructions
+              const SectionHeader(
+                title: 'Application Instructions',
+                subtitle: 'Tap any step to mark it complete',
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              for (var i = 0; i < guide.steps.length; i++) ...[
+                _InteractiveStepCard(
+                  stepNumber: i + 1,
+                  step: guide.steps[i],
+                  isCompleted: guidesController.isStepCompleted(guide.id, i),
+                  isCurrentNext: nextIndex == i,
+                  onToggle: () => guidesController.toggleStep(guide.id, i),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
+              const SizedBox(height: AppSpacing.sm),
+
               // Form Purpose
               _DetailSectionCard(
                 icon: Icons.info_outline_rounded,
@@ -154,44 +306,6 @@ class GuideDetailScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
 
-              // Application Instructions
-              _DetailSectionCard(
-                icon: Icons.format_list_numbered_rounded,
-                tone: AppIconBadgeTone.primary,
-                title: 'Application Instructions',
-                child: Column(
-                  children: [
-                    for (var i = 0; i < guide.steps.length; i++) ...[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CircleAvatar(
-                            radius: 12,
-                            backgroundColor: theme.colorScheme.primaryContainer,
-                            child: Text(
-                              '${i + 1}',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                color: theme.colorScheme.onPrimaryContainer,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            child: Text(
-                              guide.steps[i],
-                              style: theme.textTheme.bodyMedium,
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (i < guide.steps.length - 1)
-                        const SizedBox(height: AppSpacing.sm),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-
               // Official Links
               _DetailSectionCard(
                 icon: Icons.public_rounded,
@@ -216,6 +330,120 @@ class GuideDetailScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _InteractiveStepCard extends StatelessWidget {
+  const _InteractiveStepCard({
+    required this.stepNumber,
+    required this.step,
+    required this.isCompleted,
+    required this.isCurrentNext,
+    required this.onToggle,
+  });
+
+  final int stepNumber;
+  final GuideStep step;
+  final bool isCompleted;
+  final bool isCurrentNext;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return AppCard(
+      onTap: onToggle,
+      elevated: isCurrentNext,
+      color: isCurrentNext
+          ? theme.colorScheme.primaryContainer.withValues(alpha: 0.35)
+          : theme.colorScheme.surface,
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 15,
+            backgroundColor: isCompleted
+                ? AppColors.success
+                : (isCurrentNext
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.surfaceContainerHighest),
+            child: isCompleted
+                ? const Icon(Icons.check_rounded, size: 17, color: Colors.white)
+                : Text(
+                    '$stepNumber',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: isCurrentNext
+                          ? Colors.white
+                          : theme.colorScheme.onSurface,
+                    ),
+                  ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        step.title,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          decoration:
+                              isCompleted ? TextDecoration.lineThrough : null,
+                        ),
+                      ),
+                    ),
+                    if (isCurrentNext && !isCompleted)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.xs,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primary,
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
+                        ),
+                        child: Text(
+                          'Next',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(step.explanation, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: AppSpacing.xs),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.lightbulb_outline_rounded,
+                      size: 15,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        step.actionHint,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
