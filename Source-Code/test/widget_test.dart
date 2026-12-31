@@ -120,7 +120,7 @@ void main() {
     await tester.tap(signInButton);
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+    expect(find.text('FORMLY WORKSPACE'), findsOneWidget);
     expect(dependencies.authController.userEmail, 'alex@formly.dev');
   });
 
@@ -152,9 +152,14 @@ void main() {
     await tester.tap(enterGuestButton);
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+    expect(find.text('FORMLY WORKSPACE'), findsOneWidget);
 
-    await tester.tap(find.text(AppStrings.navSettings));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navSettings),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Taylor'), findsOneWidget);
@@ -203,7 +208,7 @@ void main() {
     await tester.tap(submitButton);
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+    expect(find.text('FORMLY WORKSPACE'), findsOneWidget);
     expect(dependencies.authController.displayName, 'Alex Morgan');
     expect(dependencies.authController.userEmail, 'alex@formly.dev');
   });
@@ -225,13 +230,19 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+    expect(find.text('FORMLY WORKSPACE'), findsOneWidget);
+    expect(find.text('Categories'), findsOneWidget);
 
     await tester.tap(find.text(AppStrings.navItems));
     await tester.pumpAndSettle();
     expect(find.text('Explore modular folders'), findsOneWidget);
 
-    await tester.tap(find.text(AppStrings.navSettings));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navSettings),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.themeModeLabel), findsOneWidget);
   });
@@ -276,6 +287,44 @@ void main() {
     expect(find.text('Build MVP'), findsOneWidget);
   });
 
+  testWidgets('dashboard filters guides by search and opens guide sheet',
+      (tester) async {
+    final dependencies = AppDependencies(
+      authController: AuthController(
+        initiallyAuthenticated: true,
+        initialDisplayName: 'Alex',
+      ),
+    );
+    addTearDown(dependencies.dispose);
+
+    await tester.pumpWidget(
+      FormlyApp(
+        dependencies: dependencies,
+        initialRoute: AppRoutes.home,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Alex'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).first, 'Validation');
+    await tester.pumpAndSettle();
+
+    final guideFinder = find.text('Error-Free Input Validation');
+    await tester.scrollUntilVisible(
+      guideFinder,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(guideFinder.first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Got it'), findsOneWidget);
+    await tester.tap(find.text('Got it'));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('switches theme mode from Settings', (tester) async {
     final dependencies = AppDependencies(
       authController: AuthController(initiallyAuthenticated: true),
@@ -290,7 +339,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(AppStrings.navSettings));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navSettings),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(AppStrings.themeDark));

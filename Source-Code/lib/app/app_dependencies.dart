@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../features/auth/auth.dart';
+import '../features/guides/guides.dart';
 import '../features/home/home.dart';
 import '../features/items/items.dart';
 import '../features/onboarding/onboarding.dart';
@@ -15,11 +16,13 @@ class AppDependencies {
     ItemRepository? itemRepository,
     AuthController? authController,
     OnboardingController? onboardingController,
+    GuidesController? guidesController,
     ThemeController? themeController,
     HomeController? homeController,
   })  : itemRepository = itemRepository ?? InMemoryItemRepository(),
         authController = authController ?? AuthController(),
         onboardingController = onboardingController ?? OnboardingController(),
+        guidesController = guidesController ?? GuidesController(),
         themeController = themeController ?? ThemeController(),
         homeController = homeController ?? HomeController() {
     itemsController = ItemsController(this.itemRepository);
@@ -29,6 +32,7 @@ class AppDependencies {
   final ItemRepository itemRepository;
   final AuthController authController;
   final OnboardingController onboardingController;
+  final GuidesController guidesController;
   final ThemeController themeController;
   final HomeController homeController;
   late final ItemsController itemsController;
@@ -36,6 +40,7 @@ class AppDependencies {
   void dispose() {
     authController.dispose();
     onboardingController.dispose();
+    guidesController.dispose();
     homeController.dispose();
     itemsController.dispose();
     themeController.dispose();

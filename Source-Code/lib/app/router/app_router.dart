@@ -65,6 +65,7 @@ class AppRouter {
           builder: (_) => HomeScreen(
             homeController: _dependencies.homeController,
             itemsController: _dependencies.itemsController,
+            guidesController: _dependencies.guidesController,
             themeController: _dependencies.themeController,
             authController: _dependencies.authController,
           ),
