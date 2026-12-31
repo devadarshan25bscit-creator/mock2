@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d3e92a4] - 2026-12-31 10:36:26 IST
+
+- **Progression**: `0a47011` --> `d3e92a4`
+- **Old Commit Hash**: `0a47011`
+- **New Commit Hash**: `d3e92a4`
+- **Timestamp (IST)**: `2026-12-31 10:36:26 IST`
+- **Commit Message**: `feat(theme): add blue, white, and indigo design system`
+
+### Progression Summary
+Added dedicated Blue, White, and Indigo design tokens (`app_colors.dart`, `app_spacing.dart`, `app_radii.dart`, `app_shadows.dart`, and `app_typography.dart`) with accessible light and dark schemes.
+Upgraded Material 3 `AppTheme`, `AppCard`, `EmptyStateView`, and `SectionHeader`, and added `AppIconBadge` for soft-tinted rounded icon containers.
+Applied the updated visual system, gradient hero card, and rounded Material icons across Home, Items, and Settings screens.
+Verified with `flutter analyze` (0 issues) and `flutter test` (12/12 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [a3aff44] - 2026-12-31 10:31:28 IST
 
 - **Progression**: `a95a8d8` --> `a3aff44`
