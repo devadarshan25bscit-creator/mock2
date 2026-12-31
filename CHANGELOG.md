@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5a9c5de] - 2026-12-31 10:44:39 IST
+
+- **Progression**: `2a18370` --> `5a9c5de`
+- **Old Commit Hash**: `2a18370`
+- **New Commit Hash**: `5a9c5de`
+- **Timestamp (IST)**: `2026-12-31 10:44:39 IST`
+- **Commit Message**: `feat(onboarding): add 3-screen onboarding with illustrations, Skip, and Next`
+
+### Progression Summary
+Added the 3-screen `OnboardingScreen` explaining Formly, its workflow benefits, and how guided fields help users understand forms.
+Built custom Blue, White, and Indigo illustrations (`OnboardingIllustration`), animated dot indicators, `Skip`, `Next`, and `Get Started` controls, and `OnboardingController`.
+Wired first-launch routing from `SplashScreen` through `AppRoutes.onboarding` into `LoginScreen`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (21/21 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [4769b48] - 2026-12-31 10:41:38 IST
 
 - **Progression**: `49aa01b` --> `4769b48`
