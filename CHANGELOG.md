@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a3c503c] - 2026-12-31 11:50:41 IST
+
+- **Progression**: `4734a1b` --> `a3c503c`
+- **Old Commit Hash**: `4734a1b`
+- **New Commit Hash**: `a3c503c`
+- **Timestamp (IST)**: `2026-12-31 11:50:41 IST`
+- **Commit Message**: `feat(assistant): add conversational Formly Assistant grounded in verified guides`
+
+### Progression Summary
+Added the `assistant` feature module (`AssistantMessage`, `FormlyAssistantEngine`, `AssistantController`, `AssistantScreen`) grounded in Formly's verified guide content.
+Implemented intent-aware Q&A for field explanations, required documents, fees/deadlines, and eligibility, with starter & follow-up suggested questions and clickable Verified Guide Sources.
+Wired `AppRoutes.assistant` into `AppRouter`, `AppDependencies`, and `HomeScreen` (`Ask Formly` FAB + `Ask Assistant` quick action).
+Verified with `flutter analyze` (0 issues) and `flutter test` (43/43 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [4050bdd] - 2026-12-31 11:46:30 IST
 
 - **Progression**: `6264eab` --> `4050bdd`
