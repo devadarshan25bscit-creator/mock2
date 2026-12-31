@@ -140,5 +140,19 @@ void main() {
       controller.resetDocumentStatuses(guide.id);
       expect(controller.hasAnyDocumentMarked(guide.id), isFalse);
     });
+
+    test('includes plain-language field examples and searches them', () {
+      final controller = GuidesController();
+      addTearDown(controller.dispose);
+
+      expect(
+        SampleGuides.all.every((g) => g.fieldExamples.isNotEmpty),
+        isTrue,
+      );
+
+      controller.setSearchQuery('Beneficiary');
+      expect(controller.filteredGuides.length, 1);
+      expect(controller.filteredGuides.first.id, 'g7');
+    });
   });
 }

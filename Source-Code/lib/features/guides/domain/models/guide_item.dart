@@ -77,6 +77,21 @@ class GuideStep {
   final String actionHint;
 }
 
+/// Plain-language explanation and illustrative example for a confusing field.
+class GuideFieldExample {
+  const GuideFieldExample({
+    required this.fieldLabel,
+    required this.plainExplanation,
+    required this.illustrativeExample,
+    required this.avoidMistake,
+  });
+
+  final String fieldLabel;
+  final String plainExplanation;
+  final String illustrativeExample;
+  final String avoidMistake;
+}
+
 /// Immutable form guide article displayed on the Formly dashboard, Explore, and Detail page.
 class GuideItem {
   const GuideItem({
@@ -93,6 +108,7 @@ class GuideItem {
     required this.category,
     required this.readMinutes,
     required this.icon,
+    this.fieldExamples = const [],
     this.keywords = const [],
     this.isFeatured = false,
     this.isPopular = false,
@@ -112,6 +128,7 @@ class GuideItem {
   final String deadlineNote;
   final List<GuideOfficialLink> officialLinks;
   final List<GuideStep> steps;
+  final List<GuideFieldExample> fieldExamples;
   final GuideCategory category;
   final int readMinutes;
   final IconData icon;

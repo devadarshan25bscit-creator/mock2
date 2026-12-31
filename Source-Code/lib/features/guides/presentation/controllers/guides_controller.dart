@@ -176,6 +176,12 @@ class GuidesController extends ChangeNotifier {
             (s) =>
                 s.title.toLowerCase().contains(query) ||
                 s.explanation.toLowerCase().contains(query),
+          ) ||
+          guide.fieldExamples.any(
+            (f) =>
+                f.fieldLabel.toLowerCase().contains(query) ||
+                f.plainExplanation.toLowerCase().contains(query) ||
+                f.illustrativeExample.toLowerCase().contains(query),
           );
     }).toList(growable: false);
   }

@@ -398,6 +398,15 @@ void main() {
     expect(find.text('Complete Step 2'), findsOneWidget);
 
     await tester.scrollUntilVisible(
+      find.text('Sample Form & Confusing Fields'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Sample Form & Confusing Fields'), findsOneWidget);
+    expect(find.text('Nominee / Beneficiary'), findsOneWidget);
+    expect(find.text('EXAMPLE'), findsWidgets);
+
+    await tester.scrollUntilVisible(
       find.text('Form Purpose'),
       250,
       scrollable: find.byType(Scrollable).first,

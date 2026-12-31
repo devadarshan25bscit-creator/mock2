@@ -253,6 +253,25 @@ class GuideDetailScreen extends StatelessWidget {
               ],
               const SizedBox(height: AppSpacing.sm),
 
+              // Sample Form & Confusing Fields
+              if (guide.fieldExamples.isNotEmpty) ...[
+                _DetailSectionCard(
+                  icon: Icons.help_center_rounded,
+                  tone: AppIconBadgeTone.secondary,
+                  title: 'Sample Form & Confusing Fields',
+                  child: Column(
+                    children: [
+                      for (var i = 0; i < guide.fieldExamples.length; i++) ...[
+                        _FieldExampleCard(example: guide.fieldExamples[i]),
+                        if (i < guide.fieldExamples.length - 1)
+                          const SizedBox(height: AppSpacing.sm),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
+
               // Form Purpose
               _DetailSectionCard(
                 icon: Icons.info_outline_rounded,
@@ -767,6 +786,90 @@ class _StatusChoicePill extends StatelessWidget {
                 : theme.colorScheme.onSurfaceVariant,
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _FieldExampleCard extends StatelessWidget {
+  const _FieldExampleCard({required this.example});
+
+  final GuideFieldExample example;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest,
+        borderRadius: AppRadii.control,
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            example.fieldLabel,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xxs),
+          Text(example.plainExplanation, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: AppSpacing.xs),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs,
+            ),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.blueTintDark : AppColors.blueTintLight,
+              borderRadius: AppRadii.badge,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'EXAMPLE',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  example.illustrativeExample,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.info_outline_rounded,
+                size: 15,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  'Avoid: ${example.avoidMistake}',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -56,6 +56,23 @@ abstract final class SampleGuides {
           actionHint: 'Use a plain light background with no shadows.',
         ),
       ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Given Name(s) vs. Surname',
+          plainExplanation:
+              'Given Name means your first and middle names. Surname means your family or last name.',
+          illustrativeExample: 'Given Name: Maya Elena  |  Surname: Patel',
+          avoidMistake: 'Do not use nicknames or initials only.',
+        ),
+        GuideFieldExample(
+          fieldLabel: 'Permanent vs. Present Address',
+          plainExplanation:
+              'Permanent is your long-term home address; Present is where you currently live and receive mail.',
+          illustrativeExample:
+              'Present: Apt 4B, 120 Oak St, Austin, TX 78701',
+          avoidMistake: 'Do not leave out apartment or unit numbers.',
+        ),
+      ],
       category: GuideCategory.government,
       readMinutes: 4,
       icon: Icons.badge_rounded,
@@ -108,6 +125,15 @@ abstract final class SampleGuides {
           explanation:
               'Check declaration boxes and download your timestamped acknowledgment.',
           actionHint: 'Store the PDF in a dedicated tax-year folder.',
+        ),
+      ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Assessment Year vs. Financial Year',
+          plainExplanation:
+              'Financial Year is when you earned the money; Assessment Year is the following year when you file taxes for it.',
+          illustrativeExample: 'Income earned in 2025–26 → Assessment Year 2026–27',
+          avoidMistake: 'Selecting the wrong year delays tax refunds.',
         ),
       ],
       category: GuideCategory.government,
@@ -165,6 +191,15 @@ abstract final class SampleGuides {
           actionHint: 'Check word-count limits after pasting.',
         ),
       ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Cumulative GPA & Scale',
+          plainExplanation:
+              'Your overall average grade along with the maximum possible score on your school’s grading system.',
+          illustrativeExample: 'GPA: 3.75 / 4.00  (or 88.5 / 100%)',
+          avoidMistake: 'Do not guess a converted GPA unless instructed.',
+        ),
+      ],
       category: GuideCategory.education,
       readMinutes: 4,
       icon: Icons.school_rounded,
@@ -217,6 +252,16 @@ abstract final class SampleGuides {
           explanation:
               'Complete submission ahead of deadlines to allow time for verification.',
           actionHint: 'Save the confirmation ID for follow-up.',
+        ),
+      ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Academic Referee',
+          plainExplanation:
+              'A teacher, professor, or advisor who knows your work and can confirm your achievements.',
+          illustrativeExample:
+              'Dr. Samuel Chen — Associate Professor (s.chen@univ.edu)',
+          avoidMistake: 'Do not list friends or family members as referees.',
         ),
       ],
       category: GuideCategory.education,
@@ -273,6 +318,15 @@ abstract final class SampleGuides {
           actionHint: 'Verify country codes on emergency contacts.',
         ),
       ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Notice Period / Availability',
+          plainExplanation:
+              'How many days or weeks you need after accepting an offer before you can start working.',
+          illustrativeExample: '2 weeks notice  (Available from: 15 Feb 2027)',
+          avoidMistake: 'Do not promise "Immediate" if you still have to resign.',
+        ),
+      ],
       category: GuideCategory.employment,
       readMinutes: 4,
       icon: Icons.work_history_rounded,
@@ -323,6 +377,15 @@ abstract final class SampleGuides {
           explanation:
               'Save a copy of the submitted payroll form for your personal records.',
           actionHint: 'Verify your first payslip matches your selections.',
+        ),
+      ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Routing Number / IFSC Code',
+          plainExplanation:
+              'A unique bank branch code that tells payroll which bank to send your salary to.',
+          illustrativeExample: 'Routing: 021000021  |  IFSC: HDFC0001234',
+          avoidMistake: 'Do not enter your 16-digit debit card number here.',
         ),
       ],
       category: GuideCategory.employment,
@@ -379,6 +442,22 @@ abstract final class SampleGuides {
           actionHint: 'Enable SMS/email transaction alerts for safety.',
         ),
       ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Nominee / Beneficiary',
+          plainExplanation:
+              'The trusted person who can legally claim the funds in your account if anything happens to you.',
+          illustrativeExample: 'Name: Anita Rao  |  Relationship: Mother',
+          avoidMistake: 'Leaving this blank can lock funds during claims.',
+        ),
+        GuideFieldExample(
+          fieldLabel: 'Source of Funds',
+          plainExplanation:
+              'Where the money going into the account comes from (e.g., salary, business, or family support).',
+          illustrativeExample: 'Salaried employment — Monthly income',
+          avoidMistake: 'Choose the closest honest category; avoid "Other" if Salary fits.',
+        ),
+      ],
       category: GuideCategory.banking,
       readMinutes: 3,
       icon: Icons.account_balance_wallet_rounded,
@@ -431,6 +510,15 @@ abstract final class SampleGuides {
           explanation:
               'Verify total interest, tenure, and prepayment rules before giving consent.',
           actionHint: 'Compare total repayment cost, not just monthly EMI.',
+        ),
+      ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Gross vs. Net Monthly Income',
+          plainExplanation:
+              'Gross is your total salary before deductions; Net is the actual take-home amount deposited in your bank.',
+          illustrativeExample: 'Gross: \$4,500/mo  |  Net (Take-home): \$3,600/mo',
+          avoidMistake: 'Entering gross income in a net-income field overstates eligibility.',
         ),
       ],
       category: GuideCategory.banking,
@@ -486,6 +574,15 @@ abstract final class SampleGuides {
           actionHint: 'Order 2 copies if applying for multiple agencies.',
         ),
       ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Issuing Jurisdiction',
+          plainExplanation:
+              'The city, county, or municipality office where the birth or address was officially recorded.',
+          illustrativeExample: 'City Registrar — King County, WA',
+          avoidMistake: 'Do not enter your current city if the birth occurred elsewhere.',
+        ),
+      ],
       category: GuideCategory.certificates,
       readMinutes: 3,
       icon: Icons.workspace_premium_rounded,
@@ -536,6 +633,15 @@ abstract final class SampleGuides {
           explanation:
               'Enter the destination institution department and address verbatim.',
           actionHint: 'Include an attention/reference line if provided.',
+        ),
+      ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Apostille / Attestation',
+          plainExplanation:
+              'An official government stamp proving your certificate is genuine for use in another country.',
+          illustrativeExample: 'Purpose: Overseas university admission (Hague Apostille)',
+          avoidMistake: 'Do not open a sealed transcript envelope yourself.',
         ),
       ],
       category: GuideCategory.certificates,
@@ -590,6 +696,15 @@ abstract final class SampleGuides {
           actionHint: 'Enable mail forwarding for at least 6 months.',
         ),
       ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Address Line 1 vs. Address Line 2',
+          plainExplanation:
+              'Line 1 is the building number and street name; Line 2 is your apartment, suite, or floor.',
+          illustrativeExample: 'Line 1: 420 Maple Ave  |  Line 2: Apt 3C',
+          avoidMistake: 'Do not put the city or ZIP code inside Address Line 2.',
+        ),
+      ],
       category: GuideCategory.personalDocuments,
       readMinutes: 2,
       icon: Icons.home_work_rounded,
@@ -638,6 +753,15 @@ abstract final class SampleGuides {
           explanation:
               'Confirm policy, group, and member ID numbers directly from your card.',
           actionHint: 'Photograph both sides of your insurance card.',
+        ),
+      ],
+      fieldExamples: [
+        GuideFieldExample(
+          fieldLabel: 'Member ID vs. Group Number',
+          plainExplanation:
+              'Member ID identifies you personally on the plan; Group Number identifies your employer or plan sponsor.',
+          illustrativeExample: 'Member ID: XYZ987654  |  Group #: GRP-4420',
+          avoidMistake: 'Do not swap the two numbers from your insurance card.',
         ),
       ],
       category: GuideCategory.personalDocuments,
