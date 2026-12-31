@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4ac3a8c] - 2026-12-31 11:10:40 IST
+
+- **Progression**: `2524731` --> `4ac3a8c`
+- **Old Commit Hash**: `2524731`
+- **New Commit Hash**: `4ac3a8c`
+- **Timestamp (IST)**: `2026-12-31 11:10:40 IST`
+- **Commit Message**: `feat(guides): add detailed guide pages with purpose, eligibility, documents, fees, links, and deadlines`
+
+### Progression Summary
+Extended `GuideItem` and `SampleGuides.all` with `purpose`, `eligibility`, `requiredDocuments`, `feeSummary`, `deadlineNote`, and `officialLinks` (`GuideOfficialLink`) for all 12 guides.
+Built full-page `GuideDetailScreen` presenting Form Purpose, Fees, Deadlines, Eligibility, Required Documents, numbered Application Instructions, Official Links with clipboard copy, and AppBar bookmarking.
+Wired `AppRoutes.guideDetail` into `AppRouter`, `HomeScreen`, `ExploreScreen`, and `SavedGuidesScreen`.
+Verified with `flutter analyze` (0 issues) and `flutter test` (32/32 passing).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__10-18-32.log`.
+Its contents were not read or accessed, in accordance with repository privacy guidelines.
+The log file remains untracked and was excluded from both commits.
+
+---
+
 ## [e47675c] - 2026-12-31 11:08:05 IST
 
 - **Progression**: `05f58d2` --> `e47675c`
