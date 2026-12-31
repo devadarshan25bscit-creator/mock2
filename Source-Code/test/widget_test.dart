@@ -157,7 +157,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text(AppStrings.navSettings),
+        matching: find.text(AppStrings.navProfile),
       ),
     );
     await tester.pumpAndSettle();
@@ -213,7 +213,8 @@ void main() {
     expect(dependencies.authController.userEmail, 'alex@formly.dev');
   });
 
-  testWidgets('navigates across Home, Items, and Settings tabs', (tester) async {
+  testWidgets('navigates across Home, Explore, Saved, Quiz, and Profile tabs',
+      (tester) async {
     final dependencies = AppDependencies(
       authController: AuthController(
         initiallyAuthenticated: true,
@@ -231,20 +232,56 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('FORMLY WORKSPACE'), findsOneWidget);
-    expect(find.text('Categories'), findsOneWidget);
-
-    await tester.tap(find.text(AppStrings.navItems));
-    await tester.pumpAndSettle();
-    expect(find.text('Explore modular folders'), findsOneWidget);
+    expect(find.text(AppStrings.quickActions), findsOneWidget);
 
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text(AppStrings.navSettings),
+        matching: find.text(AppStrings.navExplore),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Understanding Form Structure'), findsWidgets);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navSaved),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Understanding Form Structure'), findsWidgets);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navQuiz),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 3'), findsOneWidget);
+
+    // Select an answer, switch tabs, and verify quiz state is preserved.
+    await tester.tap(find.text('So labels remain visible even while typing'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navProfile),
       ),
     );
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.themeModeLabel), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text(AppStrings.navQuiz),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.radio_button_checked_rounded), findsOneWidget);
   });
 
   testWidgets('validates and creates a new item via form screen', (tester) async {
@@ -282,7 +319,10 @@ void main() {
     await tester.tap(saveButton);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(AppStrings.navItems));
+    final viewItemsButton = find.text(AppStrings.viewItems);
+    await tester.ensureVisible(viewItemsButton);
+    await tester.pumpAndSettle();
+    await tester.tap(viewItemsButton);
     await tester.pumpAndSettle();
     expect(find.text('Build MVP'), findsOneWidget);
   });
@@ -305,12 +345,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Alex'), findsOneWidget);
+    expect(find.textContaining('Alex'), findsWidgets);
 
     await tester.enterText(find.byType(TextFormField).first, 'Validation');
     await tester.pumpAndSettle();
 
-    final guideFinder = find.text('Error-Free Input Validation');
+    final guideFinder = find.descendant(
+      of: find.byKey(const PageStorageKey('dashboard_scroll')),
+      matching: find.text('Error-Free Input Validation'),
+    );
     await tester.scrollUntilVisible(
       guideFinder,
       200,
@@ -342,7 +385,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text(AppStrings.navSettings),
+        matching: find.text(AppStrings.navProfile),
       ),
     );
     await tester.pumpAndSettle();

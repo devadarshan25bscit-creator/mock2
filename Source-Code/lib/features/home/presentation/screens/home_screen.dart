@@ -8,17 +8,20 @@ import '../../../../shared/widgets/widgets.dart';
 import '../../../auth/auth.dart';
 import '../../../guides/guides.dart';
 import '../../../items/items.dart';
+import '../../../quiz/quiz.dart';
 import '../../../settings/settings.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/dashboard_greeting_card.dart';
 import '../widgets/dashboard_guide_cards.dart';
 
-/// Top-level application shell hosting bottom navigation across primary modules.
+/// Top-level application shell with smooth 5-tab bottom navigation
+/// (Home, Explore, Saved, Quiz, Profile) that preserves each tab's state.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     required this.homeController,
     required this.itemsController,
     required this.guidesController,
+    required this.quizController,
     required this.themeController,
     required this.authController,
     super.key,
@@ -27,13 +30,16 @@ class HomeScreen extends StatelessWidget {
   final HomeController homeController;
   final ItemsController itemsController;
   final GuidesController guidesController;
+  final QuizController quizController;
   final ThemeController themeController;
   final AuthController authController;
 
   static const List<String> _titles = [
     AppConstants.appName,
-    AppStrings.itemsTitle,
-    AppStrings.settingsTitle,
+    AppStrings.exploreTitle,
+    AppStrings.savedTitle,
+    AppStrings.quizTitle,
+    AppStrings.profileTitle,
   ];
 
   @override
@@ -55,14 +61,6 @@ class HomeScreen extends StatelessWidget {
                   )
                 : Text(_titles[tabIndex]),
           ),
-          floatingActionButton: tabIndex == 1
-              ? FloatingActionButton(
-                  tooltip: AppStrings.createItem,
-                  onPressed: () =>
-                      Navigator.of(context).pushNamed(AppRoutes.itemForm),
-                  child: const Icon(Icons.add_rounded),
-                )
-              : null,
           bottomNavigationBar: NavigationBar(
             selectedIndex: tabIndex,
             onDestinationSelected: homeController.selectTab,
@@ -73,30 +71,47 @@ class HomeScreen extends StatelessWidget {
                 label: AppStrings.navHome,
               ),
               NavigationDestination(
-                icon: Icon(Icons.check_circle_outline_rounded),
-                selectedIcon: Icon(Icons.check_circle_rounded),
-                label: AppStrings.navItems,
+                icon: Icon(Icons.explore_outlined),
+                selectedIcon: Icon(Icons.explore_rounded),
+                label: AppStrings.navExplore,
               ),
               NavigationDestination(
-                icon: Icon(Icons.tune_outlined),
-                selectedIcon: Icon(Icons.tune_rounded),
-                label: AppStrings.navSettings,
+                icon: Icon(Icons.bookmark_border_rounded),
+                selectedIcon: Icon(Icons.bookmark_rounded),
+                label: AppStrings.navSaved,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.quiz_outlined),
+                selectedIcon: Icon(Icons.quiz_rounded),
+                label: AppStrings.navQuiz,
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.person_outline_rounded),
+                selectedIcon: Icon(Icons.person_rounded),
+                label: AppStrings.navProfile,
               ),
             ],
           ),
-          body: IndexedStack(
+          body: _SmoothTabStack(
             index: tabIndex,
             children: [
               _DashboardTab(
                 authController: authController,
                 itemsController: itemsController,
                 guidesController: guidesController,
-                onBrowseItems: () => homeController.selectTab(1),
-                onOpenSettings: () => homeController.selectTab(2),
+                onExplore: () => homeController.selectTab(1),
+                onQuiz: () => homeController.selectTab(3),
+                onBrowseItems: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.items),
                 onCreateItem: () =>
                     Navigator.of(context).pushNamed(AppRoutes.itemForm),
               ),
-              ItemsListScreen(controller: itemsController),
+              ExploreScreen(guidesController: guidesController),
+              SavedGuidesScreen(
+                guidesController: guidesController,
+                onExplore: () => homeController.selectTab(1),
+              ),
+              QuizScreen(quizController: quizController),
               SettingsScreen(
                 themeController: themeController,
                 authController: authController,
@@ -109,21 +124,57 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
+/// Keeps all tab subtrees mounted to preserve scroll/form/quiz state while
+/// smoothly cross-fading between the active and inactive tabs.
+class _SmoothTabStack extends StatelessWidget {
+  const _SmoothTabStack({
+    required this.index,
+    required this.children,
+  });
+
+  final int index;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        for (var i = 0; i < children.length; i++)
+          IgnorePointer(
+            ignoring: i != index,
+            child: TickerMode(
+              enabled: i == index,
+              child: AnimatedOpacity(
+                opacity: i == index ? 1.0 : 0.0,
+                duration: AppConstants.shortAnimation,
+                curve: Curves.easeOutCubic,
+                child: children[i],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class _DashboardTab extends StatefulWidget {
   const _DashboardTab({
     required this.authController,
     required this.itemsController,
     required this.guidesController,
+    required this.onExplore,
+    required this.onQuiz,
     required this.onBrowseItems,
-    required this.onOpenSettings,
     required this.onCreateItem,
   });
 
   final AuthController authController;
   final ItemsController itemsController;
   final GuidesController guidesController;
+  final VoidCallback onExplore;
+  final VoidCallback onQuiz;
   final VoidCallback onBrowseItems;
-  final VoidCallback onOpenSettings;
   final VoidCallback onCreateItem;
 
   @override
@@ -160,6 +211,7 @@ class _DashboardTabState extends State<_DashboardTab> {
         final recent = guides.recentlyViewedGuides;
 
         return ListView(
+          key: const PageStorageKey('dashboard_scroll'),
           children: [
             DashboardGreetingCard(
               displayName: displayName,
@@ -203,10 +255,16 @@ class _DashboardTabState extends State<_DashboardTab> {
                   onTap: widget.onBrowseItems,
                 ),
                 QuickActionChipCard(
-                  icon: Icons.tune_rounded,
-                  label: AppStrings.settingsTitle,
+                  icon: Icons.explore_rounded,
+                  label: AppStrings.navExplore,
                   tone: AppIconBadgeTone.info,
-                  onTap: widget.onOpenSettings,
+                  onTap: widget.onExplore,
+                ),
+                QuickActionChipCard(
+                  icon: Icons.quiz_rounded,
+                  label: AppStrings.navQuiz,
+                  tone: AppIconBadgeTone.success,
+                  onTap: widget.onQuiz,
                 ),
               ],
             ),

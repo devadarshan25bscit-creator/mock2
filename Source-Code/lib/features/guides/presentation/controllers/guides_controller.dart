@@ -3,16 +3,19 @@ import 'package:flutter/foundation.dart';
 import '../../data/sample_guides.dart';
 import '../../domain/models/guide_item.dart';
 
-/// Manages guide search, category filtering, and recently-viewed history.
+/// Manages guide search, category filtering, saved bookmarks, and recent history.
 class GuidesController extends ChangeNotifier {
   GuidesController({
     List<GuideItem>? guides,
     List<String>? initialRecentIds,
+    Set<String>? initialSavedIds,
   })  : _guides = List<GuideItem>.unmodifiable(guides ?? SampleGuides.all),
-        _recentIds = List<String>.of(initialRecentIds ?? const ['g1', 'g4']);
+        _recentIds = List<String>.of(initialRecentIds ?? const ['g1', 'g4']),
+        _savedIds = Set<String>.of(initialSavedIds ?? const {'g1'});
 
   final List<GuideItem> _guides;
   final List<String> _recentIds;
+  final Set<String> _savedIds;
 
   String _searchQuery = '';
   GuideCategory? _selectedCategory;
@@ -24,6 +27,11 @@ class GuidesController extends ChangeNotifier {
 
   bool get hasActiveFilter =>
       _searchQuery.trim().isNotEmpty || _selectedCategory != null;
+
+  bool isSaved(String guideId) => _savedIds.contains(guideId);
+
+  List<GuideItem> get savedGuides =>
+      _guides.where((g) => _savedIds.contains(g.id)).toList(growable: false);
 
   List<GuideItem> get filteredGuides {
     final query = _searchQuery.trim().toLowerCase();
@@ -71,6 +79,13 @@ class GuidesController extends ChangeNotifier {
     if (!hasActiveFilter) return;
     _searchQuery = '';
     _selectedCategory = null;
+    notifyListeners();
+  }
+
+  void toggleSaved(GuideItem guide) {
+    if (!_savedIds.add(guide.id)) {
+      _savedIds.remove(guide.id);
+    }
     notifyListeners();
   }
 

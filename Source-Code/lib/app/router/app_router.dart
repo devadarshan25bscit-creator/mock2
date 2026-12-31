@@ -66,8 +66,24 @@ class AppRouter {
             homeController: _dependencies.homeController,
             itemsController: _dependencies.itemsController,
             guidesController: _dependencies.guidesController,
+            quizController: _dependencies.quizController,
             themeController: _dependencies.themeController,
             authController: _dependencies.authController,
+          ),
+        );
+
+      case AppRoutes.items:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (context) => AppScaffold(
+            title: AppStrings.itemsTitle,
+            floatingActionButton: FloatingActionButton(
+              tooltip: AppStrings.createItem,
+              onPressed: () =>
+                  Navigator.of(context).pushNamed(AppRoutes.itemForm),
+              child: const Icon(Icons.add_rounded),
+            ),
+            body: ItemsListScreen(controller: _dependencies.itemsController),
           ),
         );
 

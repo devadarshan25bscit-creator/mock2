@@ -42,8 +42,16 @@ abstract final class AppStrings {
 
   // Navigation
   static const String navHome = 'Home';
+  static const String navExplore = 'Explore';
+  static const String navSaved = 'Saved';
+  static const String navQuiz = 'Quiz';
+  static const String navProfile = 'Profile';
   static const String navItems = 'Items';
   static const String navSettings = 'Settings';
+  static const String exploreTitle = 'Explore';
+  static const String savedTitle = 'Saved';
+  static const String quizTitle = 'Quiz';
+  static const String profileTitle = 'Profile';
 
   // Home
   static const String welcomeTitle = 'Welcome to Formly';
