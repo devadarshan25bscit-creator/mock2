@@ -66,6 +66,10 @@ class GuidesController extends ChangeNotifier {
 
   final List<GuideItem> _guides;
   final GuidesStorage _storage;
+  late final int _totalStepsAvailable = _guides.fold<int>(
+    0,
+    (sum, guide) => sum + guide.steps.length,
+  );
   late final List<String> _recentIds;
   late final Set<String> _savedIds;
   late final List<String> _recentSearches;
@@ -76,6 +80,24 @@ class GuidesController extends ChangeNotifier {
   GuideCategory? _selectedCategory;
   GuideFilterTab _filterTab = GuideFilterTab.all;
   GuideSortOption _sortOption = GuideSortOption.recommended;
+
+  List<GuideItem>? _cachedFilteredGuides;
+  List<GuideItem>? _cachedExploreGuides;
+  List<GuideItem>? _cachedFeaturedGuides;
+  List<GuideItem>? _cachedPopularGuides;
+  List<GuideItem>? _cachedLatestGuides;
+  List<GuideItem>? _cachedRecommendedGuides;
+  List<GuideItem>? _cachedRecentGuides;
+
+  void _invalidateQueryCache() {
+    _cachedFilteredGuides = null;
+    _cachedExploreGuides = null;
+    _cachedFeaturedGuides = null;
+    _cachedPopularGuides = null;
+    _cachedLatestGuides = null;
+    _cachedRecommendedGuides = null;
+    _cachedRecentGuides = null;
+  }
 
   String get searchQuery => _searchQuery;
   GuideCategory? get selectedCategory => _selectedCategory;
@@ -117,13 +139,7 @@ class GuidesController extends ChangeNotifier {
     return total;
   }
 
-  int get totalStepsAvailable {
-    var total = 0;
-    for (final g in _guides) {
-      total += g.steps.length;
-    }
-    return total;
-  }
+  int get totalStepsAvailable => _totalStepsAvailable;
 
   double get overallStepProgress {
     final available = totalStepsAvailable;
@@ -217,8 +233,11 @@ class GuidesController extends ChangeNotifier {
 
   /// Instant search matching form name, category, keywords, summary, and steps.
   List<GuideItem> get filteredGuides {
+    final cached = _cachedFilteredGuides;
+    if (cached != null) return cached;
+
     final query = _searchQuery.trim().toLowerCase();
-    return _guides.where((guide) {
+    final result = _guides.where((guide) {
       final matchesCategory =
           _selectedCategory == null || guide.category == _selectedCategory;
       if (!matchesCategory) return false;
@@ -240,10 +259,15 @@ class GuidesController extends ChangeNotifier {
                 f.illustrativeExample.toLowerCase().contains(query),
           );
     }).toList(growable: false);
+
+    return _cachedFilteredGuides = List<GuideItem>.unmodifiable(result);
   }
 
   /// Guides filtered by [filterTab] and sorted by [sortOption] for Explore.
   List<GuideItem> get exploreGuides {
+    final cached = _cachedExploreGuides;
+    if (cached != null) return cached;
+
     final list = filteredGuides.where((guide) {
       return switch (_filterTab) {
         GuideFilterTab.all => true,
@@ -268,7 +292,7 @@ class GuidesController extends ChangeNotifier {
       };
     });
 
-    return List<GuideItem>.unmodifiable(list);
+    return _cachedExploreGuides = List<GuideItem>.unmodifiable(list);
   }
 
   /// Dynamic search suggestions based on the current query or popular terms.
@@ -303,33 +327,44 @@ class GuidesController extends ChangeNotifier {
     return matches.take(5).toList(growable: false);
   }
 
-  List<GuideItem> get featuredGuides =>
-      filteredGuides.where((g) => g.isFeatured).toList(growable: false);
+  List<GuideItem> get featuredGuides {
+    return _cachedFeaturedGuides ??= List<GuideItem>.unmodifiable(
+      filteredGuides.where((g) => g.isFeatured),
+    );
+  }
 
   List<GuideItem> get popularGuides {
+    final cached = _cachedPopularGuides;
+    if (cached != null) return cached;
     final list = filteredGuides.where((g) => g.isPopular).toList()
       ..sort((a, b) => b.popularityScore.compareTo(a.popularityScore));
-    return List<GuideItem>.unmodifiable(list);
+    return _cachedPopularGuides = List<GuideItem>.unmodifiable(list);
   }
 
   List<GuideItem> get latestGuides {
+    final cached = _cachedLatestGuides;
+    if (cached != null) return cached;
     final list = filteredGuides.where((g) => g.isLatest).toList()
       ..sort((a, b) => b.publishedOrder.compareTo(a.publishedOrder));
-    return List<GuideItem>.unmodifiable(list);
+    return _cachedLatestGuides = List<GuideItem>.unmodifiable(list);
   }
 
   List<GuideItem> get recommendedGuides {
+    final cached = _cachedRecommendedGuides;
+    if (cached != null) return cached;
     final list = filteredGuides.where((g) => g.isRecommended).toList()
       ..sort((a, b) => b.popularityScore.compareTo(a.popularityScore));
-    return List<GuideItem>.unmodifiable(list);
+    return _cachedRecommendedGuides = List<GuideItem>.unmodifiable(list);
   }
 
   List<GuideItem> get recentlyViewedGuides {
+    final cached = _cachedRecentGuides;
+    if (cached != null) return cached;
     final byId = {for (final g in filteredGuides) g.id: g};
-    return [
+    return _cachedRecentGuides = List<GuideItem>.unmodifiable([
       for (final id in _recentIds)
         if (byId.containsKey(id)) byId[id]!,
-    ];
+    ]);
   }
 
   int countForCategory(GuideCategory category) {
@@ -339,24 +374,28 @@ class GuidesController extends ChangeNotifier {
   void setSearchQuery(String query) {
     if (_searchQuery == query) return;
     _searchQuery = query;
+    _invalidateQueryCache();
     notifyListeners();
   }
 
   void setFilterTab(GuideFilterTab tab) {
     if (_filterTab == tab) return;
     _filterTab = tab;
+    _cachedExploreGuides = null;
     notifyListeners();
   }
 
   void setSortOption(GuideSortOption option) {
     if (_sortOption == option) return;
     _sortOption = option;
+    _cachedExploreGuides = null;
     notifyListeners();
   }
 
   void applySearch(String query) {
     final trimmed = query.trim();
     _searchQuery = trimmed;
+    _invalidateQueryCache();
     if (trimmed.isNotEmpty) {
       _recordRecentSearch(trimmed);
       _persist();
@@ -398,6 +437,7 @@ class GuidesController extends ChangeNotifier {
 
   void toggleCategory(GuideCategory category) {
     _selectedCategory = _selectedCategory == category ? null : category;
+    _invalidateQueryCache();
     notifyListeners();
   }
 
@@ -407,6 +447,7 @@ class GuidesController extends ChangeNotifier {
     _selectedCategory = null;
     _filterTab = GuideFilterTab.all;
     _sortOption = GuideSortOption.recommended;
+    _invalidateQueryCache();
     notifyListeners();
   }
 
@@ -424,6 +465,7 @@ class GuidesController extends ChangeNotifier {
     if (_recentIds.length > 5) {
       _recentIds.removeLast();
     }
+    _cachedRecentGuides = null;
     _persist();
     notifyListeners();
   }
